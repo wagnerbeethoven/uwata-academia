@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Integrations\Uwata\UwataClient;
 use App\Support\Tenancy\Tenant;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -17,6 +18,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // Uma academia por pedido; "scoped" zera entre pedidos e jobs.
         $this->app->scoped(Tenant::class);
+        // Lança UwataUnavailable só quando alguém usa o cliente sem configuração.
+        $this->app->bind(UwataClient::class, fn () => UwataClient::fromConfig());
     }
 
     /**

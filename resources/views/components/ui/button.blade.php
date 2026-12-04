@@ -32,20 +32,11 @@
     // ficaria o texto fixo ("Excluir" em vez de "Remover Treino B"). Nesse caso vale o x-bind:title.
     $tooltip = $iconOnly && ! $attributes->has('x-bind:aria-label');
 @endphp
-@if($tooltip)<flux:tooltip :content="$label">@endif
-@if($isLink)
-<a @if(! $blocked && $href !== null) href="{{ $href }}" @elseif($blocked) role="link" aria-disabled="true" tabindex="-1" inert @endif @if($loading) aria-busy="true" @endif @if($label) aria-label="{{ $label }}" @endif @if($iconOnly) data-tooltip="{{ $label }}" @endif @if($iconOnly && ! $tooltip) data-own-tooltip @endif {{ $controlAttributes->class($classes) }}>
+@if($tooltip)
+<flux:tooltip :content="$label">
+    @include('partials.ui.button-control')
+</flux:tooltip>
 @else
-<button type="{{ $type }}" @disabled($blocked) @if($loading) aria-busy="true" @endif @if($label) aria-label="{{ $label }}" @endif @if($iconOnly) data-tooltip="{{ $label }}" @endif @if($iconOnly && ! $tooltip) data-own-tooltip @endif {{ $attributes->class($classes) }}>
+@include('partials.ui.button-control')
 @endif
-    @if($loading)
-        <span class="uwata-button__spinner"><x-ui.action-icon action="loading" :size="$iconSize" /></span>
-    @elseif($icon && $action && $iconPosition === 'start')
-        <x-ui.action-icon :action="$action" :size="$iconSize" />
-    @endif
-    @if(! $iconOnly)<span data-action-label>{{ $slot->isEmpty() ? ($label ?? $actionLabel) : $slot }}</span>@endif
-    @if(! $loading && $icon && $action && $iconPosition === 'end')
-        <x-ui.action-icon :action="$action" :size="$iconSize" />
-    @endif
-@if($isLink)</a>@else</button>@endif
-@if($tooltip)</flux:tooltip>@endif
+

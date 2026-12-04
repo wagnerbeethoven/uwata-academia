@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 /** Nome da rota => motivo de ser pública. */
 const PUBLIC_ROUTES = [
     'home' => 'página inicial',
+    'login' => 'tela de entrada',
 ];
 
 /** Rotas de pacote e do framework (assets do Flux e do Livewire, storage local, health check): fora do guarda. */

@@ -11,6 +11,7 @@
     <body class="uwata-system min-h-screen">
         <a href="#main-content" class="uwata-skip-link">Ir para o conteúdo</a>
         <main id="main-content" tabindex="-1">
+            @if(session('status'))<x-ui.notice variant="success" live class="uwata-l-page uwata-l-page--narrow">{{ session('status') }}</x-ui.notice>@endif
             {{ $slot }}
         </main>
         @fluxScripts
