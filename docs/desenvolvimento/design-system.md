@@ -24,7 +24,7 @@ O que ficou de fora: tudo de treino (sessão, prescrição, exercícios, anamnes
 
 ## Ícones e limpeza pendente
 
-Ícones: Lucide (`lucide-static`, licença em `resources/icons/LUCIDE-LICENSE`), como no uwata-app. `actions.json` mapeia ação para ícone e rótulo; `lucide.json` é gerado a partir dele com `npm run icons:sync`. Ação nova: editar `actions.json` e rodar o script. `ui-v2.css` tem trechos de treino; conferir e remover o que nenhuma tela usar.
+Ícones: Lucide (`lucide-static`, licença em `resources/icons/LUCIDE-LICENSE`), como no uwata-app. `actions.json` mapeia ação para ícone e rótulo; `lucide.json` é gerado a partir dele com `npm run icons:sync`. Ação nova: editar `actions.json` e rodar o script.
 
 ## Sincronizar com o Uwata
 
