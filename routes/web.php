@@ -3,6 +3,7 @@
 use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
 use App\Http\Controllers\Academia\PlanoController;
+use App\Http\Controllers\Academia\ProfessorController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,12 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('planos/{plano}', [PlanoController::class, 'edit'])->whereNumber('plano')->name('planos.edit');
     Route::put('planos/{plano}', [PlanoController::class, 'update'])->whereNumber('plano')->name('planos.update');
     Route::post('planos/{plano}/alternar', [PlanoController::class, 'alternar'])->whereNumber('plano')->name('planos.alternar');
+
+    Route::get('professores', [ProfessorController::class, 'index'])->name('professores.index');
+    Route::get('professores/novo', [ProfessorController::class, 'create'])->name('professores.create');
+    Route::post('professores', [ProfessorController::class, 'store'])->name('professores.store');
+    Route::get('professores/{professor}', [ProfessorController::class, 'show'])->whereNumber('professor')->name('professores.show');
+    Route::post('professores/{professor}/alternar', [ProfessorController::class, 'alternar'])->whereNumber('professor')->name('professores.alternar');
 
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
