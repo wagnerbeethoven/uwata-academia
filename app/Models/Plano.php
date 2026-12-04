@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
+ * @property int $academia_id
  * @property CicloPlano $ciclo
  * @property PlanoStatus $status
  * @property int $preco_centavos

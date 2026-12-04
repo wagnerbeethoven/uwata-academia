@@ -67,7 +67,9 @@ class UwataLoginController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended($user->is_super_admin ? route('admin.academias.index') : route('home'));
+        $academia = $user->is_super_admin ? null : $user->academias()->orderBy('nome')->first();
+
+        return redirect()->intended($academia === null ? route('admin.academias.index') : route('academia.matriculas.index', $academia));
     }
 
     public function logout(Request $request): RedirectResponse

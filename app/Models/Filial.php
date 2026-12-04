@@ -11,6 +11,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $academia_id
+ * @property bool $ativa
+ */
 #[Fillable(['academia_id', 'nome', 'endereco', 'ativa'])]
 class Filial extends Model
 {

@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Academia;
+
+use App\Enums\MatriculaStatus;
+use App\Enums\PlanoStatus;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Academia\CriarMatriculaRequest;
+use App\Models\Academia;
+use App\Models\Filial;
+use App\Models\Matricula;
+use App\Models\Plano;
+use App\Services\GerirMatricula;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class MatriculaController extends Controller
+{
+    public function index(Academia $academia): View
+    {
+        Gate::authorize('viewAny', Matricula::class);
+
+        return view('academia.matriculas.index', [
+            'academia' => $academia,
+            'matriculas' => Matricula::query()->with(['plano', 'filial'])->latest('id')->paginate(25),
+        ]);
+    }
+
+    public function create(Academia $academia): View
+    {
+        Gate::authorize('create', Matricula::class);
+
+        return view('academia.matriculas.create', [
+            'academia' => $academia,
+            'planos' => Plano::query()->where('status', PlanoStatus::Ativo)->orderBy('nome')->get(),
+            'filiais' => Filial::query()->where('ativa', true)->orderBy('nome')->get(),
+        ]);
+    }
+
+    public function store(CriarMatriculaRequest $request, Academia $academia, GerirMatricula $gerir): RedirectResponse
+    {
+        $gerir->criar($request->user(), $request->safe()->only(['email_aluno', 'plano_id', 'filial_id', 'inicio']));
+
+        return to_route('academia.matriculas.index', $academia)->with('status', 'Matrícula criada.');
+    }
+
+    public function suspender(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse
+    {
+        return $this->mudar($request, $academia, $matricula, $gerir, MatriculaStatus::Suspensa, 'Matrícula suspensa.');
+    }
+
+    public function reativar(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse
+    {
+        return $this->mudar($request, $academia, $matricula, $gerir, MatriculaStatus::Ativa, 'Matrícula reativada.');
+    }
+
+    public function cancelar(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse
+    {
+        return $this->mudar($request, $academia, $matricula, $gerir, MatriculaStatus::Cancelada, 'Matrícula cancelada.');
+    }
+
+    private function mudar(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir, MatriculaStatus $destino, string $mensagem): RedirectResponse
+    {
+        Gate::authorize('update', $matricula);
+        $gerir->mudarPara($request->user(), $matricula, $destino);
+
+        return to_route('academia.matriculas.index', $academia)->with('status', $mensagem);
+    }
+}

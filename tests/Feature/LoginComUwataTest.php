@@ -65,13 +65,14 @@ it('logs in a staff member and sends the verifier, not the secret, in the URL', 
     Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/api/oauth/userinfo') && $r->hasHeader('Authorization', 'Bearer at-secreto'));
 });
 
-it('logs in an academia member and sends them home', function () {
+it('logs in an academia member and sends them to their academia', function () {
     $dono = User::factory()->create(['uwata_user_id' => 901, 'password' => null]);
-    Academia::factory()->create()->usuarios()->attach($dono->id, ['papel' => 'dono']);
+    $academia = Academia::factory()->create();
+    $academia->usuarios()->attach($dono->id, ['papel' => 'dono']);
     [$state] = iniciarLogin($this);
     fakeUwata(id: 901);
 
-    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('home'));
+    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('academia.matriculas.index', $academia));
     $this->assertAuthenticatedAs($dono);
 });
 

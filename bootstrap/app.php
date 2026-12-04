@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Middleware\EnsureSuperAdmin;
+use App\Http\Middleware\ResolverAcademia;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
-        $middleware->alias(['super-admin' => EnsureSuperAdmin::class]);
+        $middleware->alias(['super-admin' => EnsureSuperAdmin::class, 'academia' => ResolverAcademia::class]);
+        // A academia tem de estar fixada antes do binding de {filial}, {plano} e {matricula}.
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: ResolverAcademia::class);
         // Troca de senha derruba as sessões abertas em outros dispositivos.
         $middleware->authenticateSessions();
     })

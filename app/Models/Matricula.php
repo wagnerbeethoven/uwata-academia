@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property MatriculaStatus $status
@@ -20,8 +21,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $filial_id
  * @property int $uwata_user_id
  * @property string|null $vaga_key
+ * @property Carbon|null $suspensa_em
  */
-#[Fillable(['academia_id', 'filial_id', 'plano_id', 'uwata_user_id', 'status', 'inicio', 'fim', 'suspensa_em', 'preco_centavos'])]
+#[Fillable(['academia_id', 'filial_id', 'plano_id', 'uwata_user_id', 'aluno_nome', 'status', 'inicio', 'fim', 'suspensa_em', 'preco_centavos'])]
 class Matricula extends Model
 {
     /** @use HasFactory<MatriculaFactory> */

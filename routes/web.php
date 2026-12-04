@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Academia\FilialController;
+use App\Http\Controllers\Academia\MatriculaController;
+use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use Illuminate\Support\Facades\Route;
@@ -21,4 +24,29 @@ Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->gro
     Route::put('academias/{academia}', [AcademiaController::class, 'update'])->whereNumber('academia')->name('academias.update');
     Route::post('academias/{academia}/suspender', [AcademiaController::class, 'suspender'])->whereNumber('academia')->name('academias.suspender');
     Route::post('academias/{academia}/reativar', [AcademiaController::class, 'reativar'])->whereNumber('academia')->name('academias.reativar');
+});
+
+// Área da academia (dono e gestor). A academia vem da URL e é fixada antes do binding (ResolverAcademia);
+// quem não é membro recebe 404.
+Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->name('academia.')->group(function () {
+    Route::get('filiais', [FilialController::class, 'index'])->name('filiais.index');
+    Route::get('filiais/nova', [FilialController::class, 'create'])->name('filiais.create');
+    Route::post('filiais', [FilialController::class, 'store'])->name('filiais.store');
+    Route::get('filiais/{filial}', [FilialController::class, 'edit'])->whereNumber('filial')->name('filiais.edit');
+    Route::put('filiais/{filial}', [FilialController::class, 'update'])->whereNumber('filial')->name('filiais.update');
+    Route::post('filiais/{filial}/alternar', [FilialController::class, 'alternar'])->whereNumber('filial')->name('filiais.alternar');
+
+    Route::get('planos', [PlanoController::class, 'index'])->name('planos.index');
+    Route::get('planos/novo', [PlanoController::class, 'create'])->name('planos.create');
+    Route::post('planos', [PlanoController::class, 'store'])->name('planos.store');
+    Route::get('planos/{plano}', [PlanoController::class, 'edit'])->whereNumber('plano')->name('planos.edit');
+    Route::put('planos/{plano}', [PlanoController::class, 'update'])->whereNumber('plano')->name('planos.update');
+    Route::post('planos/{plano}/alternar', [PlanoController::class, 'alternar'])->whereNumber('plano')->name('planos.alternar');
+
+    Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
+    Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
+    Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
+    Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
+    Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
+    Route::post('matriculas/{matricula}/cancelar', [MatriculaController::class, 'cancelar'])->whereNumber('matricula')->name('matriculas.cancelar');
 });

@@ -12,6 +12,11 @@ enum CicloPlano: string
     case Semestral = 'semestral';
     case Anual = 'anual';
 
+    public function rotulo(): string
+    {
+        return ucfirst($this->value);
+    }
+
     public function meses(): int
     {
         return match ($this) {
