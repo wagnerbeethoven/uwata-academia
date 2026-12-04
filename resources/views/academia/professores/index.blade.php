@@ -20,7 +20,7 @@
                     </x-slot:actions>
                 </x-ui.list-item>
             @empty
-                <x-ui.empty title="Nenhum professor na academia" boxed>Adicione um professor que já tenha conta no {{ config('app.name') }}.</x-ui.empty>
+                <x-ui.empty title="Nenhum professor na academia" boxed>Adicione um professor que já tenha conta no Uwata.</x-ui.empty>
             @endforelse
         </x-layout.stack>
     </x-layout.page>

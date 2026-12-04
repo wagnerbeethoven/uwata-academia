@@ -6,7 +6,7 @@
             <x-ui.form-errors :errors="$errors" />
             <form method="post" action="{{ route('academia.professores.store', $academia) }}" class="uwata-stack-form">
                 @csrf
-                <label for="email_professor">E-mail do professor no {{ config('app.name') }}
+                <label for="email_professor">E-mail do professor no Uwata
                     <input id="email_professor" name="email_professor" type="email" maxlength="255" required value="{{ old('email_professor') }}" @error('email_professor') aria-invalid="true" @enderror>
                     @error('email_professor')<p class="uwata-field-error">{{ $message }}</p>@enderror
                 </label>

@@ -7,7 +7,7 @@
             <form method="post" action="{{ route('admin.academias.store') }}" class="uwata-stack-form">
                 @csrf
                 @include('admin.academias._campos')
-                <label for="email_dono">E-mail do dono no {{ config('app.name') }}
+                <label for="email_dono">E-mail do dono no Uwata
                     <input id="email_dono" name="email_dono" type="email" maxlength="255" required value="{{ old('email_dono') }}" @error('email_dono') aria-invalid="true" @enderror>
                     @error('email_dono')<p class="uwata-field-error">{{ $message }}</p>@enderror
                 </label>

@@ -6,7 +6,7 @@
             @if($alunos === null)
                 <x-ui.notice variant="warning">Não foi possível consultar os alunos no Uwata agora. Tente de novo em instantes.</x-ui.notice>
             @else
-                <p>{{ $alunos['total'] }} {{ $alunos['total'] === 1 ? 'aluno com vínculo ativo' : 'alunos com vínculo ativo' }} no {{ config('app.name') }}.</p>
+                <p>{{ $alunos['total'] }} {{ $alunos['total'] === 1 ? 'aluno com vínculo ativo' : 'alunos com vínculo ativo' }} no Uwata.</p>
                 @forelse($alunos['alunos'] as $aluno)
                     <x-ui.list-item>
                         <div><strong>{{ $aluno['user']->name }}</strong></div>
@@ -15,7 +15,7 @@
                         </x-slot:actions>
                     </x-ui.list-item>
                 @empty
-                    <x-ui.empty title="Nenhum aluno vinculado" boxed>Este professor ainda não tem alunos no {{ config('app.name') }}.</x-ui.empty>
+                    <x-ui.empty title="Nenhum aluno vinculado" boxed>Este professor ainda não tem alunos no Uwata.</x-ui.empty>
                 @endforelse
             @endif
         </x-layout.stack>
