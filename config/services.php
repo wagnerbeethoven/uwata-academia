@@ -14,6 +14,13 @@ return [
     |
     */
 
+    // API de integração do Uwata (identidade e vínculos). Token com escopos users:read e relationships:read.
+    'uwata' => [
+        'url' => env('UWATA_API_URL'),
+        'token' => env('UWATA_API_TOKEN'),
+        'timeout' => (int) env('UWATA_API_TIMEOUT', 5),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
