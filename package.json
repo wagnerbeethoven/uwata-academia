@@ -5,9 +5,12 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "icons:sync": "node scripts/sync-action-icons.mjs"
+        "icons:sync": "node scripts/sync-action-icons.mjs",
+        "test:e2e:setup": "node tests/e2e/setup.mjs",
+        "test:e2e": "npm run test:e2e:setup && playwright test"
     },
     "devDependencies": {
+        "@playwright/test": "1.64.1",
         "@tailwindcss/vite": "^4.0.0",
         "axios": "^1.11.0",
         "concurrently": "^10.0.3",

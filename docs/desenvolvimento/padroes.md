@@ -51,8 +51,8 @@ Rastreado em `uwata-academia#10`:
 - `AlpineCspExpressionsTest`: várias instruções num atributo Alpine quebram no build CSP.
 - `AuthorizationGapsTest`: toda rota exige `auth` ou está em `PUBLIC_ROUTES`. Policy por recurso vira teste próprio em cada módulo.
 - `.githooks/pre-push` (`scripts/pre-push.sh`): `.env`, `ci:check`, `composer audit` e `npm audit` (`scripts/npm-audit.mjs`, com lista de aceitos).
+- Playwright (`npm run test:e2e`, manual, fora do gate): `tests/e2e/width-sweep.spec.js` abre cada tela em 390, 1024, 1280 e 1536 px sem rolagem lateral e sem erro de CSP, e confere a CSP com nonce. Tela nova entra em `SCREENS`. Sobe servidor próprio na porta 8002 com SQLite em `database/e2e.sqlite`.
 
 ## Ainda por trazer
 
 - `AlpineStateEscapingTest`: depende de telas com `x-data` alimentado por query ou input. Trazer quando a primeira existir.
-- Teste de ponta a ponta (Playwright) e varredura de largura em 390, 1024, 1280 e 1536 px.
