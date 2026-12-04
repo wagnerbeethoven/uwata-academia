@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Enums\MatriculaStatus;
+use App\Models\Concerns\PertenceAAcademia;
+use Database\Factories\MatriculaFactory;
+use DomainException;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * @property MatriculaStatus $status
+ * @property int $academia_id
+ * @property int $plano_id
+ * @property int $filial_id
+ * @property int $uwata_user_id
+ * @property string|null $vaga_key
+ */
+#[Fillable(['academia_id', 'filial_id', 'plano_id', 'uwata_user_id', 'status', 'inicio', 'fim', 'suspensa_em', 'preco_centavos'])]
+class Matricula extends Model
+{
+    /** @use HasFactory<MatriculaFactory> */
+    use HasFactory, PertenceAAcademia;
+
+    protected $table = 'matriculas';
+
+    protected function casts(): array
+    {
+        return [
+            'status' => MatriculaStatus::class,
+            'inicio' => 'date',
+            'fim' => 'date',
+            'suspensa_em' => 'datetime',
+            'preco_centavos' => 'integer',
+            'uwata_user_id' => 'integer',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        // A vaga única por aluno e plano é regra do banco: a chave só existe enquanto a matrícula ocupa vaga.
+        static::saving(function (self $matricula): void {
+            // Defesa em profundidade: plano e filial têm de ser da mesma academia da matrícula.
+            foreach ([Plano::class => $matricula->plano_id, Filial::class => $matricula->filial_id] as $model => $id) {
+                if ($model::withoutGlobalScopes()->whereKey($id)->value('academia_id') !== $matricula->academia_id) {
+                    throw new DomainException('Plano e filial precisam ser da mesma academia da matrícula.');
+                }
+            }
+
+            $matricula->vaga_key = $matricula->status->ocupaVaga()
+                ? "plano:{$matricula->plano_id}:aluno:{$matricula->uwata_user_id}"
+                : null;
+        });
+    }
+
+    /** @return BelongsTo<Plano, $this> */
+    public function plano(): BelongsTo
+    {
+        return $this->belongsTo(Plano::class);
+    }
+
+    /** @return BelongsTo<Filial, $this> */
+    public function filial(): BelongsTo
+    {
+        return $this->belongsTo(Filial::class);
+    }
+}
