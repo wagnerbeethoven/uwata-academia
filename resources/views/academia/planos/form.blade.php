@@ -28,6 +28,17 @@
                     </select>
                     @error('ciclo')<p class="uwata-field-error">{{ $message }}</p>@enderror
                 </label>
+                <fieldset>
+                    <legend>Serviços incluídos</legend>
+                    @forelse($servicos as $servico)
+                        <label for="servico-{{ $servico->id }}">
+                            <input id="servico-{{ $servico->id }}" type="checkbox" name="servicos[]" value="{{ $servico->id }}" @checked(in_array($servico->id, array_map('intval', (array) old('servicos', $marcados)), true))>
+                            {{ $servico->nome }}@if(! $servico->ativo) (desativado)@endif
+                        </label>
+                    @empty
+                        <p>Nenhum serviço cadastrado ainda.</p>
+                    @endforelse
+                </fieldset>
                 <x-layout.actions>
                     <x-ui.button type="submit" action="save">Salvar</x-ui.button>
                 </x-layout.actions>

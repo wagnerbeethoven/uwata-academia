@@ -4,6 +4,7 @@ use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
 use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Academia\ProfessorController;
+use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,13 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('planos/{plano}', [PlanoController::class, 'edit'])->whereNumber('plano')->name('planos.edit');
     Route::put('planos/{plano}', [PlanoController::class, 'update'])->whereNumber('plano')->name('planos.update');
     Route::post('planos/{plano}/alternar', [PlanoController::class, 'alternar'])->whereNumber('plano')->name('planos.alternar');
+
+    Route::get('servicos', [ServicoController::class, 'index'])->name('servicos.index');
+    Route::get('servicos/novo', [ServicoController::class, 'create'])->name('servicos.create');
+    Route::post('servicos', [ServicoController::class, 'store'])->name('servicos.store');
+    Route::get('servicos/{servico}', [ServicoController::class, 'edit'])->whereNumber('servico')->name('servicos.edit');
+    Route::put('servicos/{servico}', [ServicoController::class, 'update'])->whereNumber('servico')->name('servicos.update');
+    Route::post('servicos/{servico}/alternar', [ServicoController::class, 'alternar'])->whereNumber('servico')->name('servicos.alternar');
 
     Route::get('professores', [ProfessorController::class, 'index'])->name('professores.index');
     Route::get('professores/novo', [ProfessorController::class, 'create'])->name('professores.create');

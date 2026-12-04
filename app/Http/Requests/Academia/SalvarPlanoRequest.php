@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests\Academia;
 
 use App\Enums\CicloPlano;
+use App\Models\Academia;
 use App\Models\Plano;
 use App\Support\Dinheiro;
 use Illuminate\Foundation\Http\FormRequest;
@@ -35,7 +36,17 @@ class SalvarPlanoRequest extends FormRequest
             'descricao' => ['nullable', 'string', 'max:1000'],
             'preco_centavos' => ['required', 'integer', 'min:1', 'max:99999999'],
             'ciclo' => ['required', Rule::enum(CicloPlano::class)],
+            'servicos' => ['nullable', 'array', 'max:50'],
+            // Só serviço desta academia: id de outra academia cai aqui, não no banco.
+            'servicos.*' => ['integer', Rule::exists('servicos', 'id')->where('academia_id', $this->academiaId())->whereNull('deleted_at')],
         ];
+    }
+
+    private function academiaId(): int
+    {
+        $academia = $this->route('academia');
+
+        return $academia instanceof Academia ? $academia->id : 0;
     }
 
     /** @return array<string, string> */

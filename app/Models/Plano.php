@@ -11,6 +11,7 @@ use Database\Factories\PlanoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -34,5 +35,11 @@ class Plano extends Model
             'ciclo' => CicloPlano::class,
             'status' => PlanoStatus::class,
         ];
+    }
+
+    /** @return BelongsToMany<Servico, $this> */
+    public function servicos(): BelongsToMany
+    {
+        return $this->belongsToMany(Servico::class, 'plano_servico')->orderBy('nome');
     }
 }

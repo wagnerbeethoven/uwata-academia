@@ -14,6 +14,7 @@
                     <div>
                         <strong>{{ $plano->nome }}</strong>
                         <div>{{ Dinheiro::formatar($plano->preco_centavos) }} · {{ $plano->ciclo->rotulo() }}</div>
+                        @if($plano->servicos->isNotEmpty())<div>Inclui: {{ $plano->servicos->pluck('nome')->implode(', ') }}</div>@endif
                     </div>
                     <x-slot:actions>
                         <x-ui.badge :tone="$ativo ? 'success' : 'muted'">{{ $ativo ? 'Ativo' : 'Arquivado' }}</x-ui.badge>
