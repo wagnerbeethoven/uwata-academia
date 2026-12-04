@@ -1,0 +1,179 @@
+/* Diálogos (#133). Contrato em <x-ui.dialog>, <x-ui.confirm-dialog> e <x-ui.video-modal>.
+   O flux:modal e o <dialog> nativo (.uwata-dialog--native) recebem a mesma superfície por tokens.
+   Até 640px o diálogo vira folha inferior: largura toda, presa embaixo, cantos de cima arredondados. */
+
+.uwata-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* Vídeo: fundo mais escuro e acima do cronômetro e dos avisos. */
+.uwata-dialog--media {
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.uwata-dialog__panel {
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-lg);
+    background: var(--system-surface);
+    color: var(--system-text);
+    box-shadow: var(--system-shadow-lg);
+}
+
+.uwata-dialog__panel--sm {
+    max-width: 440px;
+}
+
+.uwata-dialog__panel--md {
+    max-width: 560px;
+}
+
+.uwata-dialog__panel--lg {
+    max-width: 800px;
+    padding: 16px;
+}
+
+.uwata-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.uwata-dialog__title {
+    min-width: 0;
+    margin: 0;
+    color: var(--system-text-heading);
+    font-size: 1.05rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.uwata-dialog__text {
+    margin: 8px 0 0;
+    color: var(--system-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Dois níveis de classe: vence .uwata-app-page button (altura e padding de botão comum). */
+.uwata-dialog .uwata-dialog__close {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--system-border);
+    border-radius: var(--radius-pill);
+    background: var(--system-surface);
+    color: var(--system-text);
+    cursor: pointer;
+}
+
+.uwata-dialog .uwata-dialog__close:hover {
+    background: var(--system-surface-accent);
+}
+
+.uwata-dialog__close:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+}
+
+/* Campo opcional da confirmação (ask({ noteLabel })), ex.: observação da decisão na curadoria. */
+.uwata-dialog__note {
+    display: grid;
+    gap: 4px;
+    margin-top: 14px;
+    color: var(--system-text);
+    font-size: 0.875rem;
+}
+
+fieldset.uwata-dialog__note {
+    min-width: 0;
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+}
+
+fieldset.uwata-dialog__note legend {
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.uwata-dialog__note :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--system-input-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface);
+    color: var(--system-text);
+}
+
+.uwata-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* flux:modal (menos o flyout) e <dialog> nativo: mesma superfície, borda e sombra do .uwata-dialog__panel. */
+:is([data-flux-modal] > dialog:not([data-flux-flyout]), dialog.uwata-dialog--native) {
+    max-height: calc(100dvh - 32px);
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-lg);
+    background: var(--system-surface);
+    color: var(--system-text);
+    box-shadow: var(--system-shadow-lg);
+}
+
+:is([data-flux-modal] > dialog:not([data-flux-flyout]), dialog.uwata-dialog--native)::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 639px) {
+    .uwata-dialog {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .uwata-dialog__panel,
+    :is([data-flux-modal] > dialog:not([data-flux-flyout]), dialog.uwata-dialog--native) {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        max-height: 92dvh;
+        margin: auto 0 0;
+        border-bottom: 0;
+        border-radius: var(--system-radius-lg) var(--system-radius-lg) 0 0;
+    }
+
+    .uwata-dialog__panel {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .uwata-dialog__actions {
+        flex-direction: column-reverse;
+    }
+
+    .uwata-dialog__actions > * {
+        width: 100%;
+    }
+}

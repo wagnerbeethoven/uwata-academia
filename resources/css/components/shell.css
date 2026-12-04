@@ -1,0 +1,720 @@
+.uwata-system-sidebar {
+    border-color: var(--system-border);
+    background: var(--system-surface);
+}
+
+/* Área segura (viewport-fit=cover): no iPad instalado a barra lateral fica sob a barra de status. */
+.uwata-system-sidebar[data-flux-sidebar] {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+    padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+}
+
+.uwata-system-sidebar[data-flux-sidebar-collapsed-desktop] {
+    padding-left: calc(0.5rem + env(safe-area-inset-left, 0px));
+}
+
+.uwata-context-switcher {
+    display: grid;
+    gap: 6px;
+    padding: 8px 12px 12px;
+}
+
+.uwata-context-switcher-label {
+    color: var(--system-text-kicker);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Trilho segmentado: lado a lado quando os nomes cabem, quebra de linha quando não. */
+.uwata-context-switcher-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface-muted);
+}
+
+.uwata-context-switcher-options button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: var(--control-md);
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--system-radius-sm) - 3px);
+    background: transparent;
+    color: var(--system-text-muted);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium, 500);
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.uwata-context-switcher-options button:hover {
+    color: var(--system-text);
+    background: color-mix(in srgb, var(--system-surface) 60%, transparent);
+}
+
+.uwata-context-switcher-options button[aria-pressed='true'] {
+    border-color: var(--system-nav-active-border, var(--system-border-strong));
+    background: var(--system-nav-active-bg);
+    color: var(--system-text-heading, var(--system-text));
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--system-shadow-sm);
+    cursor: default;
+}
+
+.uwata-context-switcher-options button:focus-visible {
+    outline: 2px solid var(--system-focus, var(--forest));
+    outline-offset: 1px;
+}
+
+.uwata-sidebar-logo {
+    color: #141414;
+}
+
+.dark .uwata-sidebar-logo,
+.dark .uwata-mobile-logo {
+    color: #f0f0f0;
+}
+
+.uwata-system-sidebar nav a:not([data-current]) {
+    color: var(--system-text-muted);
+}
+
+.uwata-system-sidebar nav a:hover {
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+}
+
+.uwata-system-sidebar [data-flux-sidebar-profile] {
+    color: var(--system-text-heading);
+}
+
+.uwata-system-sidebar [data-flux-sidebar-profile] .truncate {
+    color: inherit;
+}
+
+.uwata-system-sidebar [data-flux-sidebar-profile] [data-flux-avatar] {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+.uwata-system-sidebar [data-flux-sidebar-profile] [data-flux-avatar] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.uwata-system-main {
+    background: var(--system-bg);
+}
+
+/* ── Mobile header ── */
+.uwata-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    height: calc(52px + env(safe-area-inset-top, 0px));
+    padding: 0 16px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid var(--system-border);
+    background: var(--system-surface);
+}
+
+@media (max-width: 1023px) {
+    body.uwata-system {
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: none;
+    }
+
+    .uwata-system-sidebar {
+        display: none;
+    }
+
+    .uwata-system-main {
+        width: 100%;
+    }
+
+    .uwata-mobile-header {
+        display: flex;
+    }
+}
+
+.uwata-mobile-logo {
+    flex-shrink: 0;
+    min-height: 44px;
+    color: #141414;
+}
+
+.uwata-system-sidebar .text-zinc-400 {
+    color: var(--system-text-muted);
+}
+
+.uwata-settings-layout [data-content],
+.uwata-settings-layout [data-flux-subheading],
+.uwata-settings-layout [data-flux-text] {
+    color: var(--system-text-muted);
+}
+
+.uwata-system [data-flux-description] {
+    color: var(--system-text-muted);
+}
+
+.uwata-system :is(input, textarea, select)[data-flux-control]:not([type='checkbox']):not([type='radio']) {
+    min-width: 0;
+    max-width: 100%;
+    border-color: var(--system-input-border);
+    background-color: var(--system-input-bg);
+    color: var(--system-text);
+}
+
+.uwata-system :is(input, textarea)[data-flux-control]::placeholder {
+    color: var(--system-text-muted);
+}
+
+.uwata-settings-layout,
+.uwata-settings-layout > * {
+    min-width: 0;
+}
+
+.uwata-settings-layout :is(h1, h2) {
+    overflow-wrap: break-word;
+}
+
+/* Traço fino separa o título da tela da palavra "uwata" do logo. */
+.uwata-mobile-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding-left: 12px;
+    border-left: 1px solid var(--system-border-strong);
+    color: var(--system-text-heading);
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.uwata-mobile-title:empty {
+    border-left: 0;
+}
+
+.uwata-mobile-more {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--system-radius-sm);
+    background: transparent;
+    color: var(--system-text-muted);
+    cursor: pointer;
+    transition: background var(--transition-interactive), color var(--transition-interactive);
+}
+
+.uwata-mobile-more:hover {
+    background: var(--system-hover-bg);
+    color: var(--system-text-heading);
+}
+
+.uwata-mobile-more:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+}
+
+/* ── Mobile bottom sheet ── */
+.uwata-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.uwata-sheet {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: grid;
+    gap: 4px;
+    padding: 12px 20px calc(56px + env(safe-area-inset-bottom, 0px) + 20px);
+    border-radius: var(--system-radius-lg) var(--system-radius-lg) 0 0;
+    background: var(--system-surface);
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+}
+
+.uwata-sheet-enter,
+.uwata-sheet-leave {
+    transition: transform 0.25s ease;
+}
+
+.uwata-sheet-enter-start {
+    transform: translateY(100%);
+}
+
+.uwata-sheet-enter-end {
+    transform: translateY(0);
+}
+
+.uwata-sheet-handle {
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 8px;
+    border-radius: 2px;
+    background: var(--system-border-strong);
+}
+
+.uwata-sheet-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--system-border);
+}
+
+.uwata-sheet-user div {
+    display: grid;
+    min-width: 0;
+}
+
+.uwata-sheet-user strong {
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-sheet-user span {
+    color: var(--system-text-muted);
+    font-size: 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.uwata-sheet-nav {
+    display: grid;
+    padding: 8px 0;
+}
+
+.uwata-sheet-nav a,
+.uwata-sheet-nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--l-touch);
+    padding: 8px 4px;
+    border-radius: var(--system-radius-sm);
+    color: var(--system-text);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: background 0.15s ease;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.uwata-sheet-nav a:hover,
+.uwata-sheet-nav button:hover {
+    background: var(--system-hover-bg);
+}
+
+.uwata-sheet-logout {
+    border-top: 1px solid var(--system-border);
+    padding-top: 8px;
+}
+
+.uwata-sheet-logout button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--l-touch);
+    padding: 8px 4px;
+    border: none;
+    border-radius: var(--system-radius-sm);
+    background: transparent;
+    color: var(--system-severity-danger);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.uwata-sheet-logout button:hover {
+    background: var(--system-hover-bg);
+}
+
+/* ── Mobile bottom bar ── */
+.uwata-bottom-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: none;
+    align-items: stretch;
+    justify-content: space-around;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    border-top: 1px solid var(--system-border);
+    background: var(--system-surface);
+}
+
+@media (max-width: 1023px) {
+    .uwata-bottom-bar {
+        display: flex;
+    }
+
+    /* Barra de ação fixa (x-layout.actions sticky) para acima da navegação inferior. */
+    :root {
+        --l-bottom-offset: calc(56px + env(safe-area-inset-bottom, 0px));
+        --l-bottom-safe: 0px;
+    }
+}
+
+.uwata-bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+    /* 5 itens a 360px deixam ~72px cada: "Acompanhar" só cabe sem folga lateral e em 11px.
+       Folga e corpo crescem com a tela até 4px e 12px (cerca de 410px), sem degrau. */
+    padding: 6px clamp(0px, calc(2vw - 7.2px), 4px);
+    color: var(--system-text-muted);
+    font-size: clamp(0.6875rem, calc(3.8px + 2vw), 0.75rem);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: color var(--transition-interactive);
+}
+
+.uwata-bottom-item svg {
+    flex-shrink: 0;
+}
+
+.uwata-bottom-item span {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.uwata-bottom-item:hover,
+.uwata-bottom-item.is-active {
+    color: var(--forest);
+}
+
+.uwata-bottom-item.is-active {
+    position: relative;
+}
+
+.uwata-bottom-item.is-active::after {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 20px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--forest);
+    content: '';
+    transform: translateX(-50%);
+}
+
+.uwata-bottom-item.is-active svg {
+    stroke-width: 2.2;
+}
+
+/* ── Mobile "Mais": folha com todas as seções, acima da barra ── */
+.uwata-bottom-bar.is-raised {
+    z-index: 46;
+}
+
+.uwata-bottom-more {
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.uwata-bottom-more svg {
+    transition: transform 0.2s ease;
+}
+
+.uwata-bottom-more[aria-expanded='true'] {
+    color: var(--system-text-heading);
+}
+
+.uwata-bottom-more[aria-expanded='true'] svg {
+    transform: rotate(45deg);
+}
+
+.uwata-bottom-item:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: -4px;
+}
+
+.uwata-more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.uwata-more-sheet {
+    position: fixed;
+    right: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    z-index: 46;
+    display: grid;
+    gap: 16px;
+    max-height: calc(100dvh - 56px - env(safe-area-inset-bottom, 0px) - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px 16px 16px;
+    border-top: 1px solid var(--system-border);
+    border-radius: var(--system-radius-lg) var(--system-radius-lg) 0 0;
+    background: var(--system-surface);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.14);
+}
+
+@media (min-width: 1024px) {
+    .uwata-more-backdrop,
+    .uwata-more-sheet {
+        display: none;
+    }
+}
+
+.uwata-more-heading {
+    margin: 0 0 8px 4px;
+    color: var(--system-text-kicker);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 4px;
+}
+
+.uwata-more-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 72px;
+    padding: 10px 6px;
+    border-radius: var(--system-radius-sm);
+    color: var(--system-text);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.uwata-more-item:hover {
+    background: var(--system-hover-bg);
+}
+
+.uwata-more-item:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: -2px;
+}
+
+.uwata-more-item.is-active {
+    background: var(--system-nav-active-bg);
+    color: var(--forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uwata-bottom-more svg {
+        transition: none;
+    }
+}
+
+@media (max-width: 1023px) {
+    .uwata-system-main {
+        padding: 8px;
+        padding-right: max(8px, env(safe-area-inset-right, 0px));
+        padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 8px);
+        padding-left: max(8px, env(safe-area-inset-left, 0px));
+    }
+}
+
+.uwata-system-nav [data-current] {
+    background: var(--system-nav-active-bg);
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Item da barra lateral (x-ui.sidebar-item): mesmas medidas do flux:sidebar.item, escritas uma vez aqui. */
+.uwata-sidebar-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 32px;
+    margin-block: 1px;
+    padding-inline: 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: var(--font-weight-medium);
+    text-align: start;
+}
+
+.uwata-sidebar-item[data-current] {
+    border-color: var(--system-nav-active-border);
+}
+
+.uwata-sidebar-item svg {
+    flex-shrink: 0;
+}
+
+.uwata-sidebar-item [data-content] {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Barra recolhida: só o ícone; o rótulo continua como nome acessível do link. */
+[data-flux-sidebar-collapsed-desktop] .uwata-sidebar-item {
+    justify-content: center;
+    width: 40px;
+}
+
+[data-flux-sidebar-collapsed-desktop] .uwata-sidebar-item [data-content] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.uwata-system-sidebar:not([data-flux-sidebar-collapsed-desktop]) .uwata-sidebar-tip {
+    display: none;
+}
+
+.uwata-sidebar-tip {
+    position: relative;
+    overflow: visible;
+    padding: 8px 10px;
+    border-radius: var(--system-radius-sm);
+    background: oklch(0.274 0.006 286.033);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1rem;
+    cursor: default;
+}
+
+.dark .uwata-sidebar-tip {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: oklch(0.37 0.013 285.805);
+}
+
+/* Sprite de x-ui.nav-sprite: fora do fluxo para não ocupar célula no grid do body. */
+.uwata-svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.uwata-system-nav [data-flux-sidebar-item] .uwata-category-icon,
+.uwata-bottom-item svg.uwata-category-icon,
+.uwata-more-item svg.uwata-category-icon {
+    color: inherit;
+}
+
+.uwata-nav-label {
+    margin: 20px 12px 4px;
+    color: var(--system-text-kicker);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-nav-label:first-child {
+    margin-top: 4px;
+}
+
+/* Cabeçalho de tela migrada (x-layout.cluster as="header" data-page-heading): título no primeiro bloco. */
+[data-page-heading] {
+    align-items: flex-start;
+    padding-bottom: var(--l-space-base);
+    border-bottom: 1px solid var(--system-border);
+}
+
+[data-page-heading] > div:first-child {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+[data-page-heading] h1 {
+    margin: 0;
+    color: var(--system-text-heading);
+    font-size: var(--text-headline);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.uwata-role-divider {
+    border: none;
+    border-top: 1px solid var(--system-border);
+    margin: 40px 0 0;
+}
+
+.uwata-role-divider-label {
+    margin: 12px 0 20px;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--system-text-muted);
+}
+
+.uwata-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Modo foco (sessão aberta no visual novo): sem cabeçalho e sem navegação inferior no celular. A barra de ação
+   presa cola no pé da tela e cobre a área segura sozinha. */
+@media (max-width: 1023px) {
+    body.uwata-focus-mode {
+        --l-bottom-offset: 0px;
+        --l-bottom-safe: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.uwata-focus-mode .uwata-system-main {
+        padding-bottom: 8px;
+    }
+}

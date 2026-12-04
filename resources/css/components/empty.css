@@ -1,0 +1,44 @@
+/* Estado vazio (#127): x-ui.empty. Um estilo só; a tela decide apenas onde ele fica (grid-column etc.). */
+
+.uwata-empty {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    margin: 0;
+    color: var(--system-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.uwata-empty__title {
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* .uwata-system na frente: vence .uwata-panel > p:not(.uwata-kicker) quando o vazio é o próprio painel. */
+.uwata-system .uwata-empty > .uwata-empty__text {
+    margin: 0;
+}
+
+.uwata-empty__action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Lista ou grade inteira vazia. */
+.uwata-empty--boxed {
+    justify-items: center;
+    padding: 32px 16px;
+    text-align: center;
+}
+
+.uwata-empty--boxed .uwata-empty__action {
+    justify-content: center;
+}
+
+/* Numa grade (x-layout.grid), o vazio ocupa a linha inteira. */
+.uwata-l-grid > .uwata-empty {
+    grid-column: 1 / -1;
+}

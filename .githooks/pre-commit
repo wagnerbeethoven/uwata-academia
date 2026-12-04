@@ -1,0 +1,24 @@
+#!/bin/sh
+# Gate de qualidade local (mesmo padrão do Uwata): lint, PHPStan nível 7 e testes antes de cada commit.
+# Ative uma vez por clone: git config core.hooksPath .githooks
+
+COMPOSER="$HOME/.config/herd/bin/composer.bat"
+if [ -f "$COMPOSER" ]; then
+    "$COMPOSER" ci:check
+else
+    composer ci:check
+fi
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "Testes falharam. Commit cancelado. Corrija os erros acima antes de comitar."
+    exit 1
+fi
+
+# Não deixa .env nem segredo entrar no commit (só .env.example é permitido).
+tracked="$(git diff --cached --name-only --diff-filter=ACM -- '.env*' '**/.env*' ':!:.env.example')"
+if [ -n "$tracked" ]; then
+    echo "Arquivo .env no commit (só .env.example é permitido):"
+    echo "$tracked"
+    exit 1
+fi

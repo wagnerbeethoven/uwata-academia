@@ -1,0 +1,204 @@
+.uwata-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px 12px;
+    margin-block: 16px;
+    padding: 12px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius);
+    background: var(--system-surface);
+}
+
+.uwata-system .uwata-filter-bar > label {
+    display: grid;
+    gap: 4px;
+    flex: 1 1 190px;
+    min-width: 0;
+    font-family: var(--font-sans);
+    font-size: .8125rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+    color: var(--system-text-muted);
+}
+
+.uwata-filter-bar :is(input:not([type='hidden']):not([type='checkbox']):not([type='radio']), select) {
+    min-height: 40px;
+    height: 40px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--system-input-border);
+    border-radius: var(--system-radius-sm);
+    background-color: var(--system-input-bg);
+    color: var(--system-text);
+    font-family: var(--font-sans);
+    font-size: .875rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.4;
+}
+
+.uwata-filter-bar__actions,
+.uwata-filter-bar__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.uwata-filter-bar select {
+    padding-right: 30px;
+}
+
+.uwata-system .uwata-filter-bar > .uwata-filter-bar__wide,
+.uwata-filter-bar__footer {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+/* The disclosure already provides its border and surface. */
+.uwata-filter-bar--embedded {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.uwata-filter-bar__actions > a,
+.uwata-filter-bar__chips > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.uwata-filter-bar :is(input, select, button, a):focus-visible {
+    outline: 2px solid var(--system-accent);
+    outline-offset: 3px;
+}
+
+.uwata-filter-bar__chips,
+.uwata-filter-bar__count {
+    flex-basis: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.uwata-filter-bar__count {
+    margin: 0 0 16px;
+    color: var(--system-text-muted);
+    font-size: .8125rem;
+}
+
+.uwata-filter-bar__chips {
+    margin-bottom: 16px;
+}
+
+/* Touch targets stay generous; 16px fields avoid focus zoom on mobile Safari. */
+@media (pointer: coarse), (max-width: 639px) {
+    .uwata-filter-bar :is(input:not([type='hidden']):not([type='checkbox']):not([type='radio']), select) {
+        min-height: 44px;
+        height: 44px;
+        font-size: 1rem;
+    }
+}
+
+.uwata-filter-bar--chips .uwata-filter-bar__chips > a {
+    padding-inline: 12px;
+    border: 1px solid var(--system-input-border);
+    border-radius: var(--system-radius-sm);
+    color: var(--system-text);
+}
+
+@media (max-width: 639px) {
+    .uwata-system .uwata-filter-bar > label,
+    .uwata-filter-bar__actions {
+        flex-basis: 100%;
+    }
+}
+
+.uwata-filter-bar__chip-list {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.uwata-filter-bar__chip-list a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 14px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--radius-pill);
+    background: var(--system-surface);
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.uwata-filter-bar__chip-list a:hover {
+    border-color: var(--system-border-strong);
+    color: var(--system-text-heading);
+}
+
+.uwata-filter-bar__chip-list a:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 3px;
+}
+
+.uwata-filter-bar__chip-list a[aria-current] {
+    border-color: var(--system-accent);
+    box-shadow: inset 0 0 0 1px var(--system-accent);
+    color: var(--system-text-heading);
+}
+
+.uwata-filter-bar__chip-list a span {
+    display: inline-grid;
+    min-width: 24px;
+    height: 24px;
+    place-items: center;
+    padding-inline: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--system-tab-badge);
+    color: var(--system-text);
+    font-size: 0.75rem;
+}
+
+.uwata-filter-bar__chip-list a[aria-current] span {
+    background: var(--system-accent);
+    color: var(--system-primary-text);
+}
+
+@media (max-width: 767px) {
+    /* Faixa rolável como .uwata-exercise-index; o padding evita cortar o foco. */
+    .uwata-filter-bar__chip-list {
+        flex-wrap: nowrap;
+        margin: -4px;
+        padding: 4px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .uwata-filter-bar__chip-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .uwata-filter-bar__chip-list a {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+}
+.uwata-app-page .uwata-filter-disclosure {
+    margin-block: 16px;
+}
+
+.uwata-filter-disclosure > .uwata-filter-disclosure__content {
+    padding: 12px;
+}

@@ -1,0 +1,86 @@
+/* Toasts de retorno (x-ui.flash-toasts). No topo: embaixo já ficam a barra do celular,
+   o cronômetro de descanso, o botão de feedback e o aviso de sincronização. */
+.uwata-system .uwata-toasts {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(400px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.uwata-system .uwata-toast {
+    --toast-accent: var(--system-severity-ok);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 4px 4px 4px 14px;
+    /* Tom da função sobre a superfície opaca: claro no tema claro, escuro no escuro. */
+    border: 1px solid color-mix(in srgb, var(--toast-accent) 40%, var(--system-surface));
+    border-radius: var(--system-radius-sm);
+    background: color-mix(in srgb, var(--toast-accent) 12%, var(--system-surface));
+    color: var(--system-text);
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1.45;
+    box-shadow: var(--system-shadow-lg);
+    pointer-events: auto;
+}
+
+.uwata-system .uwata-toast.is-info { --toast-accent: var(--system-info); }
+.uwata-system .uwata-toast.is-warning { --toast-accent: var(--system-severity-warn); }
+.uwata-system .uwata-toast.is-error { --toast-accent: var(--system-severity-danger); }
+
+.uwata-system .uwata-toast__icon {
+    display: flex;
+    flex: 0 0 auto;
+    margin-top: 12px;
+    color: var(--toast-accent);
+}
+
+.uwata-system .uwata-toast__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 0;
+    overflow-wrap: break-word;
+}
+
+.uwata-system .uwata-toast__title {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-system .uwata-toast__close {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--system-radius-sm);
+    background: none;
+    color: var(--system-text-muted);
+    cursor: pointer;
+}
+
+.uwata-system .uwata-toast__close:hover { color: var(--system-text); background: color-mix(in srgb, var(--toast-accent) 16%, var(--system-surface)); }
+.uwata-system .uwata-toast__close:focus-visible { outline: 2px solid var(--system-accent); outline-offset: 1px; }
+
+/* Abaixo do cabeçalho fixo do celular, centralizado entre as margens. */
+@media (max-width: 1023px) {
+    .uwata-system .uwata-toasts {
+        top: calc(52px + env(safe-area-inset-top, 0px) + 8px);
+        left: max(16px, env(safe-area-inset-left, 0px));
+        width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uwata-system .uwata-toast { transition: none !important; } /* sobrepõe o x-transition do Alpine */
+}

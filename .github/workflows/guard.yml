@@ -1,0 +1,27 @@
+name: Guard
+
+# O gate de qualidade (lint, PHPStan, testes) roda na máquina do responsável, no pre-commit.
+# Aqui só barra o que nunca pode entrar na main: .env versionado.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Barrar .env versionado
+        run: |
+          tracked="$(git ls-files -- '.env*' '**/.env*' ':!:.env.example')"
+          if [ -n "$tracked" ]; then
+            echo "::error::Arquivo .env versionado (só .env.example é permitido):"
+            echo "$tracked"
+            exit 1
+          fi

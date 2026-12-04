@@ -1,0 +1,256 @@
+/* Campo de formulário (#124): rótulo, indicador, controle, ajuda e erro num lugar só.
+   Altura pela escala dos controles (--control-md, 40px), a mesma do botão. Guia: docs/design/layout.md. */
+
+.uwata-stack-form {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* Cabeçalho em linha: nome, "*" (form-labels.js) ou "Opcional" e ajuda na mesma linha, quebrando só
+   quando não cabem. Controle, erro e ajuda em texto descem para a linha de baixo, na largura toda. */
+.uwata-stack-form label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-stack-form label > :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea, div, p, ul, [role="alert"]) {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+/* .uwata-control: o mesmo controle fora de .uwata-stack-form (linha de grade, card de configuração). */
+.uwata-stack-form input:not([type="radio"]):not([type="checkbox"]),
+.uwata-stack-form textarea,
+.uwata-stack-form select,
+.uwata-system .uwata-control {
+    width: 100%;
+    min-height: var(--control-md);
+    padding: 4px 11px;
+    border: 1px solid var(--system-input-border, var(--system-border-strong));
+    border-radius: var(--system-radius-sm);
+    background-color: var(--system-input-bg);
+    color: var(--system-text);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+/* Campo curto (número, data, hora, telefone) não estica até a borda do formulário; em grade, a coluna manda.
+   Margem em vez de max-width: a base continua 100% e o controle desce para baixo do nome antes de encolher. */
+.uwata-stack-form label > input:is([type="number"], [type="date"], [type="time"], [type="tel"]) {
+    margin-inline-end: max(0px, 100% - 20rem);
+}
+
+.uwata-stack-form input::placeholder,
+.uwata-stack-form textarea::placeholder,
+.uwata-system .uwata-control::placeholder {
+    color: var(--system-text-kicker);
+}
+
+.uwata-stack-form input:not([type="radio"]):not([type="checkbox"]):hover,
+.uwata-stack-form textarea:hover,
+.uwata-stack-form select:hover,
+.uwata-system .uwata-control:hover {
+    border-color: var(--forest);
+}
+
+.uwata-stack-form input:not([type="radio"]):not([type="checkbox"]):focus,
+.uwata-stack-form textarea:focus,
+.uwata-stack-form select:focus,
+.uwata-system .uwata-control:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--system-accent) 38%, transparent);
+    outline: none;
+}
+
+.uwata-stack-form input[aria-invalid="true"],
+.uwata-stack-form textarea[aria-invalid="true"],
+.uwata-stack-form select[aria-invalid="true"],
+.uwata-system .uwata-control[aria-invalid="true"] {
+    border-color: var(--system-severity-danger);
+}
+
+.uwata-stack-form input[aria-invalid="true"]:focus,
+.uwata-stack-form textarea[aria-invalid="true"]:focus,
+.uwata-stack-form select[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--system-severity-danger) 20%, transparent);
+}
+
+.uwata-stack-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.uwata-stack-form select,
+.uwata-system select.uwata-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23595959' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+}
+
+.uwata-stack-form input:disabled,
+.uwata-stack-form textarea:disabled,
+.uwata-stack-form select:disabled,
+.uwata-system .uwata-control:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: var(--system-surface-muted);
+}
+
+.uwata-stack-form label > span[role="alert"] {
+    color: var(--system-severity-danger);
+    font-size: 0.8rem;
+    font-weight: var(--font-weight-normal, 400);
+}
+
+/* Indicador de campo opcional, ao lado do nome. */
+.uwata-optional {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-normal, 400);
+}
+
+/* Campos lado a lado: 3 colunas (ou 2 com -two); uma só abaixo de md. */
+.uwata-form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.uwata-form-row-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Campo e ação na mesma linha (e-mail pendente, decisão de reconhecimento). */
+.uwata-inline-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.uwata-inline-form > label {
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-inline-form > div {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.uwata-inline-form input,
+.uwata-inline-form select {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: var(--control-md);
+    padding: 0 13px;
+    border: 1px solid var(--system-input-border, var(--system-border-strong));
+    border-radius: var(--system-radius-sm);
+    background-color: var(--system-input-bg);
+    color: var(--system-text);
+    font: inherit;
+}
+
+/* Espaço para a seta do select (base.css). */
+.uwata-inline-form select {
+    padding-right: 30px;
+}
+
+@media (max-width: 767px) {
+    .uwata-form-row,
+    .uwata-form-row-two {
+        grid-template-columns: 1fr;
+    }
+
+    .uwata-inline-form > div {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .uwata-inline-form button {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
+/* Resumo de erros do formulário (x-ui.form-errors). */
+.uwata-field-error {
+    padding: 1rem 1.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--system-severity-danger) 35%, var(--system-border));
+    background: var(--system-severity-danger-bg);
+    color: var(--system-text);
+}
+
+.uwata-field-error > strong {
+    color: var(--system-severity-danger);
+    display: block;
+    margin-block-end: 0.5rem;
+}
+
+.uwata-field-error ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+    margin-block-start: 0.5rem;
+}
+
+.uwata-field-error li {
+    margin-block-end: 0.25rem;
+    line-height: 1.5;
+}
+
+.uwata-error-actions {
+    margin-block-start: 0.75rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--system-severity-danger) 20%, transparent);
+    color: var(--system-text);
+}
+
+.uwata-error-actions p {
+    font-weight: 600;
+    margin-block-end: 0.25rem;
+}
+
+.uwata-error-actions ul {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+}
+
+.uwata-error-actions li {
+    margin-block-end: 0.25rem;
+    line-height: 1.5;
+}
+
+/* Seletor de arquivo: o botão nativo tem ~20px; padding leva a 32px (escala de controle) sem fixar altura. */
+.uwata-system input[type="file"]::file-selector-button {
+    margin-inline-end: 0.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--system-input-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.uwata-system input[type="file"]::file-selector-button:hover {
+    background: var(--system-surface-muted);
+}

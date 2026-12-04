@@ -1,0 +1,90 @@
+/* Bloco recolhível (#128). Contrato em <x-ui.disclosure>: resumo de 48px com título, meta e contagem; seta única à direita.
+   Variante --flush: sem caixa, divisória no topo, para dentro de cartão ou lista.
+   Regra de tela que mexe no conteúdo mira .uwata-disclosure__content, não > div ou > form. */
+
+.uwata-disclosure {
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius);
+    background: var(--system-surface);
+    color: var(--system-text);
+    font-size: 0.875rem;
+}
+
+.uwata-disclosure--flush {
+    border: 0;
+    border-top: 1px solid var(--system-border);
+    border-radius: 0;
+    background: transparent;
+}
+
+.uwata-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.uwata-disclosure > summary::after {
+    content: '';
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    margin-inline: 4px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.uwata-disclosure[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.uwata-disclosure > summary:hover {
+    background: var(--system-surface-accent);
+}
+
+.uwata-disclosure[open] > summary {
+    border-bottom: 1px solid var(--system-border);
+}
+
+.uwata-disclosure__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    min-width: 0;
+}
+
+.uwata-disclosure__meta {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-regular);
+}
+
+.uwata-disclosure__content {
+    padding: 16px;
+}
+
+.uwata-disclosure__content > :first-child {
+    margin-top: 0;
+}
+
+.uwata-disclosure__content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Título e texto secundário empilhados no resumo (ex.: divulgação da página pública). */
+.uwata-disclosure--stacked .uwata-disclosure__text {
+    flex-direction: column;
+    align-items: flex-start;
+}

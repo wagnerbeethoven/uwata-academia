@@ -1,0 +1,1624 @@
+/* Novo visual (FEATURE_UI_V2): componentes compartilhados de components/ui/.
+   Só tokens de base.css (claro e escuro) e as cores de treino de workout-color.css.
+   Seções sem moldura: o espaço separa, não a borda. Alvos de toque com 44px no mínimo. */
+
+/* ── Marcador do treino (<x-ui.marker>) ── */
+.uwata-v2-marker {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: 999px;
+    background: var(--treino);
+    color: var(--treino-on);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.uwata-v2-marker--sm {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+}
+
+.uwata-v2-marker--md {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+}
+
+.uwata-v2-marker--lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.25rem;
+}
+
+/* Badge: marcador em quadrado arredondado, no canto das peças e na linha do próximo treino. */
+.uwata-v2-marker--square {
+    border-radius: 30%;
+}
+
+/* ── Destaque (<x-ui.hero>) ── */
+.uwata-v2-hero {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: var(--treino-surface);
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-hero--brand {
+    background: var(--system-primary-bg);
+    color: var(--system-primary-text);
+}
+
+.uwata-v2-hero-kicker {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.uwata-v2-hero-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.uwata-v2-hero-body {
+    font-size: 0.9375rem;
+}
+
+.uwata-v2-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* ── Cabeçalho de seção (<x-ui.section-header>) ── */
+.uwata-v2-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.uwata-v2-section-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-section-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--system-focus);
+    text-decoration: none;
+}
+
+.uwata-v2-section-link:hover {
+    text-decoration: underline;
+}
+
+.uwata-v2-section-aside {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+/* ── Número (<x-ui.hero-stat>) ── */
+.uwata-v2-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.125rem;
+}
+
+.uwata-v2-stat-value {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.uwata-v2-stat-label {
+    font-size: 0.8125rem;
+}
+
+/* ── Semana (<x-ui.week-strip>) ── */
+.uwata-v2-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-v2-week-day {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-week-label {
+    font-size: 0.75rem;
+}
+
+.uwata-v2-week-day--today .uwata-v2-week-label {
+    font-weight: 700;
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-week-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.uwata-v2-week-mark--filled {
+    background: var(--treino, var(--system-primary-bg));
+    color: var(--treino-on, var(--system-primary-text));
+}
+
+.uwata-v2-week-mark--outline {
+    border: 2px solid var(--treino, var(--system-border-strong));
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-week-mark--dashed {
+    border: 2px dashed var(--system-text-muted);
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-week-mark--rest::before {
+    content: '';
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--system-border-strong);
+}
+
+.uwata-v2-week-day--today .uwata-v2-week-mark {
+    box-shadow: 0 0 0 2px var(--system-bg), 0 0 0 4px var(--system-text-heading);
+}
+
+/* ── Carrossel (<x-ui.carousel>) ── */
+.uwata-v2-carousel {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.25rem 0.25rem 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+}
+
+.uwata-v2-carousel > li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+/* Foco do teclado na própria lista (rola pelas setas quando os itens não têm link). */
+.uwata-v2-carousel:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+    .uwata-v2-carousel {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+}
+
+/* ── Cartão de treino (<x-ui.workout-tile>): peça de 148px, imagem em cima, nome e contexto embaixo ── */
+.uwata-v2-tile {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    width: 9.25rem;
+    color: var(--system-text-heading);
+    text-decoration: none;
+}
+
+.uwata-v2-tile-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 10.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    background: var(--treino-surface);
+}
+
+a.uwata-v2-tile:hover .uwata-v2-tile-media {
+    box-shadow: var(--system-shadow-sm);
+}
+
+.uwata-v2-tile-badge {
+    position: absolute;
+    top: 0.625rem;
+    left: 0.625rem;
+}
+
+.uwata-v2-tile-media .uwata-workout-body {
+    width: 4.25rem;
+}
+
+.uwata-v2-tile-title {
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.uwata-v2-tile-context {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-tile-context--highlight {
+    font-weight: 600;
+    color: var(--treino);
+}
+
+/* ── Linha de lista (<x-ui.list-row>, dentro de .uwata-v2-list) ── */
+.uwata-v2-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-v2-list > li + li {
+    border-top: 1px solid var(--system-border);
+    margin-left: 3.25rem; /* recuo: alinha a divisória ao texto, depois do ícone de 40px */
+}
+
+.uwata-v2-list > li + li > .uwata-v2-row {
+    margin-left: -3.25rem;
+}
+
+.uwata-v2-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
+    color: var(--system-text);
+    text-decoration: none;
+}
+
+.uwata-v2-row--link:hover .uwata-v2-row-title {
+    text-decoration: underline;
+}
+
+.uwata-v2-row-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+}
+
+.uwata-v2-row-icon--neutral {
+    background: var(--system-surface-muted);
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-row-icon--info {
+    background: var(--system-info-bg);
+    color: var(--system-info);
+}
+
+.uwata-v2-row-icon--warn {
+    background: var(--system-severity-warn-bg);
+    color: var(--system-severity-warn);
+}
+
+.uwata-v2-row-icon--danger {
+    background: var(--system-severity-danger-bg);
+    color: var(--system-severity-danger);
+}
+
+.uwata-v2-row-icon--ok {
+    background: var(--system-severity-ok-bg);
+    color: var(--system-severity-ok);
+}
+
+.uwata-v2-row-leading {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+}
+
+.uwata-v2-row-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.uwata-v2-row-title {
+    font-weight: 600;
+    color: var(--system-text-heading);
+    overflow-wrap: anywhere;
+}
+
+.uwata-v2-row-detail {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-row-trailing,
+.uwata-v2-row-chevron {
+    flex: none;
+    color: var(--system-text-muted);
+}
+
+/* ── Foco visível em tudo que é clicável ── */
+.uwata-v2-section-link:focus-visible,
+.uwata-v2-tile:focus-visible,
+.uwata-v2-row--link:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+}
+
+.uwata-v2-tile:focus-visible {
+    border-radius: 1.25rem;
+}
+
+/* ── Início do aluno (home/student-v2) ── */
+.uwata-home-v2 {
+    display: grid;
+    /* Track auto cresceria até o min-content do carrossel e esticaria a página inteira. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    /* Largura da tela vem do arquétipo: sem modificador, coluna estreita (45rem). `uwata-l-page--medium` e `--wide`
+       (layout/primitives.css) só trocam esta variável; o respiro lateral continua da casca. */
+    max-width: var(--l-page-max, 45rem);
+    margin-inline: auto;
+}
+
+.uwata-home-v2-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.uwata-home-v2-date {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-home-v2-greeting {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--system-text-heading);
+}
+
+/* Ajuda: no celular fica no cabeçalho do app; no computador, ao lado da saudação. */
+.uwata-home-v2-help-desktop {
+    display: none;
+}
+
+@media (min-width: 64rem) {
+    .uwata-home-v2-help-desktop {
+        display: inline-flex;
+    }
+}
+
+/* Destaque: texto à esquerda, corpo à direita, botão na largura toda. Cores só de --treino-* (claro e escuro). */
+.uwata-home-v2-hero {
+    gap: 1.25rem;
+    padding: 1.25rem;
+}
+
+.uwata-home-v2-hero-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+}
+
+.uwata-home-v2-hero-main > .uwata-workout-body--hero {
+    align-self: center;
+    width: 7.5rem;
+}
+
+.uwata-home-v2-hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.uwata-home-v2-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.uwata-home-v2-pill {
+    display: inline-flex;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--treino);
+    color: var(--treino-on);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.uwata-home-v2-hero .uwata-v2-hero-title {
+    font-size: 2.25rem;
+    line-height: 1.05;
+}
+
+.uwata-home-v2-remainder {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.uwata-home-v2-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-home-v2-chips > li {
+    padding: 0.3125rem 0.75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--treino) 20%, transparent);
+    font-size: 0.875rem;
+}
+
+.uwata-home-v2-meta {
+    margin: auto 0 0;
+    font-size: 0.9375rem;
+}
+
+/* Botão principal na cor do treino, na largura toda. */
+.uwata-home-v2-hero .uwata-v2-hero-actions > :first-child {
+    flex: 1;
+}
+
+.uwata-home-v2-hero .uwata-v2-hero-actions > :first-child,
+.uwata-home-v2-hero-start > * {
+    width: 100%;
+    min-height: 3rem;
+}
+
+.uwata-home-v2-session-progress {
+    display: grid;
+    gap: 0.375rem;
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+.uwata-home-v2-session-progress progress {
+    appearance: none;
+    width: 100%;
+    height: 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--treino) 22%, transparent);
+}
+
+.uwata-home-v2-session-progress progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+.uwata-home-v2-session-progress progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: var(--treino);
+}
+
+.uwata-home-v2-session-progress progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: var(--treino);
+}
+
+/* Treino feito: check grande, números em linha, divisória e o próximo treino. */
+.uwata-home-v2-done-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.uwata-home-v2-done-check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    margin: 0.5rem;
+    border-radius: 999px;
+    background: var(--treino);
+    color: var(--treino-on);
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--treino) 18%, transparent);
+}
+
+.uwata-home-v2-stats {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.uwata-home-v2-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.uwata-home-v2-next-text {
+    display: grid;
+    flex: 1 1 6rem;
+    min-width: 0;
+    margin: 0;
+}
+
+.uwata-home-v2-next > .uwata-v2-marker {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.125rem;
+}
+
+.uwata-home-v2-next-when {
+    font-size: 0.875rem;
+}
+
+.uwata-home-v2-next-name {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.uwata-home-v2-notice .uwata-v2-hero-body {
+    font-size: 0.875rem;
+}
+
+.uwata-home-v2-invite {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.uwata-home-v2-invite label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+}
+
+.uwata-home-v2-foot {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-home-v2-foot a {
+    color: var(--system-focus);
+    font-weight: 600;
+}
+
+.uwata-home-v2-progress {
+    width: 4rem;
+    accent-color: var(--system-severity-warn);
+}
+
+/* ── Status de sessão (<x-ui.session-status>): ícone + rótulo; a cor reforça, não substitui ── */
+.uwata-v2-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.uwata-v2-status-icon {
+    display: inline-grid;
+    place-items: center;
+}
+
+.uwata-v2-status--completed {
+    color: var(--system-severity-ok);
+}
+
+.uwata-v2-status--incomplete {
+    color: var(--system-severity-warn);
+}
+
+.uwata-v2-status--abandoned {
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-status--in-progress {
+    color: var(--system-info);
+}
+
+/* ── Barra de ação (<x-ui.action-bar>): presa no pé no celular, acima da navegação inferior ──
+   sticky (não fixed): ocupa o próprio espaço no fim da página, então não cobre conteúdo. */
+.uwata-v2-action-bar {
+    position: sticky;
+    bottom: var(--l-bottom-offset, 0px);
+    z-index: 5;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 0 calc(0.75rem + var(--l-bottom-safe, env(safe-area-inset-bottom, 0px)));
+    border-top: 1px solid var(--system-border);
+    background: var(--system-surface);
+}
+
+.uwata-v2-action-bar > * {
+    flex: 1 1 auto;
+}
+
+@media (min-width: 64rem) {
+    .uwata-v2-action-bar {
+        position: static;
+        padding: 0;
+        border-top: 0;
+        background: none;
+    }
+
+    .uwata-v2-action-bar > * {
+        flex: 0 0 auto;
+    }
+}
+
+/* ── Sessão aberta (partials/ui-v2/open-session): frase opcional acima do título, usada na prévia ── */
+.uwata-v2-open-session-intro {
+    margin: 0 0 0.25rem;
+    color: inherit;
+    font-size: 0.875rem;
+}
+
+/* ── Calendário do mês (<x-ui.month-calendar>): dias-link de 44px, marcadores por status ── */
+.uwata-v2-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.uwata-v2-cal-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-cal-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    color: var(--system-text-body);
+}
+
+.uwata-v2-cal-nav:first-child svg {
+    transform: rotate(180deg);
+}
+
+.uwata-v2-cal-nav:focus-visible,
+.uwata-v2-cal-day:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+}
+
+.uwata-v2-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.25rem;
+}
+
+.uwata-v2-cal-weekday {
+    padding: 0.25rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-cal-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.125rem;
+    border-radius: 0.5rem;
+    color: var(--system-text-body);
+    text-decoration: none;
+}
+
+.uwata-v2-cal-day.is-outside {
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-cal-day.is-today .uwata-v2-cal-num {
+    box-shadow: 0 0 0 2px var(--system-primary-bg);
+}
+
+.uwata-v2-cal-day.is-selected {
+    background: var(--system-surface-muted);
+    box-shadow: inset 0 0 0 1px var(--system-border-strong);
+}
+
+.uwata-v2-cal-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.uwata-v2-cal-marks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.125rem;
+}
+
+.uwata-v2-cal-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 0.125rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--treino);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.uwata-v2-cal-mark--completed {
+    background: var(--treino);
+    color: var(--treino-on);
+}
+
+.uwata-v2-cal-mark--incomplete {
+    border-style: dashed;
+    color: var(--system-text-body);
+}
+
+.uwata-v2-cal-mark--abandoned,
+.uwata-v2-cal-mark--in-progress {
+    color: var(--system-text-body);
+}
+
+.uwata-v2-cal-x {
+    position: absolute;
+    top: -0.375rem;
+    right: -0.375rem;
+    font-size: 0.625rem;
+    color: var(--system-text-body);
+}
+
+.uwata-v2-cal-extra {
+    font-size: 0.625rem;
+    color: var(--system-text-muted);
+}
+
+/* ── Treinos do aluno (training/v2) ── */
+/* Título nunca parte no meio da palavra: sem espaço, as ações descem para a linha de baixo. */
+.uwata-training-v2-header {
+    flex-wrap: wrap;
+}
+
+.uwata-training-v2-header .uwata-home-v2-greeting {
+    min-width: min(100%, max-content);
+}
+
+.uwata-training-v2-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.uwata-training-v2-programs {
+    display: grid;
+    gap: 2rem;
+}
+
+.uwata-training-v2-program-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.uwata-training-v2-program-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--system-surface-muted);
+    color: var(--system-text-body);
+}
+
+.uwata-training-v2-program-text {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 0;
+}
+
+.uwata-training-v2-program-meta,
+.uwata-training-v2-help {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+/* Lista completa em grade (carrossel fica para o Início): 2 colunas no celular, 4 no computador. */
+.uwata-training-v2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-training-v2-grid .uwata-v2-tile {
+    width: 100%;
+}
+
+@media (min-width: 64rem) {
+    .uwata-training-v2-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.uwata-training-v2-archived {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.uwata-training-v2-archived-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-training-v2-archived-list li {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--system-text-heading);
+}
+
+.uwata-training-v2-exercises {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-training-v2-exercises a,
+.uwata-training-v2-archived a {
+    color: var(--system-focus);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.uwata-training-v2-sessions {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.uwata-training-v2-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.uwata-training-v2-page {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+/* ── Atividade do aluno (activities/v2) ── */
+.uwata-activity-v2-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.uwata-activity-v2-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.uwata-activity-v2-dialog-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--system-text-heading);
+}
+
+.uwata-activity-v2-dialog-title + .uwata-v2-list {
+    margin-bottom: 1rem;
+}
+
+.uwata-activity-v2-number {
+    min-width: 8.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--system-border);
+    border-radius: 1rem;
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+}
+
+.uwata-activity-v2-number dl {
+    margin: 0;
+}
+
+.uwata-activity-v2-number .uwata-v2-stat-label {
+    color: var(--system-text-muted);
+}
+
+.uwata-activity-v2-number--warn {
+    border-color: var(--system-severity-warn-bg);
+    background: var(--system-severity-warn-bg);
+}
+
+.uwata-activity-v2-number--warn .uwata-v2-stat-label {
+    color: var(--system-text-body);
+}
+
+.uwata-activity-v2-granular {
+    justify-self: start;
+}
+
+/* Item: o form inteiro é o botão (abre o destino e marca como lida). Reseta o <button>. */
+.uwata-activity-v2-list form {
+    margin: 0;
+}
+
+.uwata-activity-v2-item {
+    width: 100%;
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Desfaz o botão genérico de `.uwata-app-page button` (programs.css): aqui o botão é a linha. */
+.uwata-activity-v2-list button.uwata-activity-v2-item {
+    min-height: var(--l-touch);
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--system-text);
+    font: inherit;
+}
+
+/* Divisória recuada da lista: o item clicável fica dentro do <form>, então o recuo é desfeito aqui. */
+.uwata-activity-v2-list > li + li .uwata-activity-v2-item {
+    width: calc(100% + 3.25rem);
+    margin-left: -3.25rem;
+}
+
+.uwata-activity-v2-item .uwata-v2-row-text {
+    gap: 0.125rem;
+}
+
+/* Lida: título normal; não lida: negrito + ponto + "Nova" (texto, não só cor). */
+.uwata-activity-v2-item .uwata-v2-row-title {
+    font-weight: 500;
+}
+
+.uwata-activity-v2-item.is-unread .uwata-v2-row-title {
+    font-weight: 700;
+}
+
+.uwata-activity-v2-body {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: var(--system-text-body);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.uwata-activity-v2-new {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.375rem;
+    padding-top: 0.125rem;
+    color: var(--system-info);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.uwata-activity-v2-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.uwata-activity-v2-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.uwata-activity-v2-page {
+    font-size: 0.875rem;
+    color: var(--system-text-muted);
+}
+
+/* ── Prévia do treino (sessions/preview-v2) ── */
+.uwata-preview-v2 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.uwata-preview-v2-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: -0.5rem -0.5rem 0;
+}
+
+/* Troca de treino: pílulas roláveis na horizontal, marcador + nome curto. */
+.uwata-preview-v2-switcher > ul {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0 0.25rem;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+.uwata-preview-v2-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+    border: 1px solid var(--system-border);
+    border-radius: 999px;
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.uwata-preview-v2-pill.is-current {
+    border-color: var(--system-text-heading);
+    box-shadow: inset 0 0 0 1px var(--system-text-heading);
+}
+
+.uwata-preview-v2-instructions-row {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    margin: 0;
+    color: var(--system-text);
+}
+
+.uwata-preview-v2-instructions-row > svg,
+.uwata-preview-v2-instructions .uwata-disclosure svg {
+    flex: none;
+    margin-top: 0.125rem;
+    color: var(--system-text-muted);
+}
+
+/* Exercícios: lista numerada sem moldura; número em círculo com contorno na cor do treino. */
+.uwata-preview-v2-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-preview-v2-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--system-border);
+}
+
+.uwata-preview-v2-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--treino);
+    border-radius: 999px;
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.uwata-preview-v2-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+}
+
+.uwata-preview-v2-name {
+    color: var(--system-text-heading);
+    font-weight: 600;
+}
+
+.uwata-preview-v2-rx {
+    color: var(--system-text-muted);
+    font-size: 0.875rem;
+}
+
+.uwata-preview-v2-group {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* Vídeo do exercício antes de começar: miniatura 16:9 com play, abre o videoModal. */
+.uwata-preview-v2-video {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface-muted);
+    color: var(--system-text-heading);
+    cursor: pointer;
+}
+
+.uwata-preview-v2-video img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.uwata-preview-v2-video-play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+}
+
+.uwata-preview-v2-video:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+}
+
+/* Combinado: barra vertical e rótulo; nunca quadradinho colorido (pareceria marcador de treino). */
+.uwata-preview-v2-combination {
+    margin: 0.5rem 0;
+    padding-left: 0.875rem;
+    border-left: 3px solid var(--system-text-heading);
+}
+
+.uwata-preview-v2-combination-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 0.25rem 0 0;
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+}
+
+.uwata-preview-v2-combination-head > span {
+    color: var(--system-text-muted);
+}
+
+.uwata-preview-v2-combination .uwata-preview-v2-item:last-child {
+    border-bottom: 0;
+}
+
+.uwata-preview-v2-start form {
+    display: flex;
+    flex: 1 1 auto;
+}
+
+.uwata-preview-v2-start form > * {
+    flex: 1;
+    min-height: 3rem;
+}
+
+/* Stepper (x-ui.stepper): − / campo / + com área de toque de 48px; o campo continua digitável. */
+.uwata-v2-stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+}
+
+.uwata-v2-stepper-label {
+    color: var(--system-text-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.uwata-v2-stepper-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    border: 1px solid var(--system-border-strong);
+    border-radius: 0.75rem;
+    background: var(--system-surface);
+    overflow: hidden;
+}
+
+.uwata-v2-stepper-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-lg);
+    min-height: var(--control-lg);
+    border: 0;
+    background: var(--system-surface-muted);
+    color: var(--system-text-heading);
+    cursor: pointer;
+}
+
+.uwata-v2-stepper-button:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: -2px;
+}
+
+.uwata-v2-stepper-input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-lg);
+    border: 0;
+    background: transparent;
+    color: var(--system-text-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.uwata-v2-stepper-input:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: -2px;
+}
+
+.uwata-v2-stepper-hint {
+    margin: 0;
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* Progresso segmentado: cada estado tem forma própria, cor nunca sozinha (cheio, tracejado, ×, contorno forte, apagado). */
+.uwata-v2-segments {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.uwata-v2-segment {
+    position: relative;
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    height: 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+}
+
+.uwata-v2-segment svg {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+.uwata-v2-segment--done {
+    background: var(--system-text-heading);
+}
+
+.uwata-v2-segment--partial {
+    border: 1px dashed var(--system-text-heading);
+    background: var(--system-surface-muted);
+}
+
+.uwata-v2-segment--skipped {
+    border-color: var(--system-border-strong);
+    background: var(--system-surface-muted);
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-segment--current {
+    background: var(--system-text-heading);
+}
+
+.uwata-v2-segment--todo {
+    background: var(--system-border);
+}
+
+/* Folha de descanso (x-ui.rest-sheet): mesmo store do cronômetro do layout, dentro de x-ui.dialog. */
+.uwata-v2-rest-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.uwata-v2-rest-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.uwata-v2-rest-sheet-state {
+    color: var(--system-text-heading);
+    font-weight: 600;
+}
+
+/* Prefixo da folha: dentro de .uwata-app-page, `.uwata-app-page button` (cor, borda, fundo) venceria a classe sozinha. */
+.uwata-v2-rest-sheet .uwata-v2-rest-sheet-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--l-touch);
+    min-height: var(--l-touch);
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--system-text-body);
+    cursor: pointer;
+}
+
+.uwata-v2-rest-sheet-ring {
+    position: relative;
+    width: min(12rem, 60vw);
+    margin: 0 auto;
+    color: var(--system-text-heading);
+}
+
+.uwata-v2-rest-sheet-ring svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.uwata-v2-rest-sheet-track {
+    color: var(--system-border);
+}
+
+.uwata-v2-rest-sheet-time {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--system-text-heading);
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.uwata-v2-rest-sheet-total {
+    color: var(--system-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.uwata-v2-rest-sheet-next {
+    margin: 0;
+    color: var(--system-text-body);
+    text-align: center;
+}
+
+.uwata-v2-rest-sheet-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.uwata-v2-rest-sheet .uwata-v2-rest-sheet-adjust {
+    min-height: var(--control-lg);
+    border: 1px solid var(--system-border-strong);
+    border-radius: 0.75rem;
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.uwata-v2-rest-sheet-adjust:focus-visible,
+.uwata-v2-rest-sheet-icon:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 2px;
+}
+
+.uwata-v2-rest-sheet-controls > .uwata-v2-rest-sheet-skip:only-child {
+    grid-column: 1 / -1;
+}
+
+/* ── Anel de progresso (<x-ui.progress-ring>): desenho decorativo, número escrito no centro ── */
+.uwata-v2-ring {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 7.5rem;
+    aspect-ratio: 1;
+}
+
+.uwata-v2-ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.uwata-v2-ring-track,
+.uwata-v2-ring-bar {
+    fill: none;
+    stroke-width: 8;
+}
+
+.uwata-v2-ring-track {
+    stroke: var(--system-border);
+}
+
+.uwata-v2-ring-bar {
+    stroke: var(--forest);
+    stroke-linecap: round;
+}
+
+.uwata-v2-ring-text {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    line-height: 1.1;
+    font-size: 0.8125rem;
+    color: var(--system-text-muted);
+}
+
+.uwata-v2-ring-text strong {
+    font-size: 1.75rem;
+    color: var(--system-text-heading);
+}
+
+/* ── Aluno com anel (<x-ui.avatar-ring>): selo ✓/▶ e a palavra do estado sempre escritos ── */
+.uwata-v2-avatar-ring {
+    display: grid;
+    justify-items: center;
+    gap: 0.125rem;
+    width: 5rem;
+    padding: 0.25rem 0;
+    border-radius: 0.75rem;
+    color: var(--system-text-heading);
+    text-align: center;
+    text-decoration: none;
+}
+
+.uwata-v2-avatar-ring:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+}
+
+.uwata-v2-avatar-ring-picture {
+    position: relative;
+    display: inline-grid;
+    padding: 3px;
+    border: 2px dashed var(--system-border-strong);
+    border-radius: 999px;
+}
+
+.uwata-v2-avatar-ring--done .uwata-v2-avatar-ring-picture {
+    border-style: solid;
+    border-color: var(--system-severity-ok);
+}
+
+.uwata-v2-avatar-ring--in-progress .uwata-v2-avatar-ring-picture {
+    border-style: solid;
+    border-color: var(--system-info);
+}
+
+.uwata-v2-avatar-ring-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--system-surface);
+    border-radius: 999px;
+    background: var(--system-severity-ok);
+    color: var(--system-surface);
+}
+
+.uwata-v2-avatar-ring--in-progress .uwata-v2-avatar-ring-badge {
+    background: var(--system-info);
+}
+
+.uwata-v2-avatar-ring-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.uwata-v2-avatar-ring-state {
+    font-size: 0.75rem;
+    color: var(--system-text-muted);
+}

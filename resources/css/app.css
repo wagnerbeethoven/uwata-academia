@@ -1,0 +1,47 @@
+@import './fonts.css';
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+[x-cloak] {
+    display: none !important;
+}
+
+@import './theme.css';
+
+/* Núcleo visual copiado do Uwata (UI v2, sem a flag): ver docs/desenvolvimento/design-system.md. */
+/* Peças de layout ficam na camada components: utilities do Tailwind ajustam sem !important. */
+@import './layout/primitives.css' layer(components);
+
+@import './components/base.css';
+@import './components/ui-v2.css';
+@import './components/shell.css';
+@import './components/field.css';
+@import './components/form-patterns.css';
+@import './components/button.css';
+@import './components/badge.css';
+@import './components/dialog.css';
+@import './components/empty.css';
+@import './components/filter-bar.css';
+@import './components/avatar.css';
+@import './components/breadcrumbs.css';
+@import './components/detail-list.css';
+@import './components/disclosure.css';
+@import './components/notice.css';
+@import './components/toast.css';
+@import './components/tables.css';
+@import './components/pagination.css';
+@import './components/link.css';
+@import './components/text.css';
+@import './components/stat.css';
+@import './components/steps.css';
+@import './components/choice.css';
+@import './components/tabs.css';
+@import './components/section-heading.css';
+@import './components/common.css';
+@import './components/reduced-motion.css';

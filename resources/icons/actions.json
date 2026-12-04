@@ -1,0 +1,386 @@
+{
+    "create": {
+        "icon": "plus",
+        "label": "Criar"
+    },
+    "add": {
+        "icon": "plus",
+        "label": "Adicionar"
+    },
+    "save": {
+        "icon": "save",
+        "label": "Salvar"
+    },
+    "edit": {
+        "icon": "pencil",
+        "label": "Editar"
+    },
+    "copy": {
+        "icon": "copy",
+        "label": "Copiar"
+    },
+    "repeat": {
+        "icon": "repeat",
+        "label": "Repetir"
+    },
+    "delete": {
+        "icon": "trash-2",
+        "label": "Excluir"
+    },
+    "remove": {
+        "icon": "trash-2",
+        "label": "Remover"
+    },
+    "deselect": {
+        "icon": "minus",
+        "label": "Retirar da seleção"
+    },
+    "decrease": {
+        "icon": "minus",
+        "label": "Diminuir"
+    },
+    "close": {
+        "icon": "x",
+        "label": "Fechar"
+    },
+    "cancel": {
+        "icon": "x",
+        "label": "Cancelar"
+    },
+    "settings": {
+        "icon": "settings",
+        "label": "Configurar"
+    },
+    "tour": {
+        "icon": "route",
+        "label": "Guia de uso"
+    },
+    "models": {
+        "icon": "panels-top-left",
+        "label": "Ver modelos"
+    },
+    "invite": {
+        "icon": "user-plus",
+        "label": "Convidar"
+    },
+    "send": {
+        "icon": "send",
+        "label": "Enviar"
+    },
+    "view": {
+        "icon": "eye",
+        "label": "Ver"
+    },
+    "review": {
+        "icon": "clipboard-check",
+        "label": "Revisar"
+    },
+    "search": {
+        "icon": "search",
+        "label": "Buscar"
+    },
+    "filter": {
+        "icon": "funnel",
+        "label": "Filtrar"
+    },
+    "clear-filters": {
+        "icon": "funnel-x",
+        "label": "Limpar"
+    },
+    "import": {
+        "icon": "file-input",
+        "label": "Importar"
+    },
+    "download": {
+        "icon": "download",
+        "label": "Baixar"
+    },
+    "share": {
+        "icon": "share-2",
+        "label": "Compartilhar"
+    },
+    "back": {
+        "icon": "arrow-left",
+        "label": "Voltar"
+    },
+    "more": {
+        "icon": "ellipsis",
+        "label": "Ver ações"
+    },
+    "apply": {
+        "icon": "check",
+        "label": "Aplicar"
+    },
+    "publish": {
+        "icon": "send",
+        "label": "Publicar"
+    },
+    "archive": {
+        "icon": "archive",
+        "label": "Arquivar"
+    },
+    "restore": {
+        "icon": "archive-restore",
+        "label": "Restaurar"
+    },
+    "retry": {
+        "icon": "rotate-cw",
+        "label": "Tentar novamente"
+    },
+    "loading": {
+        "icon": "loader-circle",
+        "label": "Processar"
+    },
+    "approve": {
+        "icon": "check",
+        "label": "Aprovar"
+    },
+    "confirm": {
+        "icon": "check",
+        "label": "Confirmar"
+    },
+    "reject": {
+        "icon": "x",
+        "label": "Recusar"
+    },
+    "rename": {
+        "icon": "pencil",
+        "label": "Renomear"
+    },
+    "accept": {
+        "icon": "check",
+        "label": "Aceitar"
+    },
+    "verify": {
+        "icon": "badge-check",
+        "label": "Verificar"
+    },
+    "connect": {
+        "icon": "plug",
+        "label": "Conectar"
+    },
+    "revoke": {
+        "icon": "shield-off",
+        "label": "Revogar"
+    },
+    "enable": {
+        "icon": "power",
+        "label": "Ativar"
+    },
+    "disable": {
+        "icon": "power-off",
+        "label": "Desativar"
+    },
+    "toggle": {
+        "icon": "power",
+        "label": "Alterar estado"
+    },
+    "block": {
+        "icon": "lock-keyhole",
+        "label": "Bloquear"
+    },
+    "report": {
+        "icon": "flag",
+        "label": "Denunciar"
+    },
+    "unblock": {
+        "icon": "lock-keyhole-open",
+        "label": "Desbloquear"
+    },
+    "login": {
+        "icon": "log-in",
+        "label": "Entrar"
+    },
+    "logout": {
+        "icon": "log-out",
+        "label": "Sair"
+    },
+    "next": {
+        "icon": "arrow-right",
+        "label": "Avançar"
+    },
+    "previous": {
+        "icon": "arrow-left",
+        "label": "Voltar"
+    },
+    "finish": {
+        "icon": "circle-check",
+        "label": "Concluir"
+    },
+    "start": {
+        "icon": "play",
+        "label": "Treinar"
+    },
+    "pause": {
+        "icon": "pause",
+        "label": "Pausar"
+    },
+    "skip": {
+        "icon": "skip-forward",
+        "label": "Pular"
+    },
+    "rest": {
+        "icon": "timer",
+        "label": "Descansar"
+    },
+    "request": {
+        "icon": "user-round-plus",
+        "label": "Solicitar"
+    },
+    "register": {
+        "icon": "clipboard-pen",
+        "label": "Registrar"
+    },
+    "generate": {
+        "icon": "sparkles",
+        "label": "Gerar"
+    },
+    "compare": {
+        "icon": "columns-2",
+        "label": "Comparar"
+    },
+    "refresh": {
+        "icon": "refresh-cw",
+        "label": "Atualizar"
+    },
+    "hide": {
+        "icon": "eye-off",
+        "label": "Ocultar"
+    },
+    "show": {
+        "icon": "eye",
+        "label": "Mostrar"
+    },
+    "acknowledge": {
+        "icon": "check-check",
+        "label": "Marcar como ciente"
+    },
+    "image": {
+        "icon": "image-plus",
+        "label": "Adicionar imagem"
+    },
+    "attach": {
+        "icon": "paperclip",
+        "label": "Anexar"
+    },
+    "help": {
+        "icon": "circle-help",
+        "label": "Ver ajuda"
+    },
+    "favorite": {
+        "icon": "heart",
+        "label": "Favoritar"
+    },
+    "video": {
+        "icon": "circle-play",
+        "label": "Ver vídeo"
+    },
+    "moveup": {
+        "icon": "arrow-up",
+        "label": "Subir"
+    },
+    "movedown": {
+        "icon": "arrow-down",
+        "label": "Descer"
+    },
+    "moveleft": {
+        "icon": "arrow-left",
+        "label": "Mover à esquerda"
+    },
+    "moveright": {
+        "icon": "arrow-right",
+        "label": "Mover à direita"
+    },
+    "reorder": {
+        "icon": "grip-vertical",
+        "label": "Reordenar"
+    },
+    "select": {
+        "icon": "list-checks",
+        "label": "Selecionar"
+    },
+    "calendar": {
+        "icon": "calendar-days",
+        "label": "Alterar data"
+    },
+    "phone": {
+        "icon": "phone",
+        "label": "Ligar"
+    },
+    "reply": {
+        "icon": "reply",
+        "label": "Responder"
+    },
+    "bold": {
+        "icon": "bold",
+        "label": "Aplicar negrito"
+    },
+    "italic": {
+        "icon": "italic",
+        "label": "Aplicar itálico"
+    },
+    "heading": {
+        "icon": "heading-2",
+        "label": "Inserir título"
+    },
+    "quote": {
+        "icon": "quote",
+        "label": "Inserir citação"
+    },
+    "code": {
+        "icon": "code",
+        "label": "Inserir código"
+    },
+    "link": {
+        "icon": "link",
+        "label": "Inserir link"
+    },
+    "list": {
+        "icon": "list",
+        "label": "Inserir lista"
+    },
+    "numberedlist": {
+        "icon": "list-ordered",
+        "label": "Inserir lista numerada"
+    },
+    "table": {
+        "icon": "table",
+        "label": "Inserir tabela"
+    },
+    "students": {
+        "icon": "users-round",
+        "label": "Ver alunos"
+    },
+    "programs": {
+        "icon": "layers-2",
+        "label": "Ver programas"
+    },
+    "exercises": {
+        "icon": "dumbbell",
+        "label": "Ver exercícios"
+    },
+    "articles": {
+        "icon": "newspaper",
+        "label": "Ver artigos"
+    },
+    "history": {
+        "icon": "history",
+        "label": "Ver histórico"
+    },
+    "notice-info": {
+        "icon": "info",
+        "label": "Informação"
+    },
+    "notice-success": {
+        "icon": "circle-check",
+        "label": "Concluído"
+    },
+    "notice-warning": {
+        "icon": "triangle-alert",
+        "label": "Atenção"
+    },
+    "notice-error": {
+        "icon": "circle-x",
+        "label": "Erro"
+    }
+}

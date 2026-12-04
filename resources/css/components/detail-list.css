@@ -1,0 +1,43 @@
+/* Lista rótulo: valor (#136): <x-ui.detail-list> + <x-ui.detail>. */
+.uwata-detail-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.uwata-detail-list__item,
+.uwata-detail-list > div {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--system-border);
+}
+
+.uwata-detail-list dt {
+    width: 120px;
+    flex-shrink: 0;
+    color: var(--system-text-muted);
+    font-size: .82rem;
+    font-weight: var(--font-weight-medium);
+}
+
+/* E-mail longo quebra dentro da coluna em vez de alargar a página. */
+.uwata-detail-list dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin: 0;
+    font-size: .88rem;
+}
+
+/* Telas estreitas: rótulo acima do valor, para texto longo não virar coluna de 125px. */
+@media (max-width: 639px) {
+    .uwata-detail-list__item,
+    .uwata-detail-list > div {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .uwata-detail-list dt {
+        width: auto;
+    }
+}

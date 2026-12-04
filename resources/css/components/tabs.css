@@ -1,0 +1,126 @@
+/* Abas (#126): x-ui.tabs + x-ui.tab. Uma linha só; no celular rola na horizontal, sem quebrar.
+   Item na escala dos controles (--control-md); o toque chega a 44px pelo ::after. */
+
+.uwata-tabs {
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+    margin-bottom: 18px;
+    padding: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius);
+    background: var(--system-tab-bg);
+}
+
+.uwata-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* (0,2,0): vence .uwata-app-page button (0,1,1), que pinta todo botão da página. */
+.uwata-tabs > .uwata-tabs__item {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-height: var(--control-md);
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--system-radius-sm);
+    background: none;
+    box-shadow: none;
+    color: var(--system-text-tab);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.uwata-tabs--fill > .uwata-tabs__item {
+    flex: 1 0 auto;
+}
+
+.uwata-tabs > .uwata-tabs__item:hover {
+    color: var(--system-text-heading);
+}
+
+.uwata-tabs > .uwata-tabs__item.is-active {
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+    box-shadow: var(--system-shadow-sm);
+}
+
+.uwata-tabs > .uwata-tabs__item:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: -2px;
+}
+
+.uwata-tabs__item > svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.uwata-tabs__count {
+    display: inline-grid;
+    min-width: 20px;
+    height: 20px;
+    place-items: center;
+    padding-inline: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--system-tab-badge);
+    font-size: 0.75rem;
+}
+
+/* Pílulas (visual novo, variant="pill"): sem trilho; cada aba é uma pílula com contorno, a ativa cheia. */
+.uwata-tabs--pill {
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.uwata-tabs--pill > .uwata-tabs__item {
+    border: 1px solid var(--system-border);
+    border-radius: var(--radius-pill);
+    background: var(--system-surface);
+}
+
+.uwata-tabs--pill > .uwata-tabs__item.is-active {
+    border-color: transparent;
+    background: var(--system-primary-bg);
+    color: var(--system-primary-text);
+    box-shadow: none;
+}
+
+.uwata-tabs--pill > .uwata-tabs__item.is-active .uwata-tabs__count {
+    background: color-mix(in srgb, var(--system-primary-bg) 86%, var(--system-primary-text));
+}
+
+.uwata-tabs--pill > .uwata-tabs__item:focus-visible {
+    outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+    .uwata-tabs > .uwata-tabs__item::after {
+        content: '';
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: 100%;
+        height: max(100%, var(--l-touch, 44px));
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Abas do conteúdo principal param abaixo do cabeçalho fixo ao rolar até elas (âncora ou tour). */
+#main-content .uwata-tabs {
+    scroll-margin-top: 88px;
+}

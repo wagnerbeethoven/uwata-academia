@@ -1,0 +1,261 @@
+/* Same specificity as legacy submit rules; imported after them. */
+.uwata-button,
+.uwata-system :is(button, a).uwata-button {
+    --button-bg: var(--system-primary-bg, var(--action-primary, #205541));
+    --button-color: var(--system-primary-text, var(--action-primary-text, #fff));
+    --button-border: transparent;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--control-md);
+    min-height: var(--control-md);
+    max-width: 100%;
+    margin: 0;
+    padding: 6px 16px;
+    border: 1px solid var(--button-border);
+    border-radius: var(--system-radius-sm, 8px);
+    background: var(--button-bg);
+    color: var(--button-color);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold, 600);
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color var(--transition-interactive, 150ms ease), border-color var(--transition-interactive, 150ms ease), color var(--transition-interactive, 150ms ease);
+}
+
+.uwata-button--secondary,
+.uwata-system :is(button, a).uwata-button--secondary {
+    --button-bg: var(--system-surface, var(--action-surface, #fff));
+    --button-color: var(--system-text-heading, var(--action-text, #15271e));
+    --button-border: var(--system-input-border, var(--action-border, #64756c));
+}
+
+.uwata-button--text,
+.uwata-system :is(button, a).uwata-button--text {
+    --button-bg: transparent;
+    --button-color: var(--system-text-heading, var(--action-text, #15271e));
+    padding-inline: 8px;
+}
+
+.uwata-button--danger,
+.uwata-system :is(button, a).uwata-button--danger {
+    --button-bg: var(--system-severity-danger-bg, var(--action-danger-bg, #fff1ef));
+    --button-color: var(--system-severity-danger, var(--action-danger, #a12828));
+    --button-border: var(--system-severity-danger, var(--action-danger, #a12828));
+}
+
+/* Site público (#135): ação principal da home, em pílula laranja; o foco vem de public-shell.css. */
+.uwata-button--site {
+    --button-bg: var(--color-orange);
+    --button-color: var(--color-orange-ink);
+    gap: .55em;
+    padding: 14px 26px;
+    border-width: 1.5px;
+    border-radius: 100px;
+    line-height: 1.6;
+    transition: transform .16s cubic-bezier(.2, .7, .2, 1), background-color .2s;
+}
+
+.uwata-button--site:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--color-orange-glow);
+}
+
+/* Tamanho pela prop size: sm em linha de lista, filtro e tabela; md padrão; lg só na ação principal fixa no rodapé. */
+.uwata-button--sm,
+.uwata-system :is(button, a).uwata-button--sm {
+    --button-size: var(--control-sm);
+    min-width: var(--control-sm);
+    min-height: var(--control-sm);
+    padding: 4px 12px;
+    font-size: .875rem;
+}
+
+.uwata-button--lg,
+.uwata-system :is(button, a).uwata-button--lg {
+    --button-size: var(--control-lg);
+    min-width: var(--control-lg);
+    min-height: var(--control-lg);
+    padding: 10px 20px;
+}
+
+.uwata-button--icon,
+.uwata-system :is(button, a).uwata-button--icon {
+    flex: 0 0 auto;
+    width: var(--button-size, var(--control-md));
+    height: var(--button-size, var(--control-md));
+    padding: 0;
+}
+
+/* Toque: controle menor que 44px ganha área invisível até --l-touch; a altura visual não muda. */
+@media (pointer: coarse) {
+    .uwata-button:not(.uwata-button--link)::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, var(--l-touch, 44px));
+        height: max(100%, var(--l-touch, 44px));
+        transform: translate(-50%, -50%);
+    }
+}
+
+.uwata-button > svg,
+.uwata-button__spinner,
+.uwata-button__spinner > svg {
+    flex: 0 0 auto;
+    display: block;
+}
+
+/* Inline actions inherit the surrounding type and preserve the text baseline. */
+.uwata-button--link,
+.uwata-system :is(button, a).uwata-button--link {
+    --button-bg: transparent;
+    --button-color: var(--system-text-heading, var(--action-text, #15271e));
+    min-width: var(--control-xs);
+    min-height: var(--control-xs);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    vertical-align: baseline;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.uwata-button > span:not(.uwata-button__spinner) {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Rótulo longo em coluna estreita: quebra em vez de estourar a largura. */
+.uwata-button--wrap,
+.uwata-system :is(button, a).uwata-button--wrap {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.uwata-button:hover:not(:disabled):not([aria-disabled='true']),
+.uwata-system :is(button, a).uwata-button:hover:not(:disabled):not([aria-disabled='true']) {
+    filter: none;
+    background: color-mix(in srgb, var(--button-bg) 90%, var(--button-color));
+}
+
+.uwata-button:focus-visible,
+.uwata-system :is(button, a).uwata-button:focus-visible {
+    outline: 2px solid var(--system-focus, var(--action-focus, #205541));
+    outline-offset: 3px;
+}
+
+.uwata-button:is(:disabled, [aria-disabled='true']),
+.uwata-system :is(button, a).uwata-button:is(:disabled, [aria-disabled='true']) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.uwata-button__spinner {
+    animation: uwata-button-spin 1s linear infinite;
+}
+
+@keyframes uwata-button-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uwata-button__spinner { animation: none; }
+    .uwata-button,
+.uwata-system :is(button, a).uwata-button { transition: none; }
+}
+.uwata-menu-action-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin-inline-end: 8px;
+}
+
+/* Public/auth surfaces use the same action controls without inheriting app layouts.
+   The sign-in surface (body.auth-page) is always light: dark tokens stay out even with the dark theme saved. */
+.dark body:not(.auth-page) .uwata-button { --action-primary: #8bc6aa; --action-primary-text: #14271d; --action-surface: #192b22; --action-text: #f5f8f6; --action-border: #99afa3; --action-danger-bg: #3d2020; --action-danger: #ffb3ad; --action-focus: #8bc6aa; }
+.uwata-button[hidden] { display: none; }
+
+/* Specialized controls keep their own layouts and share touch/focus requirements. */
+.uwata-system button[data-action-control] {
+    min-width: var(--l-touch);
+    min-height: var(--l-touch);
+}
+.uwata-system button[data-action-control]:focus-visible {
+    outline: 2px solid var(--system-focus);
+    outline-offset: 3px;
+}
+
+/* Só ícone com rótulo dinâmico (x-bind:aria-label), sem o tooltip do Flux (data-own-tooltip): data-tooltip mostra o nome ao passar o mouse ou focar. */
+.uwata-button--icon[data-own-tooltip]::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 20;
+    padding: 4px 8px;
+    border-radius: var(--system-radius-sm);
+    background-color: var(--system-text-heading);
+    color: var(--system-bg);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 2px);
+    transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.uwata-button--icon[data-own-tooltip]:hover:not(:disabled)::before,
+.uwata-button--icon[data-own-tooltip]:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Botão na borda direita (ex.: menu da linha no editor do visual novo): o tooltip cresce para a esquerda.
+   Oculto ele ainda conta na largura rolável; centrado, passava da tela no celular. */
+.uwata-button--icon[data-own-tooltip][data-tooltip-end]::before {
+    left: auto;
+    right: 0;
+    transform: translate(0, 2px);
+}
+
+.uwata-button--icon[data-own-tooltip][data-tooltip-end]:hover:not(:disabled)::before,
+.uwata-button--icon[data-own-tooltip][data-tooltip-end]:focus-visible::before {
+    transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uwata-button--icon[data-own-tooltip]::before {
+        transition: none;
+    }
+}
+
+/* Página pública do professor: o primário usa o laranja da marca (vinha de public-page.css). */
+.trainer-public-page .uwata-button--primary {
+    --button-bg: var(--color-orange);
+    --button-color: var(--color-orange-ink);
+}
+
+/* Sobre a cor do treino (destaque do Início no visual novo; --treino vem de <x-ui.hero>):
+   primário na cor do treino, secundário só com contorno. */
+.uwata-button--on-treino.uwata-button--primary {
+    border-color: var(--treino);
+    background: var(--treino);
+    color: var(--treino-on);
+}
+
+.uwata-button--on-treino.uwata-button--secondary {
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+    background: transparent;
+    color: inherit;
+}

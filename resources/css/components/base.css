@@ -1,0 +1,452 @@
+:root {
+    /* Alvo de toque mínimo; vale em todos os bundles (app, público, página do professor). */
+    --l-touch: 44px;
+    --cream: #f3eddf;
+    --paper: #fbf7ee;
+    --white: #fff;
+    --forest: #173f34;
+    --forest-deep: #0e2d25;
+    --text-on-accent: #3a1508;
+    --orange: #e66a37;
+    --orange-light: #f4a17d;
+    --orange-hover: #f27b48;
+    --ink: #16221e;
+    --muted: #455550;
+    --danger: #a13622;
+    --focus-inner: #fff;
+    --focus-outer: #09241c;
+    --line: rgba(22, 34, 30, 0.18);
+    --line-strong: rgba(14, 45, 37, 0.35);
+    --text-on-dark: rgba(255, 255, 255, 0.74);
+    --text-on-dark-muted: rgba(255, 255, 255, 0.65);
+    --text-on-dark-subtle: rgba(255, 255, 255, 0.5);
+    --line-on-dark: rgba(255, 255, 255, 0.14);
+    --panel-shadow: 0 24px 80px rgba(23, 63, 52, 0.08);
+    --font-sans: 'Instrument Sans', Arial, Helvetica, sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    /* Papéis de texto do app (#137, DESIGN.md): um tamanho por papel. */
+    --text-headline: clamp(1.25rem, 2.5vw, 1.6rem);
+    --text-section: 1.125rem;
+    --text-title: 1rem;
+    --text-body: 1rem;
+    --text-help: 0.86rem;
+    --text-caption: 0.82rem;
+    --text-label: 0.75rem;
+    --radius-pill: 999px;
+    --photo-aspect-portrait: 3 / 4;
+    --photo-radius: 16px;
+    --control-height: 52px;
+    /* Escala dos controles (docs/design/layout.md, "Altura dos controles"): botão, campo e badge alinham. */
+    --control-xs: 24px;
+    --control-sm: 32px;
+    --control-md: 40px;
+    --control-lg: 48px;
+    --badge-sm: 20px;
+    --badge-md: 24px;
+    --transition-interactive: 160ms ease;
+    --section-space: clamp(100px, 14vw, 180px);
+    --section-space-wide: clamp(100px, 14vw, 188px);
+    --section-space-manifesto: clamp(110px, 14vw, 180px);
+    --shell: 1160px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Barra de rolagem que surge (ex.: folga do tour) não desloca o conteúdo. */
+    scrollbar-gutter: stable;
+}
+
+body {
+    margin: 0;
+}
+
+.uwata-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    z-index: 9999;
+    padding: 8px 16px;
+    background: var(--system-primary-bg, var(--forest));
+    color: var(--system-primary-text, #fff);
+    font-weight: 600;
+    border-radius: 0 0 8px 0;
+    text-decoration: none;
+}
+
+.uwata-skip-link:focus {
+    left: env(safe-area-inset-left, 0px);
+    top: env(safe-area-inset-top, 0px);
+}
+
+/* The skip link moves focus to <main tabindex="-1">; that programmatic focus needs no ring. */
+#main-content:focus {
+    outline: none;
+}
+
+/* ── Light theme (default) ── */
+.uwata-system {
+    --system-bg: #f4f6f5;
+    --system-surface: #ffffff;
+    --system-surface-muted: #edf2ef;
+    --system-surface-accent: #edf2ef;
+    --system-surface-accent-strong: #dfe9e3;
+    --system-input-bg: #ffffff;
+    --system-border: #dce4df;
+    --system-border-strong: #58685e;
+    --system-border-accent: #dce4df;
+    --system-border-accent-strong: #58685e;
+    --system-text: #25332c;
+    --system-text-heading: #15271e;
+    --system-text-muted: #58685e;
+    --system-text-kicker: #58685e;
+    --system-highlight-text: #205541;
+    --system-text-nav: #58685e;
+    --system-text-tab: #58685e;
+    --system-tab-bg: #edf2ef;
+    --system-tab-badge: #dfe9e3;
+    --system-avatar-border: #dce4df;
+    --system-avatar-bg: #edf2ef;
+    --system-notice-bg: #f8efe3;
+    --system-notice-border: #dce4df;
+    --system-input-border: #58685e;
+    --system-nav-active-bg: #e5efe9;
+    --system-nav-active-border: #dce4df;
+    --system-accent: #205541;
+    --system-primary-bg: #205541;
+    --system-primary-text: #ffffff;
+    --system-primary-soft: #e5efe9;
+    --system-primary-soft-strong: #dfe9e3;
+    --system-decision-bg: #e5efe9;
+    --system-on-decision: #15271e;
+    --system-energy-soft: #f8efe3;
+    --system-energy-soft-strong: #dfe9e3;
+    --system-information-soft: #edf2f5;
+    --system-focus: #286a51;
+    --system-secondary: #58685e;
+    --system-severity-ok: #205541;
+    --system-severity-ok-bg: rgba(16, 120, 82, 0.06);
+    --system-severity-warn: #8a5a13;
+    --system-severity-warn-bg: rgba(212, 136, 6, 0.06);
+    --system-severity-danger: #b52f3e;
+    --system-severity-danger-bg: rgba(207, 19, 34, 0.06);
+    --system-on-severity: #ffffff;
+    --system-radius-sm: 8px;
+    --system-radius: 12px;
+    --system-radius-lg: 16px;
+    --system-panel-padding: 24px;
+    --system-section-gap: 24px;
+    --system-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+    --system-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --system-shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.06), 0 9px 28px 8px rgba(0, 0, 0, 0.03);
+    --system-hover-bg: #edf2ef;
+    --system-bg-secondary: #edf2ef;
+    --system-bg-tertiary: #dfe9e3;
+    --system-bg-hover: #edf2ef;
+    --system-info: #0b67b0;
+    --system-info-bg: rgba(11, 108, 184, 0.06);
+    --system-severity-error: #c81818;
+    --system-severity-error-bg: rgba(232, 64, 64, 0.1);
+    --system-highlight-changed: #c9a227;
+    --system-highlight-changed-bg: rgba(201, 162, 39, 0.1);
+    --system-warning: #e59500;
+    --system-warning-bg: #fef3cd;
+    --system-warning-text: #806004;
+    --system-on-warning: #fef3cd;
+    --system-whatsapp: #25d366;
+    --system-whatsapp-hover: #1ebe57;
+    --system-on-whatsapp: #06120d;
+    --system-focus-soft:    color-mix(in srgb, var(--system-focus)  8%, transparent);
+    --system-focus-dim:     color-mix(in srgb, var(--system-focus) 12%, transparent);
+    --system-focus-mid:     color-mix(in srgb, var(--system-focus) 15%, transparent);
+    --system-focus-border:  color-mix(in srgb, var(--system-focus) 25%, transparent);
+    --system-ok-soft:       color-mix(in srgb, var(--system-severity-ok)  8%, transparent);
+    --system-ok-mid:        color-mix(in srgb, var(--system-severity-ok) 15%, transparent);
+    --system-energy-border: #dce4df;
+    --system-category-mobilidade: #1677ff;
+    --system-category-cardio: #cf1322;
+    --system-category-alongamento: #7c3aed;
+    --system-category-coordenacao: #d48806;
+    --recognition-encouragement: #c27c08;
+    --recognition-progress: #1ca04d;
+    --recognition-effort: #ef4444;
+    --recognition-consistency: #6366f1;
+    /* Compatibility aliases — resolve undefined tokens used in components */
+    --system-text-accent: var(--system-accent);
+    --system-text-body: var(--system-text);
+    --system-surface-alt: var(--system-surface-accent);
+    --system-success-bg: color-mix(in srgb, var(--system-severity-ok) 8%, transparent);
+    --system-success-text: var(--system-severity-ok);
+    --forest: #205541;
+    --forest-deep: #edf2ef;
+    --muted: #58685e;
+    /* Danger: --system-severity-danger is the one token; these names only alias it. */
+    --danger: var(--system-severity-danger);
+    --system-danger: var(--system-severity-danger);
+    --line: #dce4df;
+    --line-strong: #58685e;
+    /* Workout colours (novo visual): one per position, never alone (marker + text). */
+    --treino-1: #205541;
+    --treino-1-surface: #e5efe9;
+    --treino-1-on: #ffffff;
+    --treino-2: #a8551b;
+    --treino-2-surface: #f6e6da;
+    --treino-2-on: #ffffff;
+    --treino-3: #1f4a80;
+    --treino-3-surface: #e2ebf6;
+    --treino-3-on: #ffffff;
+    --treino-4: #8048b8;
+    --treino-4-surface: #eee6f7;
+    --treino-4-on: #ffffff;
+    --treino-5: #8a2a4a;
+    --treino-5-surface: #f6e1e8;
+    --treino-5-on: #ffffff;
+    --treino-6: #6f6713;
+    --treino-6-surface: #efecd6;
+    --treino-6-on: #ffffff;
+
+    /* Corpo do treino: silhueta, músculo apagado e contorno (pintado usa --treino). */
+    --body-base: #ffffff;
+    --body-off: #dfe5e1;
+    --body-line: #b4c0b9;
+
+    background: var(--system-bg);
+    color: var(--system-text);
+    font-family: var(--font-sans);
+    color-scheme: light;
+}
+
+/* ── Dark theme ── */
+.dark .uwata-system,
+.uwata-system.dark {
+    --system-bg: #0e1112;
+    --system-surface: #1f2728;
+    --system-surface-muted: #283132;
+    --system-surface-accent: #283132;
+    --system-surface-accent-strong: #33403d;
+    --system-input-bg: #1f2728;
+    --system-border: #35413e;
+    --system-border-strong: #acbab4;
+    --system-border-accent: #35413e;
+    --system-border-accent-strong: #acbab4;
+    --system-text: #e1e8e5;
+    --system-text-heading: #f5f8f6;
+    --system-text-muted: #acbab4;
+    --system-text-kicker: #acbab4;
+    --system-highlight-text: #8bc6aa;
+    --system-text-nav: #acbab4;
+    --system-text-tab: #acbab4;
+    --system-tab-bg: #283132;
+    --system-tab-badge: #33403d;
+    --system-avatar-border: #35413e;
+    --system-avatar-bg: #283132;
+    --system-notice-bg: #3b3226;
+    --system-notice-border: #35413e;
+    --system-input-border: #acbab4;
+    --system-nav-active-bg: #263b31;
+    --system-nav-active-border: #35413e;
+    --system-accent: #8bc6aa;
+    --system-primary-bg: #8bc6aa;
+    --system-primary-text: #14281e;
+    --system-primary-soft: #263b31;
+    --system-primary-soft-strong: #33403d;
+    --system-decision-bg: #263b31;
+    --system-on-decision: #f5f8f6;
+    --system-energy-soft: #3b3226;
+    --system-energy-soft-strong: #33403d;
+    --system-energy-border: #35413e;
+    --system-information-soft: #27333b;
+    --system-focus: #a2d5bb;
+    --system-secondary: #acbab4;
+    --system-severity-ok: #8bc6aa;
+    --system-severity-ok-bg: rgba(94, 201, 160, 0.1);
+    --system-severity-warn: #e7bf78;
+    --system-severity-warn-bg: rgba(216, 150, 20, 0.1);
+    --system-severity-danger: #f18d97;
+    --system-severity-danger-bg: rgba(211, 32, 41, 0.1);
+    --system-on-severity: #0f0e0d;
+    --system-shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.2), 0 1px 6px -1px rgba(0, 0, 0, 0.15);
+    --system-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --system-shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.35), 0 3px 6px -4px rgba(0, 0, 0, 0.25), 0 9px 28px 8px rgba(0, 0, 0, 0.15);
+    --system-hover-bg: #283132;
+    --system-bg-secondary: #283132;
+    --system-bg-tertiary: #33403d;
+    --system-bg-hover: #283132;
+    --system-info: #4299e1;
+    --system-info-bg: rgba(66, 153, 225, 0.1);
+    --system-severity-error: #ff6b6b;
+    --system-severity-error-bg: rgba(255, 107, 107, 0.12);
+    --system-highlight-changed: #faad14;
+    --system-highlight-changed-bg: rgba(250, 173, 20, 0.12);
+    --system-warning: #faad14;
+    --system-warning-bg: rgba(250, 173, 20, 0.15);
+    --system-warning-text: #ffd666;
+    --system-on-warning: #0f0e0d;
+    --system-whatsapp: #25d366;
+    --system-whatsapp-hover: #1ebe57;
+    --system-on-whatsapp: #06120d;
+    --system-category-mobilidade: #4096ff;
+    --system-category-cardio: #ff7875;
+    --system-category-alongamento: #a78bfa;
+    --system-category-coordenacao: #faad14;
+    --recognition-encouragement: #f6a723;
+    --recognition-progress: #22c55e;
+    --recognition-effort: #ef4444;
+    --recognition-consistency: #6366f1;
+    --forest: #8bc6aa;
+    --forest-deep: #283132;
+    --muted: #acbab4;
+    /* Danger: --system-severity-danger is the one token; these names only alias it. */
+    --danger: var(--system-severity-danger);
+    --system-danger: var(--system-severity-danger);
+    --line: #35413e;
+    --line-strong: #acbab4;
+    --color-forest: #2aa67c;
+    --color-energy: #d89614;
+    --color-energy-text: #d89614;
+    /* Workout colours (novo visual): one per position, never alone (marker + text). */
+    --treino-1: #8bc6aa;
+    --treino-1-surface: #1c3329;
+    --treino-1-on: #14281e;
+    --treino-2: #f0a06c;
+    --treino-2-surface: #3a2a1f;
+    --treino-2-on: #2b1a0e;
+    --treino-3: #93b9ea;
+    --treino-3-surface: #1f2c3b;
+    --treino-3-on: #12202f;
+    --treino-4: #a98ae0;
+    --treino-4-surface: #2d2540;
+    --treino-4-on: #1d1430;
+    --treino-5: #f5b8cb;
+    --treino-5-surface: #3b2330;
+    --treino-5-on: #2a1320;
+    --treino-6: #a89f3c;
+    --treino-6-surface: #33301a;
+    --treino-6-on: #1c1a06;
+
+    /* Corpo do treino: silhueta, músculo apagado e contorno (pintado usa --treino). */
+    --body-base: #283132;
+    --body-off: #323c3b;
+    --body-line: #5c6b67;
+
+    color-scheme: dark;
+}
+
+.uwata-system ::selection {
+    background: var(--system-primary-soft-strong);
+    color: var(--system-text-heading);
+}
+
+.uwata-system {
+    scrollbar-color: var(--system-border-accent-strong) var(--system-bg);
+}
+
+.uwata-system input,
+.uwata-system textarea,
+.uwata-system [contenteditable='true'] {
+    caret-color: var(--system-accent);
+}
+
+.uwata-system input[type='radio'],
+.uwata-system input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin: 0;
+    appearance: none;
+    border: 1.5px solid var(--system-input-border);
+    background-color: var(--system-input-bg);
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+}
+
+.uwata-system input[type='radio'] {
+    border-radius: 50%;
+}
+
+.uwata-system input[type='radio']:checked {
+    border: 5px solid var(--system-accent, var(--forest));
+    background: var(--system-input-bg);
+}
+
+.uwata-system input[type='checkbox'] {
+    border-radius: 4px;
+}
+
+.uwata-system input[type='checkbox']:checked {
+    border-color: var(--system-accent, var(--forest));
+    background: var(--system-accent, var(--forest)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='m3 8 3 3 7-7'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+
+.uwata-system input[type='radio']:focus-visible,
+.uwata-system input[type='checkbox']:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+}
+
+/* Base for every native select: Tailwind preflight strips the border, and only
+   some containers restored it. :where() keeps this at one class, so scoped
+   rules (.uwata-stack-form select, filter bars) still win. Flux draws its own. */
+.uwata-system :where(select:not([data-flux-control]):not([multiple])) {
+    min-height: var(--control-md);
+    padding: 4px 30px 4px 11px;
+    border: 1px solid var(--system-input-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-input-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23595959' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+    color: var(--system-text);
+    appearance: none;
+    cursor: pointer;
+}
+
+.dark .uwata-system :where(select:not([data-flux-control]):not([multiple])),
+.uwata-system.dark :where(select:not([data-flux-control]):not([multiple])) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23acbab4' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+}
+
+.uwata-system :where(select:not([data-flux-control]):not([multiple])):hover {
+    border-color: var(--system-accent);
+}
+
+.uwata-system :where(select:not([data-flux-control]):not([multiple])):focus-visible {
+    border-color: var(--system-accent);
+    outline: 2px solid var(--system-focus, var(--forest));
+    outline-offset: 1px;
+}
+
+.uwata-system :where(select:not([data-flux-control]):not([multiple])):disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* The check keeps contrast against the light green action in the dark theme. */
+.dark .uwata-system input[type='checkbox']:checked,
+.uwata-system.dark input[type='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2314281e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='m3 8 3 3 7-7'/%3E%3C/svg%3E");
+}
+
+@media (pointer: coarse) {
+    /* Toque de 44px em links de título, trilha, resumo do mapa corporal.
+       Padding e margem negativa iguais: a área cresce, o desenho não muda (#120). */
+    .uwata-system main :is(h1, h2, h3, h4) > a,
+    .uwata-breadcrumbs a {
+        display: inline-block;
+        padding-block: max(0px, (44px - 1lh) / 2);
+        margin-block: min(0px, (1lh - 44px) / 2);
+    }
+
+    .uwata-body-map-header {
+        min-height: 44px;
+        align-items: center;
+    }
+}
+
+@media (max-width: 639px) {
+    .uwata-system { --system-panel-padding: 16px; }
+}

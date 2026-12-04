@@ -1,0 +1,160 @@
+/*
+ * Peças de layout (épico #113). Celular primeiro: nada aqui usa @media de largura.
+ * As peças se adaptam ao espaço que têm (flex-wrap, auto-fill e container queries), então a mesma
+ * tela funciona no celular, na coluna estreita do desktop e na tela larga.
+ *
+ * Importado em app.css dentro de layer(components): utilities do Tailwind ajustam uma peça sem
+ * !important. Os componentes Blade ficam em resources/views/components/layout/. Guia em
+ * docs/design/layout.md.
+ */
+
+:root {
+    --l-space-xs: 4px;
+    --l-space-sm: 8px;
+    --l-space-md: 12px;
+    --l-space-base: 16px;
+    --l-space-lg: 24px;
+    --l-space-xl: 32px;
+    /* --l-touch (alvo de toque, 44px) fica em components/base.css: as páginas públicas também usam. */
+}
+
+/* Espaço entre filhos: o mesmo vocabulário em stack, cluster, grid e row. */
+.uwata-l-gap-xs { --l-gap: var(--l-space-xs); }
+.uwata-l-gap-sm { --l-gap: var(--l-space-sm); }
+.uwata-l-gap-md { --l-gap: var(--l-space-md); }
+.uwata-l-gap-base { --l-gap: var(--l-space-base); }
+.uwata-l-gap-lg { --l-gap: var(--l-space-lg); }
+.uwata-l-gap-xl { --l-gap: var(--l-space-xl); }
+
+/* Página: largura máxima e respiro lateral; é container para as peças de dentro. */
+.uwata-l-page {
+    container: page / inline-size;
+    width: 100%;
+    max-width: var(--l-page-max, 1440px);
+    margin-inline: auto;
+    padding-inline: clamp(var(--l-space-base), 4vw, var(--l-space-xl));
+    padding-block: var(--l-space-base) calc(var(--l-space-xl) + env(safe-area-inset-bottom, 0px));
+    color: var(--system-text);
+    font-family: var(--font-sans);
+}
+
+.uwata-l-page--medium { --l-page-max: 1080px; }
+.uwata-l-page--narrow { --l-page-max: 720px; }
+/* Telas v2 (`.uwata-home-v2`) leem a variável sem usar a peça; `wide` existe para elas (a peça já é wide sem modificador). */
+.uwata-l-page--wide { --l-page-max: 1440px; }
+
+/* Pilha: um embaixo do outro. */
+.uwata-l-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--l-gap, var(--l-space-base));
+    min-width: 0;
+}
+
+/* Linha que quebra: botões, chips, metadados. */
+.uwata-l-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--l-gap, var(--l-space-sm));
+    min-width: 0;
+}
+
+.uwata-l-cluster--between { justify-content: space-between; }
+.uwata-l-cluster--end { justify-content: flex-end; }
+
+/* Grade: quantas colunas couberem com a largura mínima; uma coluna quando não cabe. */
+.uwata-l-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--l-grid-min, 16rem)), 1fr));
+    gap: var(--l-gap, var(--l-space-base));
+}
+
+.uwata-l-grid--xs { --l-grid-min: 7rem; }
+.uwata-l-grid--sm { --l-grid-min: 12rem; }
+.uwata-l-grid--lg { --l-grid-min: 22rem; }
+
+/* Conteúdo + coluna lateral; a lateral desce quando o conteúdo ficaria abaixo de 60%. */
+.uwata-l-split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--l-gap, var(--l-space-lg));
+}
+
+.uwata-l-split > .uwata-l-split__main {
+    flex: 999 1 0;
+    min-width: min(100%, 60%);
+}
+
+.uwata-l-split > .uwata-l-split__aside {
+    flex: 1 1 var(--l-aside, 18rem);
+    min-width: 0;
+}
+
+/* Card: superfície com borda; é container para o que vai dentro. */
+.uwata-l-card {
+    container-type: inline-size;
+    min-width: 0;
+    padding: var(--l-space-base);
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-lg);
+    background: var(--system-surface);
+    color: var(--system-text);
+}
+
+.uwata-l-card--muted { background: var(--system-surface-muted); }
+.uwata-l-card--flush { padding: 0; }
+
+@container (min-width: 36rem) {
+    .uwata-l-card:not(.uwata-l-card--flush) { padding: var(--l-space-lg); }
+}
+
+/* Linha de lista: mídia, texto e ações. As ações descem para baixo do texto quando não cabem. */
+.uwata-l-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--l-gap, var(--l-space-md));
+    min-width: 0;
+}
+
+.uwata-l-row__media { flex: 0 0 auto; }
+
+.uwata-l-row__body {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.uwata-l-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--l-space-sm);
+    margin-inline-start: auto;
+}
+
+/* Barra de ações: alvos de toque de 44px; em espaço estreito cada ação ocupa a largura. */
+.uwata-l-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--l-space-sm);
+}
+
+.uwata-l-actions > * { min-height: var(--l-touch); }
+.uwata-l-actions--start { justify-content: flex-start; }
+
+/* --l-bottom-offset: altura de barra fixa da casca (navegação inferior no celular), que já cobre a área segura. */
+.uwata-l-actions--sticky {
+    position: sticky;
+    bottom: var(--l-bottom-offset, 0px);
+    z-index: 5;
+    padding-block: var(--l-space-md) calc(var(--l-space-md) + var(--l-bottom-safe, env(safe-area-inset-bottom, 0px)));
+    border-top: 1px solid var(--system-border);
+    background: var(--system-surface);
+}
+
+@container (max-width: 30rem) {
+    .uwata-l-actions > * { flex: 1 1 auto; }
+}

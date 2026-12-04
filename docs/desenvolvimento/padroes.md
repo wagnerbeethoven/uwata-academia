@@ -1,0 +1,54 @@
+# Padrões de qualidade e código
+
+O Uwata Academia segue os padrões do Uwata. Quando uma regra do Uwata valer aqui, vale igual; este documento lista o que já está ativo e o que falta trazer.
+
+## Gate de qualidade
+
+Roda na máquina do responsável, antes de cada commit (`.githooks/pre-commit`). Ative uma vez por clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+| Passo | Comando | Regra |
+|---|---|---|
+| Lint | `composer lint:check` | Pint, preset `laravel` |
+| Tipos | `composer types:check` | PHPStan nível 7 com Larastan; sem `@phpstan-ignore` nem baseline |
+| Testes | `php artisan test` | Pest 4 |
+| Tudo | `composer ci:check` | Os três, na ordem acima |
+
+`git commit --no-verify` pula o gate: não usar na `main`. O GitHub Actions (`guard.yml`) só barra `.env` versionado.
+
+## Código
+
+- `declare(strict_types=1)` em classe nova. Tipos em parâmetros e retornos.
+- Valor em dinheiro: inteiro em centavos ou `decimal`, nunca `float`. Peso e carga seguem a mesma regra.
+- Fuso: `America/Sao_Paulo` no app. Filtro por dia usa intervalo (`startOfDay()` e `endOfDay()`), não `whereDate()` em coluna indexada.
+- Estado de domínio é `enum`, nunca string solta (o LaraGym usa `status` em texto; não repetir).
+- Operações relacionadas usam transação. Efeito assíncrono corre depois da gravação, e repetir não pode duplicar cobrança nem aviso.
+- Blade: nunca `@context`/`@type` inline; JSON-LD sai de array PHP com `json_encode`. Usar `@php ... @endphp` em bloco.
+- Livewire: sem expressão Alpine que a CSP não aceite (sem `a(); b()` em atributo).
+
+## Segurança
+
+Valem as regras de `uwata/docs/seguranca/modelo-de-ameaca-m01.md`, aplicadas a este domínio.
+
+- **Isolamento por academia.** Toda consulta de dado de aluno, matrícula, frequência ou cobrança é escopada pela academia do usuário. Teste de URL forjada para cada recurso novo.
+- **Autorização no servidor.** Policy em toda ação; esconder o controle não protege. Acesso negado responde 404 quando revelar a existência já vazaria dado.
+- **Identidade é do Uwata.** Aqui só existe `uwata_user_id`. Nunca guardar senha de usuário do Uwata.
+- **Dado mínimo.** Treino e saúde não entram aqui. Log e evento carregam ids e estado mínimo.
+- **CSP e cabeçalhos.** `SecurityHeaders` já aplica CSP com nonce, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e HSTS em produção; `SecurityHeadersTest` trava isso. Nada de `unsafe-eval`.
+- **Segredo só no ambiente.** `.env` nunca vai para o git.
+- **Webhook de pagamento.** Assinatura verificada, idempotência por id do evento, resposta rápida e processamento em fila.
+- **Auditoria.** Ação administrativa e de cobrança grava evento com ator e ids, sem corpo da requisição.
+
+## Ainda por trazer do Uwata
+
+Rastreado em `uwata-academia#10`:
+
+- `CssRatchetTest` (breakpoints, `!important` sem comentário, altura fixa de controle).
+- `CopyRatchetTest`, com glossário próprio da academia.
+- `AlpineCspExpressionsTest` e `AlpineStateEscapingTest`.
+- `AuthorizationGapsTest`: toda rota exige autenticação e policy, ou está numa lista explícita de públicas.
+- `pre-push` com `composer audit` e `npm audit`.
+- Teste de ponta a ponta (Playwright) e varredura de largura em 390, 1024, 1280 e 1536 px.

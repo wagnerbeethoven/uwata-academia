@@ -1,0 +1,82 @@
+/* Indicadores e barra de progresso (#131). Contrato em <x-ui.stats>, <x-ui.stat> e <x-ui.progress>.
+   Mesma escala de número e mesmo alinhamento em todas as telas; a grade vem de x-layout.grid (min xs). */
+
+/* auto-fit (não auto-fill): poucos indicadores ocupam a linha inteira em vez de deixar trilhas vazias. */
+.uwata-stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--l-grid-min, 7rem)), 1fr));
+    margin: 0;
+}
+
+.uwata-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.uwata-stats--boxed .uwata-stat {
+    padding: 10px 12px;
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface-muted);
+}
+
+/* Depois do boxed e com o mesmo peso, para o alerta vencer a superfície. */
+.uwata-stats .uwata-stat--alert {
+    border-radius: var(--system-radius-sm);
+    background: var(--system-severity-warn-bg);
+}
+
+.uwata-stats:not(.uwata-stats--boxed) .uwata-stat--alert {
+    padding: 8px 10px;
+}
+
+.uwata-stat__label {
+    color: var(--system-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.uwata-stat__value {
+    margin: 0;
+    color: var(--system-text-heading);
+    /* Encolhe em coluna estreita (320px) para data e número não quebrarem no meio. */
+    font-size: clamp(0.875rem, 11cqi, 1.125rem);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.uwata-stat__value small {
+    margin-left: 2px;
+    color: var(--system-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+}
+
+.uwata-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    appearance: none;
+    accent-color: var(--system-primary-bg);
+    background: var(--system-surface-muted);
+}
+
+.uwata-progress::-webkit-progress-bar {
+    background: var(--system-surface-muted);
+}
+
+.uwata-progress::-webkit-progress-value {
+    background: var(--system-primary-bg);
+}
+
+.uwata-progress::-moz-progress-bar {
+    background: var(--system-primary-bg);
+}

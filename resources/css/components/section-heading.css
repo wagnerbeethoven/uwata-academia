@@ -1,0 +1,70 @@
+/* Cabeçalho de seção (#128). Contrato em <x-ui.section-heading>: ícone opcional, título + descrição, conteúdo lateral.
+   Seletores com .uwata-section-heading na frente vencem .uwata-panel h2 quando o cabeçalho fica dentro de painel. */
+
+.uwata-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Em pilha o espaçamento vem do gap. */
+.uwata-l-stack > .uwata-section-heading {
+    margin-bottom: 0;
+}
+
+.uwata-section-heading .uwata-section-heading__text {
+    /* 12rem cabe ao lado do ícone em 360px; abaixo disso o aside desce. */
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.uwata-section-heading .uwata-section-heading__text > :is(h2, h3) {
+    margin: 0 0 4px;
+    color: var(--system-text-heading);
+    font-size: var(--text-section);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: normal;
+    line-height: 1.35;
+}
+
+.uwata-section-heading .uwata-section-heading__text > h3 {
+    font-size: var(--text-title);
+}
+
+.uwata-section-heading .uwata-section-heading__text > p {
+    margin: 0;
+    color: var(--system-text-muted);
+    font-size: var(--text-help);
+    line-height: 1.5;
+}
+
+.uwata-section-heading__aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    /* Sem isto o conteúdo sem quebra (selo longo) empurra a página para o lado em 320px. */
+    min-width: 0;
+    max-width: 100%;
+}
+
+.uwata-section-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--system-surface-accent);
+    color: var(--forest);
+    font-size: 1.15rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.uwata-section-icon svg {
+    width: 20px;
+    height: 20px;
+}

@@ -1,0 +1,17 @@
+@theme {
+    --color-forest: #173f34;
+    --color-forest-deep: #0e2d25;
+    --color-orange: #e66a37;
+    --color-cream: #f3eddf;
+    --color-ink: #06120d;
+    --color-ink-2: #0a1a13;
+    --color-green-deep: #0e2d25;
+    --color-green: #173f34;
+    --color-orange-glow: #ff8a52;
+    --color-orange-ink: #2a0f04;
+    --color-paper: #f4f2ec;
+    --color-muted: #455550;
+    --color-danger: #a13622;
+    --color-energy: #d48806;
+    --color-energy-text: #a16207;
+}

@@ -1,0 +1,113 @@
+/* Paginação do app (#136): markup em resources/views/vendor/pagination/tailwind.blade.php.
+   Controles de 40px (--control-md); em tela de toque a área chega a --l-touch sem mudar o desenho. */
+.uwata-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 20px;
+}
+
+.uwata-pagination__summary {
+    margin: 0;
+    color: var(--system-text-muted);
+    font-size: .875rem;
+}
+
+.uwata-pagination__summary strong {
+    color: var(--system-text);
+    font-weight: 600;
+}
+
+.uwata-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uwata-pagination__link {
+    position: relative;
+    display: inline-flex;
+    min-width: var(--control-md);
+    min-height: var(--control-md);
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-inline: 10px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface);
+    color: var(--system-text);
+    font-size: .875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+}
+
+.uwata-pagination__link svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+.uwata-pagination__link:is(a, button):hover {
+    background: var(--system-surface-accent);
+}
+
+.uwata-pagination__link[aria-current] {
+    border-color: var(--system-primary-bg);
+    background: var(--system-primary-bg);
+    color: var(--system-primary-text);
+    font-weight: 600;
+}
+
+.uwata-pagination__link:is([aria-disabled], :disabled) {
+    color: var(--system-text-muted);
+    cursor: not-allowed;
+}
+
+.uwata-pagination__gap .uwata-pagination__link {
+    border-color: transparent;
+    background: transparent;
+    cursor: default;
+}
+
+.uwata-pagination__step-text {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .uwata-pagination__link:is(a, button)::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, var(--l-touch, 44px));
+        height: max(100%, var(--l-touch, 44px));
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Celular: Anterior, página atual e Próximo; o resumo diz onde a lista está. */
+@media (max-width: 639px) {
+    .uwata-pagination__list {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .uwata-pagination__page:not(.uwata-pagination__page--current) {
+        display: none;
+    }
+
+    .uwata-pagination__step-text {
+        display: inline;
+    }
+
+    .uwata-pagination__link {
+        padding-inline: 12px;
+    }
+}

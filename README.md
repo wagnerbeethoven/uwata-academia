@@ -2,7 +2,7 @@
 
 Gestão de academia: alunos, planos, matrículas, frequência e cobrança. Produto à parte do [Uwata](https://github.com/wagnerbeethoven/product-uwata), integrado a ele por API.
 
-Estado: planejamento. Ainda não há código.
+Estado: fundação (M00). Scaffold, visual do Uwata e gate de qualidade prontos; ainda sem regra de negócio.
 
 ## Onde está o quê
 
@@ -13,6 +13,19 @@ Estado: planejamento. Ainda não há código.
 ## Stack prevista
 
 Laravel 13, PHP 8.4, MySQL, Livewire 4, Flux UI, Tailwind CSS 4, Pest. A mesma do Uwata.
+
+## Executar localmente
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+composer run dev
+```
+
+Banco MySQL esperado: `uwata_academia`. Validar tudo: `composer ci:check` e `npm run build`. Padrões em [docs/desenvolvimento/padroes.md](docs/desenvolvimento/padroes.md).
 
 ## Referência de domínio
 

@@ -1,0 +1,93 @@
+/* Selo de status (#127). Contrato em <x-ui.badge>: tom semântico + tamanho sm (20px) ou md (24px).
+   Selo não é controle: a altura vem de --badge-*, não da escala de botões. */
+
+.uwata-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    min-height: var(--badge-sm);
+    max-width: 100%;
+    padding: 0 8px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--radius-pill);
+    background: var(--system-surface-muted);
+    color: var(--system-text-muted);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Selo com frase longa quebra em vez de ultrapassar a tela (zoom de 400%). */
+@media (max-width: 639px) {
+    .uwata-badge {
+        white-space: normal;
+    }
+}
+
+.uwata-badge--md {
+    min-height: var(--badge-md);
+    padding-inline: 10px;
+}
+
+.uwata-badge--success {
+    background: color-mix(in srgb, var(--system-severity-ok) 10%, transparent);
+    border-color: color-mix(in srgb, var(--system-severity-ok) 25%, transparent);
+    color: var(--system-severity-ok);
+}
+
+.uwata-badge--warning {
+    background: color-mix(in srgb, var(--system-severity-warn) 10%, transparent);
+    border-color: color-mix(in srgb, var(--system-severity-warn) 25%, transparent);
+    color: var(--system-warning-text);
+}
+
+.uwata-badge--danger {
+    background: var(--system-severity-danger-bg);
+    border-color: color-mix(in srgb, var(--system-severity-danger) 25%, transparent);
+    color: var(--system-severity-danger);
+}
+
+.uwata-badge--info {
+    background: color-mix(in srgb, var(--system-accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--system-accent) 25%, transparent);
+    color: var(--system-accent);
+}
+
+.uwata-badge--muted {
+    background: transparent;
+}
+
+a.uwata-badge {
+    position: relative;
+    text-decoration: none;
+}
+
+/* Selo clicável: área invisível de 24px (44px no toque); a altura visual (20/24) não muda. */
+a.uwata-badge::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: max(100%, 24px);
+    transform: translateY(-50%);
+}
+
+@media (pointer: coarse) {
+    a.uwata-badge::after {
+        height: max(100%, var(--l-touch, 44px));
+    }
+}
+
+a.uwata-badge:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Em lista de detalhes o selo divide a linha com texto; rótulo longo quebra em vez de vazar no celular. */
+.uwata-detail-list dd .uwata-badge {
+    white-space: normal;
+}
