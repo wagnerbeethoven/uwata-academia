@@ -22,9 +22,9 @@ O que ficou de fora: tudo de treino (sessão, prescrição, exercícios, anamnes
 - Tokens claro e escuro são auto-contidos; um não vaza no outro.
 - Marca: Uwata por padrão (D5 em `uwata-negocio/academia/decisoes.md`). O nome vem de `config('app.name')`, nunca fixo na view. Cor e fonte ficam em variáveis CSS, para a porta do whitelabel continuar aberta.
 
-## Limpeza pendente
+## Ícones e limpeza pendente
 
-`resources/icons/actions.json` e `lucide.json` vieram inteiros e têm ações de treino. Podar quando as telas da academia definirem as ações reais. `ui-v2.css` tem trechos de treino; conferir e remover o que nenhuma tela usar.
+Ícones: Lucide (`lucide-static`, licença em `resources/icons/LUCIDE-LICENSE`), como no uwata-app. `actions.json` mapeia ação para ícone e rótulo; `lucide.json` é gerado a partir dele com `npm run icons:sync`. Ação nova: editar `actions.json` e rodar o script. `ui-v2.css` tem trechos de treino; conferir e remover o que nenhuma tela usar.
 
 ## Sincronizar com o Uwata
 

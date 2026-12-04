@@ -42,13 +42,17 @@ Valem as regras de `uwata/docs/seguranca/modelo-de-ameaca-m01.md`, aplicadas a e
 - **Webhook de pagamento.** Assinatura verificada, idempotência por id do evento, resposta rápida e processamento em fila.
 - **Auditoria.** Ação administrativa e de cobrança grava evento com ator e ids, sem corpo da requisição.
 
-## Ainda por trazer do Uwata
+## Guardas trazidos do Uwata
 
 Rastreado em `uwata-academia#10`:
 
-- `CssRatchetTest` (breakpoints, `!important` sem comentário, altura fixa de controle).
-- `CopyRatchetTest`, com glossário próprio da academia.
-- `AlpineCspExpressionsTest` e `AlpineStateEscapingTest`.
-- `AuthorizationGapsTest`: toda rota exige autenticação e policy, ou está numa lista explícita de públicas.
-- `pre-push` com `composer audit` e `npm audit`.
+- `CssRatchetTest`: breakpoints fora da escala, `!important` sem comentário, estilo de componente fora do arquivo dono, altura fixa de controle. Baseline em `tests/Fixtures/css-ratchet.json`, que só encolhe.
+- `CopyRatchetTest`: termos proibidos no texto visível (`VisibleText`). Baseline em `tests/Fixtures/copy-ratchet.json`. Só termos genéricos de UX por enquanto; o glossário de domínio da academia (aluno, matrícula, mensalidade) entra quando o negócio o definir.
+- `AlpineCspExpressionsTest`: várias instruções num atributo Alpine quebram no build CSP.
+- `AuthorizationGapsTest`: toda rota exige `auth` ou está em `PUBLIC_ROUTES`. Policy por recurso vira teste próprio em cada módulo.
+- `.githooks/pre-push` (`scripts/pre-push.sh`): `.env`, `ci:check`, `composer audit` e `npm audit` (`scripts/npm-audit.mjs`, com lista de aceitos).
+
+## Ainda por trazer
+
+- `AlpineStateEscapingTest`: depende de telas com `x-data` alimentado por query ou input. Trazer quando a primeira existir.
 - Teste de ponta a ponta (Playwright) e varredura de largura em 390, 1024, 1280 e 1536 px.

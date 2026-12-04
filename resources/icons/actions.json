@@ -19,10 +19,6 @@
         "icon": "copy",
         "label": "Copiar"
     },
-    "repeat": {
-        "icon": "repeat",
-        "label": "Repetir"
-    },
     "delete": {
         "icon": "trash-2",
         "label": "Excluir"
@@ -33,7 +29,7 @@
     },
     "deselect": {
         "icon": "minus",
-        "label": "Retirar da seleção"
+        "label": "Retirar da seleÃ§Ã£o"
     },
     "decrease": {
         "icon": "minus",
@@ -50,14 +46,6 @@
     "settings": {
         "icon": "settings",
         "label": "Configurar"
-    },
-    "tour": {
-        "icon": "route",
-        "label": "Guia de uso"
-    },
-    "models": {
-        "icon": "panels-top-left",
-        "label": "Ver modelos"
     },
     "invite": {
         "icon": "user-plus",
@@ -105,7 +93,7 @@
     },
     "more": {
         "icon": "ellipsis",
-        "label": "Ver ações"
+        "label": "Ver aÃ§Ãµes"
     },
     "apply": {
         "icon": "check",
@@ -197,7 +185,7 @@
     },
     "next": {
         "icon": "arrow-right",
-        "label": "Avançar"
+        "label": "AvanÃ§ar"
     },
     "previous": {
         "icon": "arrow-left",
@@ -209,19 +197,11 @@
     },
     "start": {
         "icon": "play",
-        "label": "Treinar"
+        "label": "Iniciar"
     },
     "pause": {
         "icon": "pause",
         "label": "Pausar"
-    },
-    "skip": {
-        "icon": "skip-forward",
-        "label": "Pular"
-    },
-    "rest": {
-        "icon": "timer",
-        "label": "Descansar"
     },
     "request": {
         "icon": "user-round-plus",
@@ -230,14 +210,6 @@
     "register": {
         "icon": "clipboard-pen",
         "label": "Registrar"
-    },
-    "generate": {
-        "icon": "sparkles",
-        "label": "Gerar"
-    },
-    "compare": {
-        "icon": "columns-2",
-        "label": "Comparar"
     },
     "refresh": {
         "icon": "refresh-cw",
@@ -255,10 +227,6 @@
         "icon": "check-check",
         "label": "Marcar como ciente"
     },
-    "image": {
-        "icon": "image-plus",
-        "label": "Adicionar imagem"
-    },
     "attach": {
         "icon": "paperclip",
         "label": "Anexar"
@@ -271,10 +239,6 @@
         "icon": "heart",
         "label": "Favoritar"
     },
-    "video": {
-        "icon": "circle-play",
-        "label": "Ver vídeo"
-    },
     "moveup": {
         "icon": "arrow-up",
         "label": "Subir"
@@ -285,11 +249,11 @@
     },
     "moveleft": {
         "icon": "arrow-left",
-        "label": "Mover à esquerda"
+        "label": "Mover Ã  esquerda"
     },
     "moveright": {
         "icon": "arrow-right",
-        "label": "Mover à direita"
+        "label": "Mover Ã  direita"
     },
     "reorder": {
         "icon": "grip-vertical",
@@ -311,73 +275,25 @@
         "icon": "reply",
         "label": "Responder"
     },
-    "bold": {
-        "icon": "bold",
-        "label": "Aplicar negrito"
-    },
-    "italic": {
-        "icon": "italic",
-        "label": "Aplicar itálico"
-    },
-    "heading": {
-        "icon": "heading-2",
-        "label": "Inserir título"
-    },
-    "quote": {
-        "icon": "quote",
-        "label": "Inserir citação"
-    },
-    "code": {
-        "icon": "code",
-        "label": "Inserir código"
-    },
-    "link": {
-        "icon": "link",
-        "label": "Inserir link"
-    },
-    "list": {
-        "icon": "list",
-        "label": "Inserir lista"
-    },
-    "numberedlist": {
-        "icon": "list-ordered",
-        "label": "Inserir lista numerada"
-    },
-    "table": {
-        "icon": "table",
-        "label": "Inserir tabela"
-    },
     "students": {
         "icon": "users-round",
         "label": "Ver alunos"
     },
-    "programs": {
-        "icon": "layers-2",
-        "label": "Ver programas"
-    },
-    "exercises": {
-        "icon": "dumbbell",
-        "label": "Ver exercícios"
-    },
-    "articles": {
-        "icon": "newspaper",
-        "label": "Ver artigos"
-    },
     "history": {
         "icon": "history",
-        "label": "Ver histórico"
+        "label": "Ver histÃ³rico"
     },
     "notice-info": {
         "icon": "info",
-        "label": "Informação"
+        "label": "InformaÃ§Ã£o"
     },
     "notice-success": {
         "icon": "circle-check",
-        "label": "Concluído"
+        "label": "ConcluÃ­do"
     },
     "notice-warning": {
         "icon": "triangle-alert",
-        "label": "Atenção"
+        "label": "AtenÃ§Ã£o"
     },
     "notice-error": {
         "icon": "circle-x",
