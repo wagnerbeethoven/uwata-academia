@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 const PUBLIC_ROUTES = [
     'home' => 'página inicial',
     'login' => 'tela de entrada',
+    'login.uwata' => 'inicia o login com o Uwata',
+    'login.uwata.retorno' => 'retorno do login com o Uwata (valida state e code)',
 ];
 
 /** Rotas de pacote e do framework (assets do Flux e do Livewire, storage local, health check): fora do guarda. */

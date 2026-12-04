@@ -19,6 +19,11 @@ return [
         'url' => env('UWATA_API_URL'),
         'token' => env('UWATA_API_TOKEN'),
         'timeout' => (int) env('UWATA_API_TIMEOUT', 5),
+        // Login com Uwata (OAuth 2, authorization code com PKCE; D8). Cliente registrado no Uwata por `php artisan oauth:client`.
+        'oauth' => [
+            'client_id' => env('UWATA_OAUTH_CLIENT_ID'),
+            'client_secret' => env('UWATA_OAUTH_CLIENT_SECRET'),
+        ],
     ],
 
     'postmark' => [

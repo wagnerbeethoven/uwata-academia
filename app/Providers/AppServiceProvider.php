@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Integrations\Uwata\UwataClient;
+use App\Integrations\Uwata\UwataOAuth;
 use App\Support\Tenancy\Tenant;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -20,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(Tenant::class);
         // Lança UwataUnavailable só quando alguém usa o cliente sem configuração.
         $this->app->bind(UwataClient::class, fn () => UwataClient::fromConfig());
+        $this->app->bind(UwataOAuth::class, fn () => UwataOAuth::fromConfig());
     }
 
     /**
