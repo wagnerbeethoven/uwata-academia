@@ -30,3 +30,17 @@ ASAAS_API_KEY=<chave do sandbox>
 - Confirmar a tabela real de tarifas do Asaas e se os 4% cobrem a tarifa do gateway (premissa da D17: cobrem).
 - Trocar `ASAAS_URL` para `https://api.asaas.com` e a chave pela de produção.
 - Fluxo de abertura de subconta da academia (hoje o `walletId` é ligado à mão pelo comando acima).
+
+## Modelo de operação das subcontas (achado do painel do sandbox, 2026-12-06)
+
+O painel do sandbox traz o aviso: em produção, criar subconta para terceiros (CPF ou CNPJ diferente do titular) exige análise cadastral prévia do Asaas, por causa da Resolução Conjunta nº 16/17 do Banco Central. A auto-aprovação só existe no sandbox. O campo "Modelo da operação" tem estas formas:
+
+| Modelo | O que é | Serve ao Uwata? |
+| --- | --- | --- |
+| BaaS | Subcontas só pela API, sem acesso à interface do Asaas | Não é o caso: a academia não precisa de conta bancária |
+| Parceiro de indicação | Subcontas com acesso à interface do Asaas; a Uwata indica o Asaas como ferramenta e não usa as chaves delas | Candidato: a academia tem a própria conta e recebe o líquido por split |
+| Filiais | Subcontas do mesmo CNPJ ou prefixo | Não serve: as academias são outros CNPJs |
+
+Para testar no sandbox, deixe o modelo em "Parceiro de indicação" e a auto-aprovação de subcontas em "Sim". "White label" fica em "Não".
+
+Em aberto para a produção: perguntar ao Asaas qual modelo aprovam para a Uwata, e se a academia abre a própria conta (e a Uwata só guarda o `walletId`, que não exige criar subconta de terceiros pela API) ou se a Uwata cria as subcontas. A segunda forma depende da análise cadastral. Recomendação: a academia abre a própria conta, por link de indicação, e informa o `walletId` ao Uwata; é o caminho com menos risco regulatório e já é o que o código espera.
