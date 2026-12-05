@@ -2,7 +2,7 @@
 
 Gestão de academia: alunos, planos, matrículas, frequência e cobrança. Produto à parte do [Uwata](https://github.com/wagnerbeethoven/product-uwata), integrado a ele por API.
 
-Estado: fundação (M00). Scaffold, visual do Uwata e gate de qualidade prontos; ainda sem regra de negócio.
+Estado: M00 a M04 em andamento. Prontos: login com Uwata (OAuth com PKCE), painel interno de academias, e a área da academia com filiais, planos, serviços, matrículas, professores e check-in na recepção. Faltam cobrança (M03, espera P1 e P2), QR e catraca (P3) e inadimplência. O que falta e por quê fica nas issues.
 
 ## Onde está o quê
 

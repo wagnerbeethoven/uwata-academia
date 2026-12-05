@@ -1,6 +1,6 @@
 # Uwata Academia
 
-Gestão de academia integrada ao Uwata (acompanhamento de treino). Em fundação (M00).
+Gestão de academia integrada ao Uwata (acompanhamento de treino). Em construção: M01, M02 e M04 com a primeira fatia pronta; M03 (cobrança) espera P1 e P2.
 
 ## Contexto
 
