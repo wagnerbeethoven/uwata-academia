@@ -20,6 +20,19 @@ O que o projeto exige:
 
 Recomendação: começar o piloto com uma academia na hospedagem que você já tem, se ela oferecer PHP 8.4 e SSH, e planejar a ida para VPS antes de cobrar de várias academias. O código não muda de um plano para o outro; muda o passo 4 (raiz do site) e o passo 9 (agendamentos).
 
+### Roteiro para a hospedagem compartilhada (plano escolhido)
+
+Confira estes quatro pontos no hPanel antes de começar. Se algum falhar, pare e avalie Cloud ou VPS:
+
+1. **PHP 8.4 disponível** em Avançado, Configuração do PHP, com as extensões `intl`, `mbstring`, `pdo_mysql`, `openssl`, `curl`, `fileinfo` ligadas.
+2. **Acesso SSH** liberado no plano (Avançado, Acesso SSH) e o `composer` disponível no terminal (`composer -V`). Sem SSH não há como rodar `migrate`.
+3. **Domínio com SSL** ativo (Segurança, SSL) e o redirecionamento de HTTP para HTTPS ligado.
+4. **Limites do plano**: memória e processos suficientes para o `composer install` (se ele falhar por memória, rode `composer install` no seu computador e envie a pasta `vendor`; é feio, mas funciona).
+
+Ordem sugerida: criar banco, subir o código fora de `public_html`, apontar `public_html` para `public/`, criar o `.env`, rodar `composer install --no-dev`, `migrate --force` e os `config:cache`, enviar `public/build` e `public/img`, e fazer a conferência do passo 12. Os passos 3 a 8 abaixo detalham cada etapa.
+
+Limites conhecidos da compartilhada para este projeto: sem controle do servidor web (a raiz do site é o ponto sensível), sem Supervisor (não é problema hoje, porque não há fila nem agendador no código), e Node normalmente indisponível (por isso `public/build` é compilado no seu computador).
+
 ## 2. O que precisa estar pronto antes
 
 Itens que travam o uso real, independentemente da hospedagem:
