@@ -1,4 +1,6 @@
-# Login com Uwata
+# Login com Uwata e login local
+
+Desde a D23, dono, gestor e recepção entram com conta local (seção "Conta local de quem opera a academia", no fim). O login com Uwata descrito logo abaixo (D8) continua no código, sem botão na tela, para quando o aluno ou o professor entrar na Academia.
 
 Decisão D8 (`uwata-negocio/academia/decisoes.md`). O Uwata é o provedor de identidade (OAuth 2, authorization code com PKCE S256); a academia é cliente confidencial. Contrato do lado do Uwata: `uwata-app/docs/desenvolvimento/oauth-provedor.md`.
 
@@ -41,7 +43,7 @@ Aluno entrar pela academia (ver matrícula e frequência) chega com o M02 e o M0
 
 ## Login próprio da equipe do Uwata (D22)
 
-Quem administra as academias (super-admin) também pode entrar em `/admin/entrar`, com e-mail, senha e código do aplicativo autenticador. Dono, gestor e aluno continuam entrando só pelo Uwata.
+Quem administra as academias (super-admin) também pode entrar em `/admin/entrar`, com e-mail, senha e código do aplicativo autenticador. Dono, gestor e recepção entram pela conta local da D23 (`/entrar`).
 
 Dar acesso a alguém da equipe, por SSH no servidor:
 
@@ -53,3 +55,41 @@ php artisan equipe:acesso <email>               # pede a senha (mínimo 14 carac
 O segundo comando mostra a chave e o link `otpauth://` uma única vez. Cadastre no aplicativo autenticador (Google Authenticator, 1Password, Authy). Rodar o comando de novo troca a senha e a chave: é assim que se recupera o acesso de quem perdeu o aparelho.
 
 Regras de segurança do login: só entra quem é super-admin e tem senha e segundo fator definidos; qualquer falha mostra a mesma mensagem, sem dizer se o e-mail existe; cinco erros seguidos bloqueiam por cinco minutos (por e-mail e IP); cada código do autenticador vale uma vez só; o segredo do segundo fator fica criptografado no banco com a `APP_KEY` (por isso a `APP_KEY` precisa de cópia fora do servidor).
+
+## Conta local de quem opera a academia (D23)
+
+Decisão D23 (`uwata-negocio/academia/decisoes.md`). Dono, gestor e recepção entram em `/entrar` com e-mail e senha criados na própria Academia, sem conta no Uwata.
+
+### Convite
+
+1. A equipe do Uwata cadastra a academia em `/admin/academias/nova` e informa o e-mail do dono. O sistema envia o convite.
+2. O dono abre o link do e-mail, escolhe o nome e uma senha de pelo menos 12 caracteres e já entra.
+3. Na tela de Equipe, o dono convida gestor e recepção pelo e-mail. Convidar de novo o mesmo e-mail substitui o convite pendente (serve de reenvio). Convites pendentes aparecem na tela, com botão de cancelar.
+
+O convite vale 7 dias e uma vez só. Só o hash do token fica no banco (tabela `convites`). Quem já tem senha só ganha o vínculo com a academia: a senha existente não muda por um link de e-mail. Quem veio do Uwata e ainda não tem senha local cria a primeira pelo convite ou por "Esqueci a senha".
+
+### Papéis
+
+| Papel | Pode |
+| --- | --- |
+| Dono | tudo da academia, inclusive equipe e configurações |
+| Gestor | tudo, menos equipe e configurações |
+| Recepção | frequência, matrículas (criar e consultar), consulta de alunos e de cobranças; ao entrar cai em Frequência |
+
+A recepção não baixa, emite nem cancela cobrança, e não vê caixa, relatórios, retenção, planos nem exportação. A regra está em `app/Policies` (`opera` aceita qualquer membro, `administra` só dono e gestor).
+
+### Entrada e autenticador
+
+- `/entrar` pede e-mail e senha. Qualquer falha mostra a mesma mensagem. Cinco erros seguidos bloqueiam por cinco minutos (por e-mail e IP).
+- Com autenticador ativo, a tela seguinte (`/entrar/codigo`) pede o código de 6 números. Cada código vale uma vez só.
+- Dono, gestor e equipe do Uwata sem autenticador caem na tela `/conta/seguranca` em toda rota protegida (middleware `2fa`) e só passam depois de ativar. A recepção ativa se quiser, pelo menu "Autenticador".
+- O segredo novo fica na sessão e só vai para o banco depois que a pessoa digita um código certo.
+- Quem perdeu o aparelho: no servidor, `php artisan equipe:resetar-2fa <email>`; na próxima entrada a pessoa ativa outro. Para a equipe do Uwata, rode também `equipe:acesso`, porque ela não entra sem autenticador.
+
+### Recuperação de senha
+
+`/esqueci-senha` envia o link por e-mail, com a mesma resposta exista a conta ou não. O link vale 60 minutos e uma vez só. A senha nova precisa de 12 caracteres ou mais.
+
+### E-mail
+
+O convite e a recuperação dependem de SMTP no `.env` (`MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`). Pode ser o mesmo provedor do Uwata, com um remetente próprio da Academia. Com `MAIL_MAILER=log`, os e-mails só aparecem em `storage/logs/laravel.log`, útil em desenvolvimento: o link do convite sai de lá.

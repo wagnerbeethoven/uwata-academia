@@ -98,7 +98,13 @@ SESSION_SECURE_COOKIE=true
 CACHE_STORE=database
 QUEUE_CONNECTION=database
 
-MAIL_MAILER=log               # trocar quando houver envio de e-mail
+MAIL_MAILER=smtp              # obrigatório: convite e recuperação de senha saem por e-mail
+MAIL_HOST=...                 # pode ser o mesmo provedor do Uwata
+MAIL_PORT=587
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=no-reply@<domínio-da-academia>
+MAIL_FROM_NAME="${APP_NAME}"
 
 UWATA_API_URL=https://<uwata-de-produção>
 UWATA_API_TOKEN=...
@@ -148,8 +154,8 @@ Depois de qualquer mudança no `.env`, rode `php artisan config:cache` de novo.
 ## 8. Primeiro acesso
 
 1. Abra `https://<domínio>/`: a landing deve abrir, com a foto sorteada e sem erro no console.
-2. Dê acesso de super-admin a quem opera: `php artisan equipe:adicionar <email-no-uwata>` (o e-mail precisa existir no Uwata de produção).
-3. Entre por `/entrar`, escolha entrar com o Uwata, e cadastre a primeira academia em `/admin/academias`.
+2. Dê acesso de super-admin a quem opera: `php artisan equipe:adicionar <email-no-uwata>` (o e-mail precisa existir no Uwata de produção) e `php artisan equipe:acesso <email>` (senha e chave do autenticador).
+3. Entre por `/admin/entrar` e cadastre a primeira academia em `/admin/academias`. O dono recebe o convite por e-mail e cria a própria senha. Antes, confirme que o e-mail sai: peça um "Esqueci a senha" em `/esqueci-senha` com o seu e-mail.
 4. Se a academia usar cobrança: `php artisan academia:carteira <slug> <walletId>` com o `walletId` da subconta no Asaas.
 
 ## 9. Webhook de pagamento, fila e agendamentos
