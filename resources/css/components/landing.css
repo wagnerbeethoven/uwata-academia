@@ -375,7 +375,7 @@
 .lp-par {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+    align-items: start;
     gap: 12px;
     margin: 0;
     padding: clamp(28px, 5vw, 56px);
@@ -391,11 +391,21 @@
     gap: 6px;
 }
 
+.lp-par__rosto {
+    width: clamp(88px, 14vw, 128px);
+    height: auto;
+    aspect-ratio: 1;
+    border: 3px solid var(--lp-orange);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .lp-par__pessoa small {
     color: rgba(255, 255, 255, 0.72);
 }
 
 .lp-par__fio {
+    margin-top: calc(clamp(88px, 14vw, 128px) / 2);
     width: clamp(32px, 8vw, 96px);
     height: 4px;
     border-radius: 2px;

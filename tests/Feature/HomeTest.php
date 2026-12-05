@@ -19,12 +19,16 @@ it('draws a persona whose photo, name and pronoun agree', function () {
             ->assertSee($persona['nome'])
             ->assertSee($persona['professor'])
             ->assertSee('img/landing/pessoas/'.$slug.'-1264.webp', false)
+            ->assertSee('img/landing/pessoas/'.$slug.'-aluno.webp', false)
+            ->assertSee('img/landing/pessoas/'.$slug.'-prof.webp', false)
             ->assertSee($persona['ela'] ? 'Ela entra.' : 'Ele entra.')
             ->assertDontSee('em segundos');
 
         expect(public_path('img/landing/pessoas/'.$slug.'-1264.webp'))->toBeFile()
             ->and(public_path('img/landing/pessoas/'.$slug.'-760.webp'))->toBeFile()
-            ->and(public_path('img/landing/pessoas/'.$slug.'-1264.avif'))->toBeFile();
+            ->and(public_path('img/landing/pessoas/'.$slug.'-1264.avif'))->toBeFile()
+            ->and(public_path('img/landing/pessoas/'.$slug.'-aluno.webp'))->toBeFile()
+            ->and(public_path('img/landing/pessoas/'.$slug.'-prof.webp'))->toBeFile();
     }
 });
 
