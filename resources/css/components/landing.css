@@ -23,7 +23,7 @@
     text-wrap: balance;
 }
 
-.lp p {
+.lp :where(p) {
     margin: 0;
 }
 
@@ -80,10 +80,6 @@
 
     .lp-brand {
         font-size: 1rem;
-    }
-
-    .lp-top__nav a:not(.lp-btn) {
-        display: none;
     }
 
     .lp-btn--small {
@@ -738,4 +734,11 @@
     display: inline-flex;
     align-items: center;
     min-height: var(--l-touch);
+}
+
+/* No celular o topo fica só com a marca e o botão; os links saem. Vem depois da regra acima, que define o display. */
+@media (max-width: 639px) {
+    .lp-top__nav a:not(.lp-btn) {
+        display: none;
+    }
 }

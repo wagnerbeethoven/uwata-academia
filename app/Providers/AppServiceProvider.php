@@ -29,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // O nome do produto aparece sempre em minúsculo (D5), mesmo que o APP_NAME do servidor venha com maiúsculas.
+        config(['app.name' => mb_strtolower((string) config('app.name'))]);
+
         // Livewire serve o build CSP (sem eval). A URL distinta impede navegadores de reaproveitar o avaliador em cache.
         Livewire::setScriptRoute(function ($handle) {
             $file = config('app.debug') ? 'livewire.csp.js' : 'livewire.csp.min.js';
