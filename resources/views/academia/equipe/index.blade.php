@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Equipe'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'equipe'])
             <h1>Equipe</h1>
             <x-ui.form-errors :errors="$errors" />
             @foreach($membros as $membro)

@@ -2,7 +2,6 @@
 <x-layouts.app :title="$nome">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'alunos'])
             <h1>{{ $nome }}</h1>
             <x-ui.stats variant="boxed">
                 <x-ui.stat label="Já pago" :value="Dinheiro::formatar($pago)" />

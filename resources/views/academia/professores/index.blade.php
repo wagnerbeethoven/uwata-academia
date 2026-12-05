@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Professores'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'professores'])
             <h1>Professores</h1>
             <x-layout.actions align="start">
                 <x-ui.button :href="route('academia.professores.create', $academia)" action="create">Adicionar professor</x-ui.button>

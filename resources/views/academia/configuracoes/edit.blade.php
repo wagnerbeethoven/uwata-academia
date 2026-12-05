@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Configurações'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'configuracoes'])
             <h1>Configurações</h1>
             <x-ui.form-errors :errors="$errors" />
             <form method="post" action="{{ route('academia.configuracoes.update', $academia) }}" class="uwata-stack-form">

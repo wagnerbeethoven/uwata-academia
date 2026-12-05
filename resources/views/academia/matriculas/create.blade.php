@@ -2,7 +2,6 @@
 <x-layouts.app :title="'Nova matrícula'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'matriculas'])
             <h1>Nova matrícula</h1>
             <x-ui.form-errors :errors="$errors" />
             @if($planos->isEmpty() || $filiais->isEmpty())

@@ -2,7 +2,6 @@
 <x-layouts.app :title="'Cobranças'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'cobrancas'])
             <h1>Cobranças</h1>
             <x-ui.form-errors :errors="$errors" />
             @if($emAtraso > 0)

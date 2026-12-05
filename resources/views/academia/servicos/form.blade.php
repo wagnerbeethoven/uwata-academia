@@ -1,7 +1,6 @@
 <x-layouts.app :title="$servico ? 'Editar serviço' : 'Novo serviço'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'servicos'])
             <h1>{{ $servico ? 'Editar serviço' : 'Novo serviço' }}</h1>
             <x-ui.form-errors :errors="$errors" />
             <form method="post" action="{{ $servico ? route('academia.servicos.update', [$academia, $servico]) : route('academia.servicos.store', $academia) }}" class="uwata-stack-form">

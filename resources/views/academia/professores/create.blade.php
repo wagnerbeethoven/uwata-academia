@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Adicionar professor'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'professores'])
             <h1>Adicionar professor</h1>
             <x-ui.form-errors :errors="$errors" />
             <form method="post" action="{{ route('academia.professores.store', $academia) }}" class="uwata-stack-form">

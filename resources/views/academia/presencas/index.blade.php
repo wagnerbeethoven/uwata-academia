@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Frequência'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'presencas'])
             <h1>Frequência</h1>
             <x-ui.form-errors :errors="$errors" />
 

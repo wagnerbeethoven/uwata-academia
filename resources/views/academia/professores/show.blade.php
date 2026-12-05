@@ -1,7 +1,6 @@
 <x-layouts.app :title="$professor->nome">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'professores'])
             <h1>{{ $professor->nome }}</h1>
             @if($alunos === null)
                 <x-ui.notice variant="warning">Não foi possível consultar os alunos no Uwata agora. Tente de novo em instantes.</x-ui.notice>

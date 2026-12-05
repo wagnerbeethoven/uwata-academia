@@ -16,14 +16,17 @@
 }
 
 .uwata-stats--boxed .uwata-stat {
-    padding: 10px 12px;
-    border-radius: var(--system-radius-sm);
-    background: var(--system-surface-muted);
+    padding: 16px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius);
+    background: var(--system-surface);
+    box-shadow: var(--system-shadow-sm);
 }
 
 /* Depois do boxed e com o mesmo peso, para o alerta vencer a superfície. */
 .uwata-stats .uwata-stat--alert {
-    border-radius: var(--system-radius-sm);
+    border-color: var(--system-severity-warn);
+    border-radius: var(--system-radius);
     background: var(--system-severity-warn-bg);
 }
 
@@ -43,7 +46,7 @@
     margin: 0;
     color: var(--system-text-heading);
     /* Encolhe em coluna estreita (320px) para data e número não quebrarem no meio. */
-    font-size: clamp(0.875rem, 11cqi, 1.125rem);
+    font-size: clamp(1rem, 12cqi, 1.5rem);
     font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1.15;

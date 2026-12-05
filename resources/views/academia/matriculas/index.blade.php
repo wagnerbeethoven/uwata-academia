@@ -2,11 +2,10 @@
 <x-layouts.app :title="'Matrículas'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'matriculas'])
-            <h1>Matrículas</h1>
-            <x-layout.actions align="start">
+            <header class="ac-head">
+                <div><h1>Matrículas</h1><p class="ac-head__sub">Quem treina, em qual plano e até quando.</p></div>
                 <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
-            </x-layout.actions>
+            </header>
 
             <x-ui.filter-bar :action="route('academia.matriculas.index', $academia)" :clear-url="$filtrado ? route('academia.matriculas.index', $academia) : null" :count="$matriculas->total()" count-singular="matrícula" count-plural="matrículas" :active="$filtrado">
                 <label for="q">Aluno
@@ -25,45 +24,58 @@
                 </label>
             </x-ui.filter-bar>
 
-            @forelse($matriculas as $matricula)
-                @php
-                    $tom = match ($matricula->status) {
-                        MatriculaStatus::Ativa => 'success',
-                        MatriculaStatus::Pendente, MatriculaStatus::Suspensa => 'warning',
-                        default => 'muted',
-                    };
-                @endphp
-                <x-ui.list-item>
-                    <div>
-                        <strong>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</strong>
-                        <div>{{ $matricula->plano?->nome }} · {{ $matricula->filial?->nome }} · {{ Dinheiro::formatar($matricula->preco_centavos) }}</div>
-                        <div>Início {{ $matricula->inicio->format('d/m/Y') }}@if($matricula->fim) · vence {{ $matricula->fim->format('d/m/Y') }}@endif</div>
-                    </div>
-                    <x-slot:actions>
-                        <x-ui.badge :tone="$tom">{{ $matricula->status->rotulo() }}</x-ui.badge>
-                        @if($matricula->em_atraso)<x-ui.badge tone="danger">Em atraso</x-ui.badge>@endif
-                        <x-ui.button variant="text" size="sm" :icon="false" :href="route('academia.matriculas.show', [$academia, $matricula])">Detalhes</x-ui.button>
-                        @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
-                            <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="text" size="sm" :icon="false">Renovar</x-ui.button></form>
-                        @endif
-                        @if($matricula->status->podeIrPara(MatriculaStatus::Suspensa))
-                            <form method="post" action="{{ route('academia.matriculas.suspender', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="text" size="sm" action="pause">Suspender</x-ui.button></form>
-                        @endif
-                        @if($matricula->status === MatriculaStatus::Suspensa)
-                            <form method="post" action="{{ route('academia.matriculas.reativar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="text" size="sm" action="enable">Reativar</x-ui.button></form>
-                        @endif
-                        @if($matricula->status->podeIrPara(MatriculaStatus::Cancelada))
-                            <form method="post" action="{{ route('academia.matriculas.cancelar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="danger" size="sm" action="cancel">Cancelar</x-ui.button></form>
-                        @endif
-                    </x-slot:actions>
-                </x-ui.list-item>
-            @empty
+            @if($matriculas->isNotEmpty())
+            <div class="uwata-table-wrap ac-card">
+                <table class="uwata-table uwata-table--stack">
+                    <thead><tr><th scope="col">Aluno</th><th scope="col">Plano</th><th scope="col">Filial</th><th scope="col" class="is-numeric">Valor</th><th scope="col">Vence</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+                    <tbody>
+                    @foreach($matriculas as $matricula)
+                        @php
+                            $tom = match ($matricula->status) {
+                                MatriculaStatus::Ativa => 'success',
+                                MatriculaStatus::Pendente, MatriculaStatus::Suspensa => 'warning',
+                                default => 'muted',
+                            };
+                        @endphp
+                        <tr>
+                            <td data-label="Aluno"><a class="ac-link" href="{{ route('academia.matriculas.show', [$academia, $matricula]) }}"><strong>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</strong></a></td>
+                            <td data-label="Plano">{{ $matricula->plano?->nome }}</td>
+                            <td data-label="Filial">{{ $matricula->filial?->nome }}</td>
+                            <td data-label="Valor" class="is-numeric">{{ Dinheiro::formatar($matricula->preco_centavos) }}</td>
+                            <td data-label="Vence">{{ $matricula->fim?->format('d/m/Y') ?? '—' }}</td>
+                            <td data-label="Situação"><span class="ac-badges"><x-ui.badge :tone="$tom">{{ $matricula->status->rotulo() }}</x-ui.badge>@if($matricula->em_atraso)<x-ui.badge tone="danger">Em atraso</x-ui.badge>@endif</span></td>
+                            <td data-label="Ações" class="ac-actions-cell">
+                                <details class="ac-more">
+                                    <summary aria-label="Ações de {{ $matricula->aluno_nome ?? 'aluno' }}">Ações</summary>
+                                    <div class="ac-more__menu">
+                                        <a href="{{ route('academia.matriculas.show', [$academia, $matricula]) }}">Detalhes</a>
+                                        @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
+                                            <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<button type="submit">Renovar</button></form>
+                                        @endif
+                                        @if($matricula->status->podeIrPara(MatriculaStatus::Suspensa))
+                                            <form method="post" action="{{ route('academia.matriculas.suspender', [$academia, $matricula]) }}">@csrf<button type="submit">Suspender</button></form>
+                                        @endif
+                                        @if($matricula->status === MatriculaStatus::Suspensa)
+                                            <form method="post" action="{{ route('academia.matriculas.reativar', [$academia, $matricula]) }}">@csrf<button type="submit">Reativar</button></form>
+                                        @endif
+                                        @if($matricula->status->podeIrPara(MatriculaStatus::Cancelada))
+                                            <form method="post" action="{{ route('academia.matriculas.cancelar', [$academia, $matricula]) }}">@csrf<button type="submit" class="is-danger">Cancelar matrícula</button></form>
+                                        @endif
+                                    </div>
+                                </details>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
                 @if($filtrado)
                     <x-ui.empty title="Nenhuma matrícula com esses filtros" boxed>Tente outro nome ou limpe os filtros.</x-ui.empty>
                 @else
                     <x-ui.empty title="Nenhuma matrícula ainda" boxed>Cadastre uma filial e um plano, depois matricule o primeiro aluno.</x-ui.empty>
                 @endif
-            @endforelse
+            @endif
 
             {{ $matriculas->links() }}
         </x-layout.stack>

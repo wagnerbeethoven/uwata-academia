@@ -2,7 +2,6 @@
 <x-layouts.app :title="$matricula->aluno_nome ?? 'Matrícula'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'matriculas'])
             <h1>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</h1>
             <x-ui.detail-list>
                 <x-ui.detail label="Situação">{{ $matricula->status->rotulo() }}</x-ui.detail>

@@ -2,7 +2,6 @@
 <x-layouts.app :title="'Planos'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'planos'])
             <h1>Planos</h1>
             <x-layout.actions align="start">
                 <x-ui.button :href="route('academia.planos.create', $academia)" action="create">Novo plano</x-ui.button>

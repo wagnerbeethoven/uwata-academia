@@ -2,7 +2,6 @@
 <x-layouts.app :title="'Relatórios'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'relatorios'])
             <h1>Relatórios</h1>
             <x-ui.stats variant="boxed">
                 <x-ui.stat label="A receber" :value="Dinheiro::formatar($pendente)" />

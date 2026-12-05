@@ -2,7 +2,6 @@
 <x-layouts.app :title="$plano ? 'Editar plano' : 'Novo plano'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'planos'])
             <h1>{{ $plano ? 'Editar plano' : 'Novo plano' }}</h1>
             @if($plano)<x-ui.notice variant="info">O novo preço vale só para matrículas novas. As que já existem mantêm o preço de quando foram feitas.</x-ui.notice>@endif
             <x-ui.form-errors :errors="$errors" />

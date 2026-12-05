@@ -1,7 +1,6 @@
 <x-layouts.app :title="'Alunos'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            @include('academia._nav', ['academia' => $academia, 'atual' => 'alunos'])
             <h1>Alunos</h1>
             <x-ui.filter-bar :action="route('academia.alunos.index', $academia)" :clear-url="$busca !== '' ? route('academia.alunos.index', $academia) : null" :count="$alunos->total()" count-singular="aluno" count-plural="alunos" :active="$busca !== ''">
                 <label for="q">Nome
