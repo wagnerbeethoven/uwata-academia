@@ -13,8 +13,10 @@ use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\Presenca;
+use App\Services\Auditoria;
 use App\Services\GerirCobranca;
 use App\Services\GerirMatricula;
+use App\Support\Whatsapp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -70,9 +72,20 @@ class MatriculaController extends Controller
 
     public function store(CriarMatriculaRequest $request, Academia $academia, GerirMatricula $gerir): RedirectResponse
     {
-        $gerir->criar($request->user(), $request->safe()->only(['email_aluno', 'plano_id', 'filial_id', 'inicio']));
+        $gerir->criar($request->user(), $request->safe()->only(['email_aluno', 'telefone', 'plano_id', 'filial_id', 'inicio']));
 
         return to_route('academia.matriculas.index', $academia)->with('status', 'Matrícula criada.');
+    }
+
+    public function contato(Request $request, Academia $academia, Matricula $matricula): RedirectResponse
+    {
+        Gate::authorize('contato', $matricula);
+        $dados = $request->validate(['telefone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+()\s-]{8,20}$/']]);
+
+        $matricula->update(['telefone' => Whatsapp::normalizar($dados['telefone'] ?? null)]);
+        Auditoria::registrar($request->user(), 'matricula.contato_atualizado', $matricula);
+
+        return to_route('academia.matriculas.show', [$academia, $matricula])->with('status', 'Contato atualizado.');
     }
 
     public function suspender(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse

@@ -23,7 +23,12 @@
                         <tr>
                             <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$linha['matricula']->aluno_nome ?? 'Aluno #'.$linha['matricula']->uwata_user_id" /></td>
                             <td data-label="Situação">{{ $linha['nunca_veio'] ? 'Ainda não veio desde a matrícula, há '.$linha['dias'].' dias' : 'Sem vir há '.$linha['dias'].' dias' }}</td>
-                            <td data-label="Ações" class="ac-actions-cell"><a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $linha['matricula']->uwata_user_id]) }}">Ver aluno</a></td>
+                            <td data-label="Ações" class="ac-actions-cell">
+                                @if($zap = \App\Support\Whatsapp::link($linha['matricula']->telefone, \App\Support\MensagemDeContato::risco($linha['matricula'], $linha['dias'], $academia->nome)))
+                                    <a class="ac-link" href="{{ $zap }}" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+                                @endif
+                                <a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $linha['matricula']->uwata_user_id]) }}">Ver aluno</a>
+                            </td>
                         </tr>
                     @endforeach
                     </tbody>

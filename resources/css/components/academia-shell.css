@@ -645,3 +645,25 @@
         min-height: var(--l-touch);
     }
 }
+
+/* Primeiros passos do painel: lista numerada; o passo feito vira texto riscado com marca. */
+.ac-passos {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding-left: 24px;
+}
+
+.ac-passos .is-feito {
+    color: var(--color-muted, #5b6b62);
+    list-style: none;
+    margin-left: -24px;
+    text-decoration: line-through;
+}
+
+.ac-passos__marca {
+    display: inline-block;
+    width: 24px;
+    color: var(--lp-green, #205541);
+    font-weight: var(--font-weight-bold);
+}

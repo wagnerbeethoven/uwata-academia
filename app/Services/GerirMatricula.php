@@ -12,6 +12,7 @@ use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\User;
+use App\Support\Whatsapp;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -46,12 +47,13 @@ final class GerirMatricula
         $inicio = Carbon::parse((string) $dados['inicio'])->startOfDay();
 
         try {
-            return DB::transaction(function () use ($ator, $plano, $filial, $aluno, $inicio): Matricula {
+            return DB::transaction(function () use ($ator, $plano, $filial, $aluno, $inicio, $dados): Matricula {
                 $matricula = Matricula::query()->create([
                     'filial_id' => $filial->id,
                     'plano_id' => $plano->id,
                     'uwata_user_id' => $aluno->id,
                     'aluno_nome' => $aluno->name,
+                    'telefone' => Whatsapp::normalizar($dados['telefone'] ?? null),
                     'status' => MatriculaStatus::Ativa,
                     'inicio' => $inicio->toDateString(),
                     'fim' => $inicio->copy()->addMonthsNoOverflow($plano->ciclo->meses())->toDateString(),

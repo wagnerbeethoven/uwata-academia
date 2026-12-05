@@ -85,3 +85,17 @@ it('never lets reception see another academia', function () {
 
     $this->actingAs($pessoa)->get(route('academia.presencas.index', $outra))->assertNotFound();
 });
+
+it('guides a brand-new academia with the first steps and hides them once done', function () {
+    [$academia, $dono] = recepcionista('dono');
+
+    $this->actingAs($dono)->get(route('academia.painel.index', $academia))->assertOk()
+        ->assertSee('Primeiros passos')->assertSee('Cadastre a primeira filial');
+
+    $semEscopo = fn (callable $c) => app(Tenant::class)->executarSemEscopo($c);
+    $plano = $semEscopo(fn () => Plano::factory()->create(['academia_id' => $academia->id]));
+    $filial = $semEscopo(fn () => Filial::factory()->create(['academia_id' => $academia->id]));
+    $semEscopo(fn () => Matricula::factory()->create(['academia_id' => $academia->id, 'plano_id' => $plano->id, 'filial_id' => $filial->id]));
+
+    $this->actingAs($dono)->get(route('academia.painel.index', $academia))->assertOk()->assertDontSee('Primeiros passos');
+});

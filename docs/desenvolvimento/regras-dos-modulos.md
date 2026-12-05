@@ -24,9 +24,10 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 
 ## Painel, relatórios, equipe e configurações
 
-- O painel é a entrada depois do login: matrículas ativas, vencimentos em 30 dias, entradas de hoje, recebido no mês e atraso. Todo membro da academia vê o painel, os relatórios e a equipe.
+- O painel é a entrada depois do login: matrículas ativas, vencimentos em 30 dias, entradas de hoje, recebido no mês e atraso. Dono, gestor e equipe do Uwata veem o painel, os relatórios e a retenção; a recepção cai direto em Frequência (D23).
+- Academia nova mostra o cartão "Primeiros passos" no painel: filial, plano e primeira matrícula. O cartão some quando os três estão feitos.
 - Equipe e configurações (nome, CNPJ, cor) são do dono. Gestor recebe 403. O endereço (slug) não muda por aqui.
-- Gestor é adicionado por e-mail e precisa de conta ativa no Uwata (D3). Só gestor é removido; o dono não sai por essa tela.
+- Gestor e recepção entram por convite de e-mail e criam a própria senha, sem conta no Uwata (D23). Só gestor e recepção são removidos; o dono não sai por essa tela. Detalhes em [login-uwata.md](login-uwata.md).
 - O detalhe da matrícula mostra dados, todas as cobranças e as últimas 20 entradas.
 
 ## Retenção (valor além da gestão)
@@ -39,3 +40,12 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Cruzar com o treino do Uwata (adesão, metas) fica de fora até a base legal da LGPD (#9).
 - Previsão de caixa (relatórios): cobranças pendentes que vencem em 30, 60 e 90 dias, mais renovações estimadas (preço das matrículas que acabam no período vezes a taxa de permanência das coortes com mais de um mês). Sem histórico, a estimativa não aparece. É estimativa, e a tela diz isso.
 - Tela do professor: cada aluno matriculado mostra há quantos dias veio; em risco (14 dias ou mais) fica em destaque.
+
+## Régua de contato por WhatsApp (#19, primeira fatia)
+
+- A matrícula guarda o WhatsApp do aluno, opcional, criptografado como o CPF e normalizado para só dígitos com 55 na frente (`App\Support\Whatsapp`). Quem digita errado ou deixa em branco fica sem telefone; nada bloqueia a matrícula.
+- Não há API do WhatsApp: a tela monta um link `wa.me` com a mensagem pronta (`App\Support\MensagemDeContato`) e a recepção só toca no link. Quem envia é a pessoa, do número da academia.
+- Dois pontos de entrada: "Cobrar no WhatsApp" em cobrança em atraso (Cobranças) e "Chamar no WhatsApp" em aluno em risco (Retenção). O link só aparece quando há telefone válido.
+- Os textos são curtos e sem culpa: a cobrança cita a competência, o valor e o vencimento e oferece nova data; o aluno sumido pergunta o que houve. A recepção atualiza o telefone na tela da matrícula (`matriculas.contato`, policy `contato`: qualquer membro).
+- O telefone nunca vai para a auditoria nem para a URL da página; só o link `wa.me`, gerado no servidor, o contém.
+- Fica para depois: envio automático por provedor (exige consentimento e modelo aprovado pelo WhatsApp), mensagem editável pela academia e registro de quem foi contatado.

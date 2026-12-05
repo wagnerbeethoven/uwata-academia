@@ -14,6 +14,11 @@
                         <input id="email_aluno" name="email_aluno" type="email" maxlength="255" required value="{{ old('email_aluno') }}" @error('email_aluno') aria-invalid="true" @enderror>
                         @error('email_aluno')<p class="uwata-field-error">{{ $message }}</p>@enderror
                     </label>
+                    <label for="telefone">WhatsApp do aluno (opcional)
+                        <input id="telefone" name="telefone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="(11) 91234-5678" value="{{ old('telefone') }}" aria-describedby="telefone-ajuda" @error('telefone') aria-invalid="true" @enderror>
+                        <span id="telefone-ajuda" class="ac-sub">Serve para chamar o aluno em atraso ou sumido com a mensagem pronta.</span>
+                        @error('telefone')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                    </label>
                     <label for="plano_id">Plano
                         <select id="plano_id" name="plano_id" required>
                             @foreach($planos as $plano)

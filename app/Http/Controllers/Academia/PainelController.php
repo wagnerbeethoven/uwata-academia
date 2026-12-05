@@ -9,7 +9,9 @@ use App\Enums\MatriculaStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Academia;
 use App\Models\Cobranca;
+use App\Models\Filial;
 use App\Models\Matricula;
+use App\Models\Plano;
 use App\Models\Presenca;
 use App\Services\Financeiro;
 use App\Services\GerirCobranca;
@@ -33,6 +35,7 @@ class PainelController extends Controller
 
         return view('academia.painel', [
             'academia' => $academia,
+            'primeirosPassos' => $this->primeirosPassos($academia),
             'ativas' => Matricula::query()->where('status', MatriculaStatus::Ativa)->count(),
             'vencendo' => Matricula::query()->where('status', MatriculaStatus::Ativa)->whereBetween('fim', [$hoje->toDateString(), $hoje->copy()->addDays(GerirCobranca::RENOVACAO_DIAS_ANTES)->toDateString()])->count(),
             'cobrancasEmAtraso' => (clone $atraso)->count(),
@@ -47,5 +50,21 @@ class PainelController extends Controller
             'proximosVencimentos' => Matricula::query()->where('status', MatriculaStatus::Ativa)->whereNotNull('fim')->where('fim', '>=', $hoje->toDateString())->orderBy('fim')->limit(5)->get(),
             'maisAtrasadas' => Cobranca::query()->emAtraso()->with('matricula')->orderBy('vencimento')->limit(5)->get(),
         ]);
+    }
+
+    /**
+     * Roteiro de quem acabou de chegar: filial, plano e primeira matrícula, nessa ordem. Some quando os três estão feitos.
+     *
+     * @return list<array{rotulo: string, feito: bool, url: string}>
+     */
+    private function primeirosPassos(Academia $academia): array
+    {
+        $passos = [
+            ['rotulo' => 'Cadastre a primeira filial', 'feito' => Filial::query()->exists(), 'url' => route('academia.filiais.create', $academia)],
+            ['rotulo' => 'Crie um plano com preço e ciclo', 'feito' => Plano::query()->exists(), 'url' => route('academia.planos.create', $academia)],
+            ['rotulo' => 'Faça a primeira matrícula', 'feito' => Matricula::query()->exists(), 'url' => route('academia.matriculas.create', $academia)],
+        ];
+
+        return array_filter($passos, fn (array $p): bool => ! $p['feito']) === [] ? [] : $passos;
     }
 }

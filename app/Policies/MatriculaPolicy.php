@@ -27,6 +27,12 @@ class MatriculaPolicy
         return $this->opera($user);
     }
 
+    /** Telefone de contato: a recepção atualiza no atendimento. */
+    public function contato(User $user, Matricula $matricula): bool
+    {
+        return $this->opera($user, $matricula->academia_id);
+    }
+
     public function update(User $user, Matricula $matricula): bool
     {
         return $this->administra($user, $matricula->academia_id);

@@ -71,6 +71,9 @@
                             <td data-label="Situação"><x-ui.badge :tone="$tom">{{ $atraso ? 'Em atraso' : $cobranca->status->rotulo() }}</x-ui.badge></td>
                             <td data-label="Pagamento">@if($cobranca->pago_em){{ $cobranca->pago_em->format('d/m/Y') }}<span class="ac-sub"> · {{ $cobranca->forma_pagamento?->rotulo() }}</span>@else<span class="ac-sub">—</span>@endif</td>
                             <td data-label="Ações" class="ac-actions-cell">
+                                @if($atraso && $cobranca->matricula && ($zap = \App\Support\Whatsapp::link($cobranca->matricula->telefone, \App\Support\MensagemDeContato::atraso($cobranca->matricula, $cobranca, $academia->nome))))
+                                    <a class="ac-link" href="{{ $zap }}" target="_blank" rel="noopener noreferrer">Cobrar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+                                @endif
                                 @if($cobranca->status === CobrancaStatus::Pendente && auth()->user()->can('update', $cobranca))
                                     <details class="ac-more">
                                         <summary aria-label="Ações da cobrança de {{ $cobranca->matricula?->aluno_nome ?? 'aluno' }}">Ações</summary>

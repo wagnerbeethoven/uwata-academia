@@ -135,6 +135,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
     Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
     Route::get('matriculas/{matricula}', [MatriculaController::class, 'show'])->whereNumber('matricula')->name('matriculas.show');
+    Route::put('matriculas/{matricula}/contato', [MatriculaController::class, 'contato'])->whereNumber('matricula')->name('matriculas.contato');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
     Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
     Route::post('matriculas/{matricula}/renovar', [MatriculaController::class, 'renovar'])->whereNumber('matricula')->name('matriculas.renovar');

@@ -8,6 +8,19 @@
                     <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
                 </x-layout.actions>
             </header>
+            @if($primeirosPassos !== [])
+                <section class="ac-card ac-pad" aria-labelledby="primeiros-passos">
+                    <h2 id="primeiros-passos">Primeiros passos</h2>
+                    <p>Três passos e a academia está no ar. O painel se enche conforme você matricula e cobra.</p>
+                    <ol class="ac-passos">
+                        @foreach($primeirosPassos as $passo)
+                            <li class="{{ $passo['feito'] ? 'is-feito' : '' }}">
+                                @if($passo['feito'])<span class="ac-passos__marca" aria-hidden="true">✓</span><span class="sr-only">Feito: </span>{{ $passo['rotulo'] }}@else<a class="ac-link" href="{{ $passo['url'] }}">{{ $passo['rotulo'] }}</a>@endif
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
+            @endif
             @if($emRisco > 0)
                 <x-ui.notice variant="warning">{{ $emRisco }} {{ $emRisco === 1 ? 'aluno ativo está' : 'alunos ativos estão' }} sem vir há duas semanas ou mais. <a href="{{ route('academia.retencao.index', $academia) }}">Ver quem são</a></x-ui.notice>
             @endif
