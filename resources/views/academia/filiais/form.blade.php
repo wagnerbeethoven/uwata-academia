@@ -1,9 +1,10 @@
 <x-layouts.app :title="$filial ? 'Editar filial' : 'Nova filial'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <h1>{{ $filial ? 'Editar filial' : 'Nova filial' }}</h1>
+            <header class="ac-head"><div><h1>{{ $filial ? 'Editar filial' : 'Nova filial' }}</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
-            <form method="post" action="{{ $filial ? route('academia.filiais.update', [$academia, $filial]) : route('academia.filiais.store', $academia) }}" class="uwata-stack-form">
+            <div class="ac-card ac-pad">
+<form method="post" action="{{ $filial ? route('academia.filiais.update', [$academia, $filial]) : route('academia.filiais.store', $academia) }}" class="uwata-stack-form">
                 @csrf
                 @if($filial) @method('PUT') @endif
                 <label for="nome">Nome
@@ -18,6 +19,7 @@
                     <x-ui.button type="submit" action="save">Salvar</x-ui.button>
                 </x-layout.actions>
             </form>
+</div>
         </x-layout.stack>
     </x-layout.page>
 </x-layouts.app>

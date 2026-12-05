@@ -2,10 +2,11 @@
 <x-layouts.app :title="$plano ? 'Editar plano' : 'Novo plano'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <h1>{{ $plano ? 'Editar plano' : 'Novo plano' }}</h1>
+            <header class="ac-head"><div><h1>{{ $plano ? 'Editar plano' : 'Novo plano' }}</h1></div></header>
             @if($plano)<x-ui.notice variant="info">O novo preço vale só para matrículas novas. As que já existem mantêm o preço de quando foram feitas.</x-ui.notice>@endif
             <x-ui.form-errors :errors="$errors" />
-            <form method="post" action="{{ $plano ? route('academia.planos.update', [$academia, $plano]) : route('academia.planos.store', $academia) }}" class="uwata-stack-form">
+            <div class="ac-card ac-pad">
+<form method="post" action="{{ $plano ? route('academia.planos.update', [$academia, $plano]) : route('academia.planos.store', $academia) }}" class="uwata-stack-form">
                 @csrf
                 @if($plano) @method('PUT') @endif
                 <label for="nome">Nome
@@ -42,6 +43,7 @@
                     <x-ui.button type="submit" action="save">Salvar</x-ui.button>
                 </x-layout.actions>
             </form>
+</div>
         </x-layout.stack>
     </x-layout.page>
 </x-layouts.app>

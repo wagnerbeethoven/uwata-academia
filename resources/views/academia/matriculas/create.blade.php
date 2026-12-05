@@ -2,12 +2,13 @@
 <x-layouts.app :title="'Nova matrícula'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <h1>Nova matrícula</h1>
+            <header class="ac-head"><div><h1>Nova matrícula</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
             @if($planos->isEmpty() || $filiais->isEmpty())
                 <x-ui.notice variant="warning">Para matricular, cadastre antes ao menos uma filial ativa e um plano ativo.</x-ui.notice>
             @else
-                <form method="post" action="{{ route('academia.matriculas.store', $academia) }}" class="uwata-stack-form">
+                <div class="ac-card ac-pad">
+<form method="post" action="{{ route('academia.matriculas.store', $academia) }}" class="uwata-stack-form">
                     @csrf
                     <label for="email_aluno">E-mail do aluno no Uwata
                         <input id="email_aluno" name="email_aluno" type="email" maxlength="255" required value="{{ old('email_aluno') }}" @error('email_aluno') aria-invalid="true" @enderror>
@@ -37,6 +38,7 @@
                         <x-ui.button type="submit" action="save">Matricular</x-ui.button>
                     </x-layout.actions>
                 </form>
+</div>
             @endif
         </x-layout.stack>
     </x-layout.page>

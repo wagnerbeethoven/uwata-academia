@@ -1,9 +1,10 @@
 <x-layouts.app :title="'Configurações'">
-    <x-layout.page width="narrow">
+    <x-layout.page width="medium">
         <x-layout.stack>
-            <h1>Configurações</h1>
+            <header class="ac-head"><div><h1>Configurações</h1><p class="ac-head__sub">Dados da academia.</p></div></header>
             <x-ui.form-errors :errors="$errors" />
-            <form method="post" action="{{ route('academia.configuracoes.update', $academia) }}" class="uwata-stack-form">
+            <section class="ac-card ac-pad">
+<form method="post" action="{{ route('academia.configuracoes.update', $academia) }}" class="uwata-stack-form">
                 @csrf @method('PUT')
                 <label for="nome">Nome
                     <input id="nome" name="nome" type="text" maxlength="120" required value="{{ old('nome', $academia->nome) }}" @error('nome') aria-invalid="true" @enderror>
@@ -19,6 +20,7 @@
                 </label>
                 <x-layout.actions><x-ui.button type="submit" action="save">Salvar</x-ui.button></x-layout.actions>
             </form>
+</section>
         </x-layout.stack>
     </x-layout.page>
 </x-layouts.app>

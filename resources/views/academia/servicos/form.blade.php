@@ -1,9 +1,10 @@
 <x-layouts.app :title="$servico ? 'Editar serviço' : 'Novo serviço'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <h1>{{ $servico ? 'Editar serviço' : 'Novo serviço' }}</h1>
+            <header class="ac-head"><div><h1>{{ $servico ? 'Editar serviço' : 'Novo serviço' }}</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
-            <form method="post" action="{{ $servico ? route('academia.servicos.update', [$academia, $servico]) : route('academia.servicos.store', $academia) }}" class="uwata-stack-form">
+            <div class="ac-card ac-pad">
+<form method="post" action="{{ $servico ? route('academia.servicos.update', [$academia, $servico]) : route('academia.servicos.store', $academia) }}" class="uwata-stack-form">
                 @csrf
                 @if($servico) @method('PUT') @endif
                 <label for="nome">Nome
@@ -14,6 +15,7 @@
                     <x-ui.button type="submit" action="save">Salvar</x-ui.button>
                 </x-layout.actions>
             </form>
+</div>
         </x-layout.stack>
     </x-layout.page>
 </x-layouts.app>
