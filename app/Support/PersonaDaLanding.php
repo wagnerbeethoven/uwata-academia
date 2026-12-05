@@ -24,7 +24,7 @@ final class PersonaDaLanding
             ['marcos', 'Marcos Oliveira', false, 'Renata Lima', true, 'um aluno de mais de 60 anos de barba grisalha e polo verde e uma professora de tranças'],
             ['aline', 'Aline Tanaka', true, 'Carlos Ribeiro', false, 'uma aluna jovem de cabelo curto e preto e regata branca e um professor de cabeça raspada e camiseta laranja'],
             ['thiago', 'Thiago Bastos', false, 'Fernanda Alves', true, 'um aluno de camiseta preta e tatuagem no braço e uma professora de cabelo cacheado ruivo e regata verde'],
-            ['patricia', 'Patrícia Lopes', true, 'André Costa', false, 'uma aluna de top coral sorrindo com o tablet e um professor de barba e camiseta preta'],
+            ['patricia', 'Patrícia Lopes', true, 'André Costa', false, 'uma aluna de top coral e um professor de barba e camiseta preta'],
         ];
 
         $personas = [];

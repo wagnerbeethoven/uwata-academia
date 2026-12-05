@@ -80,9 +80,9 @@
                         <p>{{ $professor === 'professora' ? 'A professora que monta' : 'O professor que monta' }} o treino de {{ $persona['primeiro'] }} no Uwata é {{ $professor === 'professora' ? 'a mesma' : 'o mesmo' }} que a academia cadastra. Você vê quem acompanha quem, e quem do grupo está sumindo.</p>
                     </div>
                     <figure class="lp-par" aria-label="Exemplo de vínculo entre professor e aluno">
-                        <span class="lp-par__pessoa"><img class="lp-par__rosto" src="{{ asset('img/landing/pessoas/'.$persona['slug'].'-prof.webp') }}" width="240" height="240" loading="lazy" alt="Rosto de {{ $persona['professor'] }}, {{ $professor }}, sorrindo"><strong>{{ $persona['professor'] }}</strong><small>{{ $professor === 'professora' ? 'Professora' : 'Professor' }}</small></span>
+                        <span class="lp-par__pessoa"><img class="lp-par__rosto" src="{{ asset('img/landing/pessoas/'.$persona['slug'].'-aluno.webp') }}" width="240" height="240" loading="lazy" alt="Rosto de {{ $persona['nome'] }}, {{ $aluno }}, sorrindo e olhando para {{ explode(' ', $persona['professor'])[0] }}"><strong>{{ $persona['nome'] }}</strong><small>{{ $persona['ela'] ? 'Aluna' : 'Aluno' }}</small></span>
                         <span class="lp-par__fio" aria-hidden="true"></span>
-                        <span class="lp-par__pessoa"><img class="lp-par__rosto" src="{{ asset('img/landing/pessoas/'.$persona['slug'].'-aluno.webp') }}" width="240" height="240" loading="lazy" alt="Rosto de {{ $persona['nome'] }}, {{ $aluno }}, sorrindo"><strong>{{ $persona['nome'] }}</strong><small>{{ $persona['ela'] ? 'Aluna' : 'Aluno' }}</small></span>
+                        <span class="lp-par__pessoa"><img class="lp-par__rosto" src="{{ asset('img/landing/pessoas/'.$persona['slug'].'-prof.webp') }}" width="240" height="240" loading="lazy" alt="Rosto de {{ $persona['professor'] }}, {{ $professor }}, sorrindo e olhando para {{ $persona['primeiro'] }}"><strong>{{ $persona['professor'] }}</strong><small>{{ $professor === 'professora' ? 'Professora' : 'Professor' }}</small></span>
                     </figure>
                 </li>
                 <li class="lp-ato">
