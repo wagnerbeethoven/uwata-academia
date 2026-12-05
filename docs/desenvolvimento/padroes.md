@@ -36,7 +36,7 @@ Valem as regras de `uwata/docs/seguranca/modelo-de-ameaca-m01.md`, aplicadas a e
 - **Isolamento por academia.** Toda consulta de dado de aluno, matrícula, frequência ou cobrança é escopada pela academia do usuário. Teste de URL forjada para cada recurso novo.
 - **Autorização no servidor.** Policy em toda ação; esconder o controle não protege. Acesso negado responde 404 quando revelar a existência já vazaria dado.
 - **Identidade é do Uwata.** Aqui só existe `uwata_user_id`. Nunca guardar senha de usuário do Uwata.
-- **Dado mínimo.** Treino e saúde não entram aqui. Log e evento carregam ids e estado mínimo.
+- **Dado mínimo.** Treino e saúde ainda não entram aqui. Entram por bloco, só com a linha correspondente nos Termos de Uso e a tela própria (D18 e D19 em `uwata-negocio/academia/decisoes.md`). Log e evento carregam ids e estado mínimo.
 - **CSP e cabeçalhos.** `SecurityHeaders` já aplica CSP com nonce, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e HSTS em produção; `SecurityHeadersTest` trava isso. Nada de `unsafe-eval`.
 - **Segredo só no ambiente.** `.env` nunca vai para o git.
 - **Webhook de pagamento.** Assinatura verificada, idempotência por id do evento, resposta rápida e processamento em fila.
