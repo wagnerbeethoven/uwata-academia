@@ -7,6 +7,6 @@
         @if(session('error'))<x-ui.notice variant="error" live>{{ session('error') }}</x-ui.notice>@endif
         <x-ui.button :href="route('login.uwata')" action="login" size="lg" class="ac-auth__entrar">Entrar com Uwata</x-ui.button>
         <p class="ac-auth__nota">Ainda não tem conta no Uwata? Ela é criada no próprio Uwata, quando a academia matricula você.</p>
-        <p class="ac-auth__voltar"><a class="ac-link" href="{{ route('home') }}">Voltar ao início</a></p>
+        <p class="ac-auth__voltar"><a class="ac-link" href="{{ route('home') }}">Voltar ao início</a> · <a class="ac-link" href="{{ route('admin.entrar') }}">Sou da equipe do Uwata</a></p>
     </div>
 </x-layouts.auth>

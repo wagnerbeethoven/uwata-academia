@@ -38,3 +38,18 @@ O teste achou dois defeitos do lado do Uwata, já corrigidos na branch `feature/
 ## Pendente
 
 Aluno entrar pela academia (ver matrícula e frequência) chega com o M02 e o M04.
+
+## Login próprio da equipe do Uwata (D22)
+
+Quem administra as academias (super-admin) também pode entrar em `/admin/entrar`, com e-mail, senha e código do aplicativo autenticador. Dono, gestor e aluno continuam entrando só pelo Uwata.
+
+Dar acesso a alguém da equipe, por SSH no servidor:
+
+```bash
+php artisan equipe:adicionar <email-no-uwata>   # marca como super-admin (precisa de conta ativa no Uwata)
+php artisan equipe:acesso <email>               # pede a senha (mínimo 14 caracteres) e mostra a chave do autenticador
+```
+
+O segundo comando mostra a chave e o link `otpauth://` uma única vez. Cadastre no aplicativo autenticador (Google Authenticator, 1Password, Authy). Rodar o comando de novo troca a senha e a chave: é assim que se recupera o acesso de quem perdeu o aparelho.
+
+Regras de segurança do login: só entra quem é super-admin e tem senha e segundo fator definidos; qualquer falha mostra a mesma mensagem, sem dizer se o e-mail existe; cinco erros seguidos bloqueiam por cinco minutos (por e-mail e IP); cada código do autenticador vale uma vez só; o segredo do segundo fator fica criptografado no banco com a `APP_KEY` (por isso a `APP_KEY` precisa de cópia fora do servidor).

@@ -15,6 +15,7 @@ use App\Http\Controllers\Academia\RelatorioController;
 use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
+use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use App\Http\Controllers\Webhooks\PagamentoWebhookController;
 use App\Models\User;
@@ -33,6 +34,12 @@ Route::post('/sair', [UwataLoginController::class, 'logout'])->middleware('auth'
 
 // Aviso de pagamento do gateway: sem sessão, autenticado pela credencial do driver, com limite de taxa.
 Route::post('webhooks/pagamento/{gateway}', PagamentoWebhookController::class)->middleware('throttle:120,1')->name('webhooks.pagamento');
+
+// Login próprio da equipe do Uwata (D22): senha e segundo fator. Os demais usuários entram só pelo Uwata (D8).
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/entrar', [AdminLoginController::class, 'create'])->name('admin.entrar');
+    Route::post('/admin/entrar', [AdminLoginController::class, 'store'])->middleware('throttle:20,1')->name('admin.entrar.store');
+});
 
 // Painel interno da equipe do Uwata (D7). Quem não é super-admin recebe 404.
 Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->group(function () {

@@ -15,6 +15,8 @@ const PUBLIC_ROUTES = [
     'login' => 'tela de entrada',
     'login.uwata' => 'inicia o login com o Uwata',
     'login.uwata.retorno' => 'retorno do login com o Uwata (valida state e code)',
+    'admin.entrar' => 'tela de entrada da equipe do Uwata (D22)',
+    'admin.entrar.store' => 'entrada da equipe: só super-admin com senha e segundo fator, mesma mensagem para qualquer falha, limite de tentativas',
     'webhooks.pagamento' => 'aviso do gateway de pagamento (credencial do driver, 404 sem driver configurado)',
 ];
 

@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use App\Models\User;
+use App\Support\Totp;
+use Illuminate\Console\Command;
+
+/** Define a senha e o segundo fator de quem é da equipe, para entrar em /admin/entrar (D22). Roda no servidor, nunca pela web. */
+class DefinirAcessoDaEquipe extends Command
+{
+    private const TAMANHO_MINIMO = 14;
+
+    protected $signature = 'equipe:acesso {email : E-mail de quem já é da equipe (equipe:adicionar)}';
+
+    protected $description = 'Define a senha e o segundo fator do login próprio da equipe do Uwata';
+
+    public function handle(): int
+    {
+        $usuario = User::query()->where('email', (string) $this->argument('email'))->where('is_super_admin', true)->first();
+
+        if ($usuario === null) {
+            $this->error('Esse e-mail não é da equipe. Rode equipe:adicionar antes.');
+
+            return self::FAILURE;
+        }
+
+        $senha = (string) $this->secret('Senha (mínimo '.self::TAMANHO_MINIMO.' caracteres)');
+
+        if (mb_strlen($senha) < self::TAMANHO_MINIMO) {
+            $this->error('A senha precisa ter pelo menos '.self::TAMANHO_MINIMO.' caracteres.');
+
+            return self::FAILURE;
+        }
+
+        if ($senha !== (string) $this->secret('Repita a senha')) {
+            $this->error('As senhas não conferem.');
+
+            return self::FAILURE;
+        }
+
+        $segredo = Totp::novoSegredo();
+        $usuario->forceFill(['password' => $senha, 'two_factor_secret' => $segredo])->save();
+
+        $this->info('Acesso definido. Cadastre o segundo fator no aplicativo autenticador:');
+        $this->line('Chave: '.$segredo);
+        $this->line('Link: '.Totp::uri($segredo, $usuario->email, config('app.name')));
+        $this->warn('A chave aparece só agora. Para trocar o aparelho, rode este comando de novo.');
+
+        return self::SUCCESS;
+    }
+}
