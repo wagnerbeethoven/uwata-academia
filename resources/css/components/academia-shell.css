@@ -113,6 +113,15 @@
     .ac-card .uwata-table th {
         padding: 10px 16px;
     }
+
+    /* Dinheiro, data e situação não quebram em duas linhas; quem cede espaço é a coluna do nome, que corta com reticências. */
+    .ac-card .uwata-table td:not(:first-child) {
+        white-space: nowrap;
+    }
+
+    .ac-card .uwata-table td:first-child {
+        max-width: 22rem;
+    }
 }
 
 @media (max-width: 639px) {

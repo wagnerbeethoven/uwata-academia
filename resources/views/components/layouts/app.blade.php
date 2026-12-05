@@ -88,7 +88,7 @@
                 </details>
             </header>
 
-            <flux:main class="uwata-system-main ac-main" id="main-content" tabindex="-1">
+            <flux:main role="main" class="uwata-system-main ac-main" id="main-content" tabindex="-1">
                 @if(session('status'))<x-ui.notice variant="success" live>{{ session('status') }}</x-ui.notice>@endif
                 {{ $slot }}
             </flux:main>
