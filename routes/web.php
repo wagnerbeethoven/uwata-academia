@@ -3,6 +3,7 @@
 use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
 use App\Http\Controllers\Academia\PlanoController;
+use App\Http\Controllers\Academia\PresencaController;
 use App\Http\Controllers\Academia\ProfessorController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
@@ -57,6 +58,9 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::post('professores', [ProfessorController::class, 'store'])->name('professores.store');
     Route::get('professores/{professor}', [ProfessorController::class, 'show'])->whereNumber('professor')->name('professores.show');
     Route::post('professores/{professor}/alternar', [ProfessorController::class, 'alternar'])->whereNumber('professor')->name('professores.alternar');
+
+    Route::get('frequencia', [PresencaController::class, 'index'])->name('presencas.index');
+    Route::post('frequencia', [PresencaController::class, 'store'])->name('presencas.store');
 
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
