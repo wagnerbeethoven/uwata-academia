@@ -115,7 +115,11 @@
     }
 
     /* Dinheiro, data e situação não quebram em duas linhas; quem cede espaço é a coluna do nome, que corta com reticências. */
-    .ac-card .uwata-table td:not(:first-child) {
+    .ac-card .uwata-table td.is-numeric,
+    .ac-card .uwata-table td[data-label='Situação'],
+    .ac-card .uwata-table td[data-label='Vence'],
+    .ac-card .uwata-table td[data-label='Competência'],
+    .ac-card .uwata-table td.ac-actions-cell {
         white-space: nowrap;
     }
 
