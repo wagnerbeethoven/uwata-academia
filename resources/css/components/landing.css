@@ -227,7 +227,7 @@
 }
 
 .lp-hero h1 {
-    max-width: 13ch;
+    max-width: 15ch;
     font-size: clamp(2.5rem, 5.2vw, 4.5rem);
     letter-spacing: -0.035em;
     line-height: 1;

@@ -19,7 +19,7 @@
             <aside class="ac-auth__historia" aria-label="Sobre o {{ $nome }}">
                 <x-landing.foto :persona="$persona" sizes="50vw" class="ac-auth__foto" />
                 <x-app-logo class="ac-auth__marca" :href="route('home')" />
-                <p class="ac-auth__frase">A academia inteira no mesmo aluno, do treino ao Pix.</p>
+                <p class="ac-auth__frase">Aluno que some é mensalidade que some.</p>
             </aside>
             <main class="ac-auth__acesso" id="conteudo">
                 <x-app-logo class="ac-auth__marca ac-auth__marca--celular" :href="route('home')" />
