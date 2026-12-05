@@ -2,7 +2,7 @@
 
 Gestão de academia: alunos, planos, matrículas, frequência e cobrança. Produto à parte do [Uwata](https://github.com/wagnerbeethoven/product-uwata), integrado a ele por API.
 
-Estado: M00 a M04 em andamento. Prontos: login com Uwata (OAuth com PKCE), painel interno de academias, e a área da academia com filiais, planos, serviços, matrículas, professores e check-in na recepção. Faltam cobrança (M03, espera P1 e P2), QR e catraca (P3) e inadimplência. O que falta e por quê fica nas issues.
+Estado: M00 a M04 com a primeira fatia pronta. Prontos: login com Uwata (OAuth com PKCE), painel interno de academias, e a área da academia com painel, filiais, planos, serviços, matrículas (com detalhe), professores, check-in na recepção, cobrança manual com renovação e inadimplência, relatórios, equipe e configurações. Faltam o gateway de pagamento (Asaas, espera a decisão P5), QR de acesso e a validação jurídica da LGPD (P4). O que falta e por quê fica nas issues.
 
 ## Onde está o quê
 
@@ -16,16 +16,7 @@ Laravel 13, PHP 8.4, MySQL, Livewire 4, Flux UI, Tailwind CSS 4, Pest. A mesma d
 
 ## Executar localmente
 
-```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-composer run dev
-```
-
-Banco MySQL esperado: `uwata_academia`. Validar tudo: `composer ci:check` e `npm run build`. Padrões em [docs/desenvolvimento/padroes.md](docs/desenvolvimento/padroes.md).
+Passo a passo, com o login pelo Uwata e os problemas comuns: [docs/desenvolvimento/rodar-local.md](docs/desenvolvimento/rodar-local.md). Em resumo: `composer install`, `npm install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan migrate` e `composer run dev`. Validar tudo: `composer ci:check`. Padrões em [docs/desenvolvimento/padroes.md](docs/desenvolvimento/padroes.md); regras já implementadas em [docs/desenvolvimento/regras-dos-modulos.md](docs/desenvolvimento/regras-dos-modulos.md).
 
 ## Referência de domínio
 

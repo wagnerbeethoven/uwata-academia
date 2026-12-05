@@ -21,3 +21,10 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 
 - Professor é vínculo da academia com um `uwata_user_id`; os alunos dele vêm do Uwata por `UwataClient`.
 - Serviços da academia entram nos planos por vínculo (`plano_servico`).
+
+## Painel, relatórios, equipe e configurações
+
+- O painel é a entrada depois do login: matrículas ativas, vencimentos em 30 dias, entradas de hoje, recebido no mês e atraso. Todo membro da academia vê o painel, os relatórios e a equipe.
+- Equipe e configurações (nome, CNPJ, cor) são do dono. Gestor recebe 403. O endereço (slug) não muda por aqui.
+- Gestor é adicionado por e-mail e precisa de conta ativa no Uwata (D3). Só gestor é removido; o dono não sai por essa tela.
+- O detalhe da matrícula mostra dados, todas as cobranças e as últimas 20 entradas.
