@@ -2,6 +2,12 @@
     $agenda = config('services.agenda.url') ?: 'https://uwata.app.br/contact';
     $nome = config('app.name');
     $imagem = fn (string $arquivo): string => asset('img/landing/'.$arquivo);
+    // Um aluno diferente a cada carregamento; a foto, o nome e o texto andam juntos. ?persona=<slug> fixa a escolha.
+    $persona = \App\Support\PersonaDaLanding::sortear(request()->query('persona'));
+    $fecho = \App\Support\PersonaDaLanding::sortear(null, $persona['slug']);
+    $Ela = $persona['ela'] ? 'Ela' : 'Ele';
+    $aluno = $persona['ela'] ? 'aluna' : 'aluno';
+    $professor = $persona['professora'] ? 'professora' : 'professor';
 @endphp
 <x-layouts.landing :title="$nome.': gestão de academia ligada ao treino do aluno'" description="Matrícula, frequência, cobrança por Pix e boleto e retenção de alunos, ligados ao Uwata, o app que o professor já usa para acompanhar o treino." :image="$imagem('painel.jpg')">
     <header class="lp-top">
@@ -38,48 +44,52 @@
 
         <section class="lp-jornada" id="jornada" aria-labelledby="titulo-jornada">
             <div class="lp-jornada__intro">
-                <x-ui.avatar nome="Camila Duarte" size="2xl" class="lp-camila" />
-                <h2 id="titulo-jornada">Conheça a Camila. Veja o mês dela na sua academia.</h2>
+                <h2 id="titulo-jornada">Conheça {{ $persona['primeiro'] }}. Veja o mês {{ $persona['ela'] ? 'dela' : 'dele' }} na sua academia.</h2>
                 <p>Cada passo abaixo é uma tela real do sistema, com dados de demonstração.</p>
+                <p class="lp-jornada__quem"><strong>{{ $persona['nome'] }}</strong>, {{ $aluno }}, com {{ $professor === 'professora' ? 'a professora' : 'o professor' }} {{ $persona['professor'] }}.</p>
             </div>
+            <figure class="lp-foto">
+                <x-landing.foto :persona="$persona" :eager="true" />
+                <figcaption>Imagem ilustrativa gerada por IA.</figcaption>
+            </figure>
 
             <ol class="lp-atos">
                 <li class="lp-ato">
                     <div class="lp-ato__texto">
-                        <h3>Ela se matricula.</h3>
-                        <p>Plano, filial e preço combinado numa tela só. A Camila já tem conta no Uwata, então a recepção não cadastra tudo de novo: busca pelo e-mail e matricula.</p>
+                        <h3>{{ $Ela }} se matricula.</h3>
+                        <p>Plano, filial e preço combinado numa tela só. {{ $persona['primeiro'] }} já tem conta no Uwata, então a recepção não cadastra tudo de novo: busca pelo e-mail e matricula.</p>
                     </div>
                     <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('matriculas.jpg') }}" width="924" height="620" loading="lazy" alt="Lista de matrículas com plano, filial, valor, vencimento e situação de cada aluno"></figure>
                 </li>
                 <li class="lp-ato lp-ato--inverso">
                     <div class="lp-ato__texto">
-                        <h3>Ela entra.</h3>
-                        <p>A recepção registra a entrada em segundos. Se a mensalidade está atrasada, o sistema avisa e a recepção decide. Nada trava a porta.</p>
+                        <h3>{{ $Ela }} entra.</h3>
+                        <p>A recepção registra a entrada de {{ $persona['primeiro'] }}. Se a mensalidade está atrasada, o sistema avisa e a recepção decide. Cada entrada vira frequência, e a frequência alimenta o painel de retenção.</p>
                     </div>
                     <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('frequencia.jpg') }}" width="924" height="620" loading="lazy" alt="Tela de frequência com o registro de entrada e as entradas do dia por filial"></figure>
                 </li>
                 <li class="lp-ato">
                     <div class="lp-ato__texto">
-                        <h3>Ela paga.</h3>
+                        <h3>{{ $Ela }} paga.</h3>
                         <p>Pix ou boleto, com link de pagamento. Quando o pagamento cai, a cobrança baixa. Quem está atrasado aparece primeiro, com quantos dias e quanto soma.</p>
                     </div>
                     <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('cobrancas.jpg') }}" width="924" height="620" loading="lazy" alt="Tela de cobranças com recebido no mês, a receber, em atraso e a lista por situação"></figure>
                 </li>
                 <li class="lp-ato lp-ato--inverso">
                     <div class="lp-ato__texto">
-                        <h3>O professor acompanha.</h3>
-                        <p>O professor que monta o treino da Camila no Uwata é o mesmo que a academia cadastra. Você vê quem acompanha quem, e quem do grupo dele está sumindo.</p>
+                        <h3>{{ $professor === 'professora' ? 'A professora acompanha' : 'O professor acompanha' }}.</h3>
+                        <p>{{ $professor === 'professora' ? 'A professora que monta' : 'O professor que monta' }} o treino de {{ $persona['primeiro'] }} no Uwata é {{ $professor === 'professora' ? 'a mesma' : 'o mesmo' }} que a academia cadastra. Você vê quem acompanha quem, e quem do grupo está sumindo.</p>
                     </div>
-                    <figure class="lp-par" aria-label="Exemplo de vínculo entre professor e aluna">
-                        <span class="lp-par__pessoa"><x-ui.avatar nome="Rafael Moura" size="2xl" /><strong>Rafael Moura</strong><small>Professor</small></span>
+                    <figure class="lp-par" aria-label="Exemplo de vínculo entre professor e aluno">
+                        <span class="lp-par__pessoa"><x-ui.avatar :nome="$persona['professor']" size="2xl" /><strong>{{ $persona['professor'] }}</strong><small>{{ $professor === 'professora' ? 'Professora' : 'Professor' }}</small></span>
                         <span class="lp-par__fio" aria-hidden="true"></span>
-                        <span class="lp-par__pessoa"><x-ui.avatar nome="Camila Duarte" size="2xl" /><strong>Camila Duarte</strong><small>Aluna</small></span>
+                        <span class="lp-par__pessoa"><x-ui.avatar :nome="$persona['nome']" size="2xl" /><strong>{{ $persona['nome'] }}</strong><small>{{ $persona['ela'] ? 'Aluna' : 'Aluno' }}</small></span>
                         <figcaption>Exemplo ilustrativo.</figcaption>
                     </figure>
                 </li>
                 <li class="lp-ato">
                     <div class="lp-ato__texto">
-                        <h3>Ela sai de cena. Você sabe antes.</h3>
+                        <h3>{{ $Ela }} sai de cena. Você sabe antes.</h3>
                         <p>O painel de retenção lista quem está há dias sem vir e mostra quantos alunos de cada mês de início continuam ativos. Um contato rápido costuma segurar o aluno.</p>
                     </div>
                     <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('retencao.jpg') }}" width="924" height="620" loading="lazy" alt="Painel de retenção com alunos em risco e o percentual de ativos por mês de início"></figure>
@@ -132,9 +142,15 @@
         </section>
 
         <section class="lp-fim" aria-labelledby="titulo-fim">
-            <h2 id="titulo-fim">Vamos conversar sobre a sua academia?</h2>
-            <p>Uma reunião curta para ver o sistema funcionando e entender o que muda na sua recepção.</p>
-            <p><a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a></p>
+            <div class="lp-fim__texto">
+                <h2 id="titulo-fim">Vamos conversar sobre a sua academia?</h2>
+                <p>Uma reunião curta para ver o sistema funcionando e entender o que muda na sua recepção.</p>
+                <p><a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a></p>
+            </div>
+            <figure class="lp-foto lp-foto--fim">
+                <x-landing.foto :persona="$fecho" />
+                <figcaption>Imagem ilustrativa gerada por IA.</figcaption>
+            </figure>
         </section>
     </main>
 

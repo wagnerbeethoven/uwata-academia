@@ -265,7 +265,7 @@
     }
 }
 
-/* Jornada da Camila. */
+/* Jornada do personagem sorteado. */
 .lp-jornada {
     padding: clamp(64px, 9vw, 128px) var(--lp-gutter);
 }
@@ -275,13 +275,50 @@
     justify-items: start;
     gap: 16px;
     max-width: var(--lp-max);
-    margin: 0 auto clamp(40px, 6vw, 88px);
+    margin: 0 auto clamp(24px, 4vw, 40px);
 }
 
-.lp-camila {
-    background: var(--lp-green);
+.lp-jornada__quem {
+    font-size: 0.9375rem;
+}
+
+.lp-jornada__quem strong {
+    color: var(--lp-green);
+}
+
+/* Foto do personagem sorteado: mesma moldura na jornada e no fechamento. */
+.lp-foto {
+    position: relative;
+    max-width: var(--lp-max);
+    margin: 0 auto clamp(48px, 7vw, 96px);
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--lp-green-deep);
+    aspect-ratio: 3 / 2;
+}
+
+.lp-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lp-foto figcaption {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 31, 24, 0.72);
     color: #fff;
-    border-color: var(--lp-orange);
+    font-size: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+    .lp-foto {
+        aspect-ratio: 21 / 9;
+    }
 }
 
 .lp-jornada__intro h2 {
@@ -592,6 +629,26 @@
     color: #fff;
 }
 
+@media (min-width: 1024px) {
+    .lp-fim {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 64px;
+    }
+}
+
+.lp-fim__texto {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+}
+
+.lp-foto--fim {
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+}
+
 .lp-fim h2 {
     max-width: 18ch;
     font-size: clamp(2.25rem, 5.4vw, 4.5rem);
@@ -599,7 +656,7 @@
     line-height: 1;
 }
 
-.lp-fim p:not(:last-child) {
+.lp-fim__texto p:not(:last-child) {
     max-width: 48ch;
     color: rgba(255, 255, 255, 0.82);
     font-size: 1.125rem;
