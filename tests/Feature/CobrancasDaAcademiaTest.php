@@ -130,7 +130,7 @@ it('filters the list and shows the late warning', function () {
     [$outra] = matriculaCob($academia, ['aluno_nome' => 'Aluna Em Dia']);
     cobrancaCob($outra, ['vencimento' => now()->addDays(5)->toDateString(), 'competencia' => now()->addDays(5)->toDateString()]);
 
-    $this->actingAs($dono)->get(route('academia.cobrancas.index', $academia))->assertOk()->assertSee('1 cobrança em atraso')->assertSee('Aluna Atrasada')->assertSee('Aluna Em Dia');
+    $this->actingAs($dono)->get(route('academia.cobrancas.index', $academia))->assertOk()->assertSee('Em atraso')->assertSee('1 cobrança')->assertSee('Aluna Atrasada')->assertSee('Aluna Em Dia');
     $this->actingAs($dono)->get(route('academia.cobrancas.index', [$academia, 'situacao' => 'atraso']))->assertSee('Aluna Atrasada')->assertDontSee('Aluna Em Dia');
     $this->actingAs($dono)->get(route('academia.cobrancas.index', [$academia, 'situacao' => 'pagas']))->assertSee('Nenhuma cobrança nesta lista');
     $this->actingAs($dono)->get(route('academia.cobrancas.index', [$academia, 'situacao' => 'lixo']))->assertOk();

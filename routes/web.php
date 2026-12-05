@@ -82,6 +82,7 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::post('professores/{professor}/alternar', [ProfessorController::class, 'alternar'])->whereNumber('professor')->name('professores.alternar');
 
     Route::get('cobrancas', [CobrancaController::class, 'index'])->name('cobrancas.index');
+    Route::get('cobrancas/exportar', [CobrancaController::class, 'exportar'])->name('cobrancas.exportar');
     Route::post('cobrancas/{cobranca}/pagar', [CobrancaController::class, 'pagar'])->whereNumber('cobranca')->name('cobrancas.pagar');
     Route::post('cobrancas/{cobranca}/cancelar', [CobrancaController::class, 'cancelar'])->whereNumber('cobranca')->name('cobrancas.cancelar');
 

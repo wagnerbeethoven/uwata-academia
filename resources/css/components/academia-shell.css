@@ -225,3 +225,282 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Indicadores financeiros: valor grande, nota pequena embaixo. */
+.ac-kpis {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.ac-kpi {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius);
+    background: var(--system-surface);
+    box-shadow: var(--system-shadow-sm);
+}
+
+.ac-kpi__label {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium, 500);
+}
+
+.ac-kpi__value {
+    color: var(--system-text-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.ac-kpi__note {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+.ac-kpi__note.is-up {
+    color: var(--system-severity-ok);
+}
+
+.ac-kpi__note.is-down {
+    color: var(--system-severity-danger);
+}
+
+.ac-kpi--alert {
+    border-color: var(--system-severity-danger);
+    background: var(--system-severity-danger-bg);
+}
+
+.ac-kpi--alert .ac-kpi__value {
+    color: var(--system-severity-danger);
+}
+
+/* Barra de ferramentas da lista: abas por situação à esquerda, busca à direita. */
+.ac-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ac-segments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface-muted);
+}
+
+.ac-segments a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--system-radius-sm) - 2px);
+    color: var(--system-text-muted);
+    font-weight: var(--font-weight-medium, 500);
+    text-decoration: none;
+}
+
+.ac-segments a:hover {
+    color: var(--system-text-heading);
+}
+
+.ac-segments a[aria-current='page'] {
+    border-color: var(--system-nav-active-border);
+    background: var(--system-surface);
+    box-shadow: var(--system-shadow-sm);
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+.ac-segments__count {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--system-surface-muted);
+    color: var(--system-text-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.ac-search input {
+    min-width: 14rem;
+}
+
+/* Tabela financeira: valores à direita, em algarismos tabulares, rodapé com o total da lista. */
+.ac-money {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
+
+.ac-money.is-struck {
+    color: var(--system-text-muted);
+    text-decoration: line-through;
+}
+
+.ac-sub {
+    color: var(--system-text-muted);
+}
+
+.ac-sub.is-danger {
+    color: var(--system-severity-danger);
+    font-weight: var(--font-weight-medium, 500);
+}
+
+.ac-finance tfoot td {
+    border-top: 1px solid var(--system-border-strong);
+    background: var(--system-surface-muted);
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+}
+
+.ac-more__menu--form {
+    gap: 4px;
+    min-width: 240px;
+}
+
+.ac-pay {
+    display: grid;
+    gap: 8px;
+    padding: 8px 8px 12px;
+    border-bottom: 1px solid var(--system-border);
+}
+
+.ac-pay label {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* Gráfico de barras (x-ui.barras). */
+.ac-chart {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.ac-chart svg {
+    width: 100%;
+    height: auto;
+}
+
+.ac-chart__grid {
+    stroke: var(--system-border);
+    stroke-width: 1;
+}
+
+.ac-chart__bar--esperado {
+    fill: var(--system-primary-soft-strong);
+}
+
+.ac-chart__bar--recebido {
+    fill: var(--system-primary-bg);
+}
+
+.ac-chart__value {
+    fill: var(--system-text-heading);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ac-chart__label {
+    fill: var(--system-text-muted);
+    font-size: 12px;
+}
+
+.ac-chart__label.is-current {
+    fill: var(--system-text-heading);
+    font-weight: 700;
+}
+
+.ac-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+.ac-chart__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ac-chart__key {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.ac-chart__key--esperado {
+    background: var(--system-primary-soft-strong);
+}
+
+.ac-chart__key--recebido {
+    background: var(--system-primary-bg);
+}
+
+/* Idade do atraso: barras horizontais proporcionais ao valor. */
+.ac-aging {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ac-aging li {
+    display: grid;
+    gap: 6px;
+}
+
+.ac-aging__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+
+.ac-aging__row strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.ac-aging__track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--system-surface-muted);
+}
+
+.ac-aging__fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--system-severity-danger);
+}
+
+/* Gráfico largo ao lado de um bloco estreito. */
+.ac-split {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 1280px) {
+    .ac-split {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}

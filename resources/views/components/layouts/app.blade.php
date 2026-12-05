@@ -30,11 +30,10 @@
             <x-ui.nav-sprite />
             <flux:sidebar sticky collapsible class="uwata-system-sidebar">
                 <flux:sidebar.header>
-                    <x-app-logo size="sm" :href="route('academia.painel.index', $academia)" class="uwata-sidebar-logo h-10 min-w-0 px-2 in-data-flux-sidebar-collapsed-desktop:w-10 in-data-flux-sidebar-collapsed-desktop:px-0 in-data-flux-sidebar-collapsed-desktop:justify-center in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:absolute in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:opacity-0" />
+                    <a href="{{ route('academia.painel.index', $academia) }}" aria-label="{{ config('app.name') }}, início" class="uwata-logo uwata-logo-sm uwata-sidebar-logo h-10 min-w-0 px-2 in-data-flux-sidebar-collapsed-desktop:w-10 in-data-flux-sidebar-collapsed-desktop:px-0 in-data-flux-sidebar-collapsed-desktop:justify-center in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:absolute in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:opacity-0"><x-app-logo-icon class="uwata-logo-mark" /></a>
                     <flux:sidebar.collapse class="hidden lg:block" tooltip="Alternar barra lateral" />
                 </flux:sidebar.header>
                 <div class="uwata-context-switcher in-data-flux-sidebar-collapsed-desktop:hidden">
-                    <span class="uwata-context-switcher-label">Academia</span>
                     <strong class="ac-gym">{{ $academia->nome }}</strong>
                 </div>
                 <flux:sidebar.nav>
@@ -69,7 +68,7 @@
             </flux:sidebar>
 
             <header class="uwata-mobile-header">
-                <x-app-logo size="sm" :href="route('academia.painel.index', $academia)" class="uwata-mobile-logo" />
+                <a href="{{ route('academia.painel.index', $academia) }}" aria-label="{{ config('app.name') }}, início" class="uwata-logo uwata-logo-sm uwata-mobile-logo"><x-app-logo-icon class="uwata-logo-mark" /><span class="uwata-logo-word">{{ $academia->nome }}</span></a>
                 <details class="ac-mobile-menu">
                     <summary>Menu</summary>
                     <nav aria-label="Academia" class="ac-mobile-menu__panel">
