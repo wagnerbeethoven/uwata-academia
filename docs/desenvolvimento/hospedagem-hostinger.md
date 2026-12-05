@@ -78,7 +78,7 @@ Para o Laravel por trás de um proxy (Cloudflare, balanceador), configure os pro
 Crie o arquivo direto no servidor. Nunca versione.
 
 ```
-APP_NAME="Uwata Academia"
+APP_NAME="uwata academia"
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://<seu-domínio>

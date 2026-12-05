@@ -108,7 +108,7 @@
             <div class="lp-uwata__texto">
                 <p class="lp-uwata__marca"><x-app-logo-icon class="lp-brand__mark" /> Uwata</p>
                 <h2 id="titulo-uwata">O treino mora no Uwata. A gestão da academia, aqui.</h2>
-                <p>O Uwata é o app de acompanhamento de treino: o professor monta o treino, o aluno registra cada sessão e os dois enxergam a evolução. A Uwata Academia liga esse mundo ao seu caixa.</p>
+                <p>O Uwata é o app de acompanhamento de treino: o professor monta o treino, o aluno registra cada sessão e os dois enxergam a evolução. O {{ $nome }} liga esse mundo ao seu caixa.</p>
             </div>
             <ul class="lp-uwata__lista">
                 <li><strong>Mesma conta.</strong> O aluno e o professor entram com a conta do Uwata. A academia não cria senha nem duplica cadastro.</li>

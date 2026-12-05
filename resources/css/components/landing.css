@@ -2,6 +2,7 @@
 .lp {
     --lp-green: #205541;
     --lp-green-deep: #123626;
+    --lp-dark: #141613;
     --lp-green-soft: #e5efe9;
     --lp-ink: #0f1f18;
     --lp-orange: #e66a37;
@@ -26,7 +27,7 @@
     margin: 0;
 }
 
-/* Topo sobre o campo verde da abertura. */
+/* Topo sobre o fundo escuro da abertura. */
 .lp-top {
     display: flex;
     flex-wrap: wrap;
@@ -34,7 +35,7 @@
     justify-content: space-between;
     gap: 12px 24px;
     padding: 18px var(--lp-gutter);
-    background: var(--lp-green-deep);
+    background: var(--lp-dark);
     color: #fff;
 }
 
@@ -144,7 +145,7 @@
     position: relative;
     isolation: isolate;
     overflow: clip;
-    background: var(--lp-green-deep);
+    background: var(--lp-dark);
     color: #fff;
 }
 
@@ -170,7 +171,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(180deg, rgba(18, 54, 38, 0.1), rgba(18, 54, 38, 0.38) 40%, var(--lp-green-deep) 62%);
+    background: linear-gradient(180deg, rgba(20, 22, 19, 0.12), rgba(20, 22, 19, 0.5) 40%, var(--lp-dark) 62%);
 }
 
 @media (min-width: 1024px) {
@@ -183,7 +184,7 @@
     }
 
     .lp-fundo::before {
-        background: linear-gradient(90deg, var(--lp-green-deep) 30%, rgba(18, 54, 38, 0.55) 52%, rgba(18, 54, 38, 0.08));
+        background: linear-gradient(90deg, var(--lp-dark) 30%, rgba(20, 22, 19, 0.6) 52%, rgba(20, 22, 19, 0.1));
     }
 }
 
@@ -210,7 +211,7 @@
     display: grid;
     gap: 32px;
     padding: clamp(24px, 5vw, 72px) var(--lp-gutter) clamp(56px, 8vw, 120px);
-    background: var(--lp-green-deep);
+    background: var(--lp-dark);
     color: #fff;
 }
 
@@ -697,7 +698,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 20px var(--lp-gutter);
-    background: var(--lp-green-deep);
+    background: var(--lp-dark);
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.875rem;

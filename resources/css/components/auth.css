@@ -1,6 +1,6 @@
 /* Entrar: duas colunas no desktop (história e foto à esquerda, acesso à direita), uma coluna no celular. */
 .ac-auth {
-    --lp-green-deep: #123626;
+    --lp-dark: #141613;
     margin: 0;
     background: var(--system-surface, #fff);
     color: var(--system-text, #0f1f18);
@@ -30,7 +30,7 @@
         display: grid;
         grid-template-rows: auto 1fr auto;
         padding: clamp(32px, 4vw, 64px);
-        background: var(--lp-green-deep);
+        background: var(--lp-dark);
         color: #fff;
     }
 
@@ -40,7 +40,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: linear-gradient(180deg, rgba(18, 54, 38, 0.65), rgba(18, 54, 38, 0) 22%);
+        background: linear-gradient(180deg, rgba(20, 22, 19, 0.7), rgba(20, 22, 19, 0) 22%);
     }
 }
 
