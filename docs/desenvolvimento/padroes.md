@@ -51,7 +51,7 @@ Rastreado em `uwata-academia#10`:
 - `AlpineCspExpressionsTest`: várias instruções num atributo Alpine quebram no build CSP.
 - `AuthorizationGapsTest`: toda rota exige `auth` ou está em `PUBLIC_ROUTES`. Policy por recurso vira teste próprio em cada módulo.
 - `.githooks/pre-push` (`scripts/pre-push.sh`): `.env`, `ci:check`, `composer audit` e `npm audit` (`scripts/npm-audit.mjs`, com lista de aceitos).
-- Playwright (`npm run test:e2e`, manual, fora do gate): `tests/e2e/width-sweep.spec.js` abre cada tela em 390, 1024, 1280 e 1536 px sem rolagem lateral e sem erro de CSP, e confere a CSP com nonce. Tela nova entra em `SCREENS`. Sobe servidor próprio na porta 8002 com SQLite em `database/e2e.sqlite`.
+- Playwright (`npm run test:e2e`, manual, fora do gate): `tests/e2e/width-sweep.spec.js` abre cada tela em 390, 1024, 1280 e 1536 px sem rolagem lateral e sem erro de CSP, e confere a CSP com nonce. Tela nova entra em `SCREENS` (`public` ou `authenticated`). Sobe servidor próprio na porta 8002 com SQLite em `database/e2e.sqlite`. As telas autenticadas usam `tests/e2e/seed.php`, que cria uma academia de teste (slug aleatório) com dados em cada módulo e grava uma sessão aberta para o dono, sem passar pelo Uwata; tela nova com dado próprio ganha a linha no seed. O e2e traz a própria `APP_KEY` de teste e não depende do `.env`. Um `public/hot` esquecido (servidor Vite parado) quebra a varredura com erro de CSP: apague o arquivo ou rode `npm run dev`.
 
 ## Ainda por trazer
 

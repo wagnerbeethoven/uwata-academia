@@ -6,6 +6,8 @@ export const databasePath = path.resolve(process.env.E2E_DB_PATH || 'database/e2
 /** Ambiente do servidor e2e: o mesmo usado pelo playwright.config.js e pelo setup. */
 export const e2eEnv = {
     APP_ENV: 'e2e',
+    // Chave só de teste (a mesma do phpunit.xml): o e2e não depende do .env de quem roda.
+    APP_KEY: 'base64:HHMfj3p6E1J8yTgaG/qBh9d1YCyB3/XDwO5h5gS8zRA=',
     APP_URL: process.env.E2E_APP_URL || 'http://127.0.0.1:8002',
     CACHE_STORE: 'array',
     DB_CONNECTION: 'sqlite',
@@ -30,6 +32,18 @@ export function artisan(...args) {
     if (result.status !== 0) throw new Error(`php artisan ${args.join(' ')} falhou:\n${result.stdout}\n${result.stderr}`);
 
     return result.stdout;
+}
+
+/** Cria a academia de teste e uma sessão aberta para o dono; devolve { slug, ids, cookie: { name, value } }. */
+export function seedAcademia() {
+    const result = spawnSync('php', ['tests/e2e/seed.php'], { env: { ...process.env, ...e2eEnv }, encoding: 'utf8', shell: process.platform === 'win32' });
+
+    if (result.error) throw result.error;
+    if (result.status !== 0) throw new Error(`tests/e2e/seed.php falhou:
+${result.stdout}
+${result.stderr}`);
+
+    return JSON.parse(result.stdout);
 }
 
 /** Erros de console que indicam CSP quebrada ou Alpine avaliando código proibido. */
