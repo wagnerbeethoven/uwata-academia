@@ -57,3 +57,32 @@ Em aberto para a produção: perguntar ao Asaas qual modelo aprovam para a Uwata
 - Webhook real testado por túnel (Cloudflare, `cloudflared tunnel --url http://127.0.0.1:8000`; a URL muda a cada subida e o webhook precisa ser recadastrado). Cadastro no painel: API v3, envio não sequencial (o tratamento é idempotente pelo id do evento e não depende da ordem), e-mail de alerta da equipe, eventos `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED` e `PAYMENT_DELETED`. Resultado: o Asaas enviou o aviso, o sistema registrou o evento (`aplicado`) e baixou a cobrança como paga, forma Pix, valor preservado.
 - Como simular o pagamento no sandbox: a página pública da cobrança só mostra "ir para o meu banco" e o código Pix. O pagamento do QR por API (`POST /v3/pix/qrCodes/pay`) falha com "saldo insuficiente" na conta de teste. Funcionou `POST /v3/payments/{id}/receiveInCash` (recebimento em dinheiro), que dispara o mesmo aviso. Limite: esse caminho prova o webhook, mas não exercita o repasse por split.
 - Ainda não verificado: o split caindo na carteira da subconta (precisa de pagamento real do Pix no sandbox, com saldo) e a tarifa real do Asaas.
+
+## O que o painel do sandbox mostra (conferido em 2026-12-05, por capturas de tela)
+
+Três telas do painel confirmam que o modelo da D17 está sendo executado como esperado.
+
+**Parceiros, Subcontas.** A subconta "Academia Forma Viva (teste)" aparece como Pessoa Física, com cadastro Aprovado (auto-aprovação do sandbox). Confirma que o `walletId` ligado à academia de demonstração pertence a uma subconta real do Asaas.
+
+**Split de pagamentos, Splits pagos.** Há dois registros, ambos com a conta destino "Academia Forma Viva (teste)":
+
+| Fatura | Valor do split | Situação | Por quê |
+| --- | --- | --- | --- |
+| 24186036 | R$ 99,90 | Pendente | Cobrança emitida e ainda não paga de verdade. O split só vira repasse quando o Asaas confirma o pagamento. |
+| 24186307 | R$ 119,90 | Cancelado | Cobrança de teste que foi cancelada. O split cancela junto. |
+
+O valor do split é a mensalidade, sem a taxa. Isso confere com a regra: a academia recebe o valor cheio da mensalidade e a Uwata fica com a taxa.
+
+**Home, Situação das cobranças.** "Aguardando pagamento" mostra R$ 103,90 (R$ 99,90 de mensalidade mais R$ 4,00 de taxa) e, abaixo, **R$ 102,91 líquido**. A diferença de R$ 0,99 é a tarifa que o Asaas retém por cobrança no sandbox.
+
+### O que isso quer dizer para a margem
+
+- A taxa do aluno é R$ 4,00 nesta cobrança (4% de R$ 99,90 daria R$ 4,00 por causa do teto de R$ 4).
+- O Asaas retém R$ 0,99 da cobrança inteira. Como o split repassa a mensalidade cheia à academia, a tarifa sai da parte da Uwata.
+- Sobra para a Uwata cerca de R$ 3,01 por cobrança (R$ 4,00 menos R$ 0,99), antes de impostos.
+- Isso vale para o valor do sandbox. A tarifa de produção pode ser outra (Pix e boleto têm preços diferentes e há faixas por volume). Conferir antes de fixar o 4% como definitivo. Se a tarifa passar de R$ 4,00 em algum caso, a Uwata paga para cobrar.
+
+### Ainda falta provar
+
+- O repasse acontecendo: pagar uma cobrança de verdade no sandbox e ver o split passar de Pendente para pago, com o valor entrando na carteira da subconta.
+- A tarifa real de produção, por forma de pagamento.
