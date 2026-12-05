@@ -21,7 +21,8 @@
     </header>
 
     <main id="conteudo">
-        <section class="lp-hero" aria-labelledby="titulo">
+        <section class="lp-hero lp-fundo" aria-labelledby="titulo">
+            <x-landing.foto :persona="$persona" :eager="true" sizes="(min-width: 1024px) 62vw, 100vw" class="lp-fundo__foto" />
             <div class="lp-hero__texto">
                 <h1 id="titulo">A academia inteira no mesmo aluno, do treino ao Pix.</h1>
                 <p class="lp-hero__sub">Matrícula, entrada, cobrança e retenção ligadas ao Uwata, o app em que o professor já acompanha o treino. Um aluno, um professor, um lugar só.</p>
@@ -31,13 +32,17 @@
                 </p>
                 <p class="lp-hero__preco"><strong>R$ 180</strong> por mês por academia. <span>Primeiro ano grátis para quem migra de outro sistema.</span></p>
             </div>
-            <div class="lp-hero__visual" aria-hidden="false">
+        </section>
+
+        <section class="lp-produto" aria-labelledby="titulo-produto">
+            <h2 id="titulo-produto">Entrada, cobrança e retenção no mesmo painel.</h2>
+            <div class="lp-hero__visual">
                 <figure class="lp-janela lp-hero__painel">
                     <span class="lp-janela__barra"><i></i><i></i><i></i></span>
-                    <img src="{{ $imagem('painel.jpg') }}" width="1180" height="760" fetchpriority="high" alt="Painel da academia com receita do mês, cobranças em atraso e fluxo de caixa dos últimos seis meses">
+                    <img src="{{ $imagem('painel.jpg') }}" width="1180" height="760" loading="lazy" alt="Painel da academia com receita do mês, cobranças em atraso e fluxo de caixa dos últimos seis meses">
                 </figure>
                 <figure class="lp-celular lp-hero__celular">
-                    <img src="{{ $imagem('cobrancas-celular.jpg') }}" width="390" height="844" alt="Lista de cobranças no celular, com o valor e a situação de cada aluno">
+                    <img src="{{ $imagem('cobrancas-celular.jpg') }}" width="390" height="844" loading="lazy" alt="Lista de cobranças no celular, com o valor e a situação de cada aluno">
                 </figure>
             </div>
         </section>
@@ -48,9 +53,6 @@
                 <p>Cada passo abaixo é uma tela real do sistema, com dados de demonstração.</p>
                 <p class="lp-jornada__quem"><strong>{{ $persona['nome'] }}</strong>, {{ $aluno }}, com {{ $professor === 'professora' ? 'a professora' : 'o professor' }} {{ $persona['professor'] }}.</p>
             </div>
-            <figure class="lp-foto">
-                <x-landing.foto :persona="$persona" :eager="true" />
-            </figure>
 
             <ol class="lp-atos">
                 <li class="lp-ato">
@@ -139,15 +141,13 @@
             </div>
         </section>
 
-        <section class="lp-fim" aria-labelledby="titulo-fim">
+        <section class="lp-fim lp-fundo" aria-labelledby="titulo-fim">
+            <x-landing.foto :persona="$fecho" sizes="(min-width: 1024px) 62vw, 100vw" class="lp-fundo__foto" />
             <div class="lp-fim__texto">
                 <h2 id="titulo-fim">Vamos conversar sobre a sua academia?</h2>
                 <p>Uma reunião curta para ver o sistema funcionando e entender o que muda na sua recepção.</p>
                 <p><a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a></p>
             </div>
-            <figure class="lp-foto lp-foto--fim">
-                <x-landing.foto :persona="$fecho" />
-            </figure>
         </section>
     </main>
 

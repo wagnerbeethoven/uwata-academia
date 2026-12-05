@@ -24,12 +24,23 @@
 
 @media (min-width: 1024px) {
     .ac-auth__historia {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
         display: grid;
-        grid-template-rows: auto auto 1fr;
-        gap: 28px;
+        grid-template-rows: auto 1fr auto;
         padding: clamp(32px, 4vw, 64px);
         background: var(--lp-green-deep);
         color: #fff;
+    }
+
+    /* Foto de fundo com degradê, como nos heróis do Uwata: escurece em cima (marca) e embaixo (frase). */
+    .ac-auth__historia::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(180deg, rgba(18, 54, 38, 0.65), rgba(18, 54, 38, 0) 22%);
     }
 }
 
@@ -42,6 +53,7 @@
 }
 
 .ac-auth__frase {
+    grid-row: 3;
     max-width: 16ch;
     font-size: clamp(2rem, 3.2vw, 3rem);
     font-weight: 700;
@@ -50,11 +62,12 @@
 }
 
 .ac-auth__foto {
-    display: block;
-    align-self: end;
-    overflow: hidden;
-    border-radius: 20px;
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: -2;
     aspect-ratio: 3 / 2;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent);
+    mask-image: linear-gradient(180deg, #000 58%, transparent);
 }
 
 .ac-auth__foto img {
@@ -62,6 +75,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 30%;
 }
 
 .ac-auth__acesso {

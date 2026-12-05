@@ -17,12 +17,9 @@
         <a href="#conteudo" class="uwata-skip-link">Ir para o conteúdo</a>
         <div class="ac-auth__pagina">
             <aside class="ac-auth__historia" aria-label="Sobre o {{ $nome }}">
+                <x-landing.foto :persona="$persona" sizes="50vw" class="ac-auth__foto" />
                 <x-app-logo class="ac-auth__marca" :href="route('home')" />
                 <p class="ac-auth__frase">A academia inteira no mesmo aluno, do treino ao Pix.</p>
-                <picture class="ac-auth__foto">
-                    <source type="image/avif" srcset="{{ asset('img/landing/pessoas/'.$persona['slug'].'-1264.avif') }}">
-                    <img src="{{ asset('img/landing/pessoas/'.$persona['slug'].'-760.webp') }}" width="760" height="510" alt="{{ ucfirst($persona['descricao']) }} conversam de frente um para o outro, sorrindo, numa academia de paredes verdes e plantas." fetchpriority="low">
-                </picture>
             </aside>
             <main class="ac-auth__acesso" id="conteudo">
                 <x-app-logo class="ac-auth__marca ac-auth__marca--celular" :href="route('home')" />
