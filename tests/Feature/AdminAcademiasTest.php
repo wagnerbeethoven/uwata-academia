@@ -1,25 +1,19 @@
 <?php
 
+use App\Enums\PapelNaAcademia;
+use App\Mail\ConviteDeEquipe;
 use App\Models\Academia;
 use App\Models\AuditoriaEvento;
+use App\Models\Convite;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
-
-beforeEach(function () {
-    config(['services.uwata.url' => 'https://uwata.test/api/integracoes', 'services.uwata.token' => 'segredo-de-teste']);
-});
 
 function equipe(): User
 {
     return User::factory()->create(['is_super_admin' => true, 'password' => null]);
-}
-
-function uwataUsuario(int $id = 900, string $email = 'dono@exemplo.com', bool $ativo = true): array
-{
-    return ['usuario' => ['id' => $id, 'nome' => 'Dona da Academia', 'email' => $email, 'email_verificado' => true, 'papeis' => ['trainer'], 'ativo' => $ativo]];
 }
 
 it('hides the panel from guests and from non-staff users', function () {
@@ -32,44 +26,23 @@ it('hides the panel from guests and from non-staff users', function () {
     expect(Academia::query()->count())->toBe(0);
 });
 
-it('lets staff register an academia and links the owner from the Uwata', function () {
-    Http::fake(['uwata.test/*' => Http::response(uwataUsuario(), 200)]);
+it('lets staff register an academia and invites the owner by e-mail', function () {
+    Mail::fake();
     $ator = equipe();
 
     $this->actingAs($ator)->post(route('admin.academias.store'), [
-        'nome' => 'Academia Forma', 'documento' => '12.345.678/0001-90', 'cor_primaria' => '#1a2b3c', 'email_dono' => 'dono@exemplo.com',
+        'nome' => 'Academia Forma', 'documento' => '12.345.678/0001-90', 'cor_primaria' => '#1a2b3c', 'email_dono' => 'Dono@Exemplo.com',
     ])->assertRedirect();
 
     $academia = Academia::query()->firstOrFail();
     expect($academia->slug)->toBe('academia-forma')
         ->and($academia->estaAtiva())->toBeTrue()
-        ->and($academia->usuarios()->first()->uwata_user_id)->toBe(900)
-        ->and($academia->usuarios()->first()->pivot->papel)->toBe('dono');
+        ->and($academia->usuarios()->count())->toBe(0);
 
-    $evento = AuditoriaEvento::query()->firstOrFail();
-    expect($evento->acao)->toBe('academia.criada')->and($evento->ator_id)->toBe($ator->id);
-});
-
-it('refuses an owner e-mail that does not exist or is inactive in the Uwata', function () {
-    Http::fake(['uwata.test/*' => Http::response([], 404)]);
-    $this->actingAs(equipe())->post(route('admin.academias.store'), ['nome' => 'Forma', 'email_dono' => 'ninguem@exemplo.com'])
-        ->assertSessionHasErrors('email_dono');
-
-    Http::fake(['uwata.test/*' => Http::response(uwataUsuario(ativo: false), 200)]);
-    $this->actingAs(equipe())->post(route('admin.academias.store'), ['nome' => 'Forma', 'email_dono' => 'dono@exemplo.com'])
-        ->assertSessionHasErrors('email_dono');
-
-    expect(Academia::query()->count())->toBe(0);
-});
-
-it('shows a clear error when the Uwata is down, without leaking the token', function () {
-    Http::fake(['uwata.test/*' => Http::response('boom', 500)]);
-
-    $resposta = $this->actingAs(equipe())->post(route('admin.academias.store'), ['nome' => 'Forma', 'email_dono' => 'dono@exemplo.com']);
-
-    $resposta->assertSessionHasErrors('email_dono');
-    expect(json_encode(session('errors')->getBag('default')->getMessages()))->not->toContain('segredo-de-teste');
-    expect(Academia::query()->count())->toBe(0);
+    $convite = Convite::query()->firstOrFail();
+    expect($convite->email)->toBe('dono@exemplo.com')->and($convite->papel)->toBe(PapelNaAcademia::Dono)->and($convite->academia_id)->toBe($academia->id);
+    Mail::assertSent(ConviteDeEquipe::class, fn ($m) => $m->hasTo('dono@exemplo.com'));
+    expect(AuditoriaEvento::query()->where('acao', 'academia.criada')->firstOrFail()->ator_id)->toBe($ator->id);
 });
 
 it('validates the form fields', function () {

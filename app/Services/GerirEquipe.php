@@ -5,46 +5,69 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\PapelNaAcademia;
-use App\Integrations\Uwata\UwataClient;
-use App\Integrations\Uwata\UwataUnavailable;
+use App\Mail\ConviteDeEquipe;
 use App\Models\Academia;
+use App\Models\Convite;
 use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
-/** Gestores da academia: pessoas com conta ativa no Uwata (D3). O dono não sai por aqui. */
+/**
+ * Equipe da academia (D23): gestor e recepção entram por convite de e-mail, com senha própria. O dono é convidado na
+ * criação da academia e não sai por aqui.
+ */
 final class GerirEquipe
 {
-    public function adicionarGestor(User $ator, Academia $academia, string $email): User
+    public const VALIDADE_DIAS = 7;
+
+    /** Convida por e-mail. Um convite novo para o mesmo e-mail substitui o pendente, o que serve de reenvio. */
+    public function convidar(?User $ator, Academia $academia, string $email, PapelNaAcademia $papel): Convite
     {
-        try {
-            $usuario = app(UwataClient::class)->userByEmail($email);
-        } catch (UwataUnavailable) {
-            throw ValidationException::withMessages(['email_gestor' => 'Não foi possível consultar o Uwata agora. Tente de novo em instantes.']);
+        $email = mb_strtolower(trim($email));
+
+        $jaMembro = $academia->usuarios()->whereRaw('lower(users.email) = ?', [$email])->exists();
+        if ($jaMembro) {
+            throw ValidationException::withMessages(['email_convite' => 'Essa pessoa já faz parte da equipe.']);
         }
 
-        if ($usuario === null || ! $usuario->active) {
-            throw ValidationException::withMessages(['email_gestor' => 'Esse e-mail não tem conta ativa no Uwata.']);
-        }
+        Convite::query()->where('academia_id', $academia->id)->where('email', $email)->whereNull('aceito_em')->delete();
 
-        $user = User::query()->firstOrCreate(['uwata_user_id' => $usuario->id], ['name' => $usuario->name, 'email' => $usuario->email]);
-        if ($academia->usuarios()->whereKey($user->id)->exists()) {
-            throw ValidationException::withMessages(['email_gestor' => 'Essa pessoa já faz parte da equipe.']);
-        }
+        $token = Str::random(48);
+        $convite = Convite::query()->create([
+            'academia_id' => $academia->id,
+            'email' => $email,
+            'papel' => $papel,
+            'token_hash' => Convite::hashDe($token),
+            'convidado_por' => $ator?->id,
+            'expira_em' => now()->addDays(self::VALIDADE_DIAS),
+        ]);
 
-        $academia->usuarios()->attach($user->id, ['papel' => PapelNaAcademia::Gestor->value]);
-        Auditoria::registrar($ator, 'equipe.gestor_adicionado', $academia, ['user_id' => $user->id]);
+        Mail::to($email)->send(new ConviteDeEquipe($convite->setRelation('academia', $academia), $token));
+        Auditoria::registrar($ator, 'equipe.convite_enviado', $academia, ['convite_id' => $convite->id, 'papel' => $papel->value]);
 
-        return $user;
+        return $convite;
     }
 
-    public function removerGestor(User $ator, Academia $academia, User $gestor): void
+    public function cancelarConvite(User $ator, Academia $academia, Convite $convite): void
     {
-        $ehGestor = $academia->usuarios()->whereKey($gestor->id)->wherePivot('papel', PapelNaAcademia::Gestor->value)->exists();
-        if (! $ehGestor) {
-            throw ValidationException::withMessages(['gestor' => 'Só é possível remover um gestor da equipe.']);
+        if ($convite->academia_id !== $academia->id || $convite->aceito_em !== null) {
+            throw ValidationException::withMessages(['convite' => 'Esse convite não está mais pendente.']);
         }
 
-        $academia->usuarios()->detach($gestor->id);
-        Auditoria::registrar($ator, 'equipe.gestor_removido', $academia, ['user_id' => $gestor->id]);
+        $convite->delete();
+        Auditoria::registrar($ator, 'equipe.convite_cancelado', $academia, ['convite_id' => $convite->id]);
+    }
+
+    /** Gestor e recepção saem por aqui; o dono não. */
+    public function removerMembro(User $ator, Academia $academia, User $membro): void
+    {
+        $removivel = $academia->usuarios()->whereKey($membro->id)->wherePivotIn('papel', [PapelNaAcademia::Gestor->value, PapelNaAcademia::Recepcao->value])->exists();
+        if (! $removivel) {
+            throw ValidationException::withMessages(['membro' => 'Só é possível remover gestor ou recepção da equipe.']);
+        }
+
+        $academia->usuarios()->detach($membro->id);
+        Auditoria::registrar($ator, 'equipe.membro_removido', $academia, ['user_id' => $membro->id]);
     }
 }

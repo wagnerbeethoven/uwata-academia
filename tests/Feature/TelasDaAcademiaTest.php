@@ -1,9 +1,11 @@
 <?php
 
 use App\Enums\CobrancaStatus;
+use App\Mail\ConviteDeEquipe;
 use App\Models\Academia;
 use App\Models\AuditoriaEvento;
 use App\Models\Cobranca;
+use App\Models\Convite;
 use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
@@ -12,7 +14,7 @@ use App\Models\User;
 use App\Services\Retencao;
 use App\Support\Tenancy\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
 
@@ -91,30 +93,42 @@ it('keeps settings and team management away from managers', function () {
 
     $this->actingAs($gestor)->get(route('academia.configuracoes.edit', $academia))->assertForbidden();
     $this->actingAs($gestor)->put(route('academia.configuracoes.update', $academia), ['nome' => 'Hack'])->assertForbidden();
-    $this->actingAs($gestor)->post(route('academia.equipe.store', $academia), ['email_gestor' => 'a@b.com'])->assertForbidden();
-    $this->actingAs($gestor)->get(route('academia.equipe.index', $academia))->assertOk()->assertDontSee('Adicionar gestor');
+    $this->actingAs($gestor)->post(route('academia.equipe.store', $academia), ['email_convite' => 'a@b.com', 'papel' => 'gestor'])->assertForbidden();
+    $this->actingAs($gestor)->get(route('academia.equipe.index', $academia))->assertOk()->assertDontSee('Convidar para a equipe');
     expect($academia->fresh()->nome)->not->toBe('Hack');
 });
 
-it('adds and removes a manager through the Uwata', function () {
+it('invites a manager and a receptionist, and removes them later', function () {
+    Mail::fake();
     [$academia, $dono] = papelTela();
-    Http::fake(['uwata.test/*' => Http::response(['usuario' => ['id' => 900, 'nome' => 'Gil Gestor', 'email' => 'gil@x.com', 'email_verificado' => true, 'papeis' => ['student'], 'ativo' => true]])]);
 
-    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_gestor' => 'gil@x.com'])->assertRedirect();
-    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_gestor' => 'gil@x.com'])->assertSessionHasErrors('email_gestor');
-    $gil = User::query()->where('uwata_user_id', 900)->firstOrFail();
-    expect($academia->usuarios()->whereKey($gil->id)->first()->pivot->papel)->toBe('gestor');
+    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_convite' => 'gil@x.com', 'papel' => 'gestor'])->assertRedirect();
+    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_convite' => 'rita@x.com', 'papel' => 'recepcao'])->assertRedirect();
+    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_convite' => 'x@x.com', 'papel' => 'dono'])->assertSessionHasErrors('papel');
+    Mail::assertSent(ConviteDeEquipe::class, 2);
+    $this->actingAs($dono)->get(route('academia.equipe.index', $academia))->assertOk()->assertSee('gil@x.com')->assertSee('rita@x.com');
 
-    $this->actingAs($dono)->delete(route('academia.equipe.destroy', [$academia, $dono->id]))->assertSessionHasErrors('gestor');
+    $gil = User::factory()->create(['email' => 'gil@x.com']);
+    $academia->usuarios()->attach($gil->id, ['papel' => 'gestor']);
+    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_convite' => 'GIL@x.com', 'papel' => 'gestor'])->assertSessionHasErrors('email_convite');
+
+    $this->actingAs($dono)->delete(route('academia.equipe.destroy', [$academia, $dono->id]))->assertSessionHasErrors('membro');
     $this->actingAs($dono)->delete(route('academia.equipe.destroy', [$academia, $gil->id]))->assertRedirect();
     expect($academia->usuarios()->whereKey($gil->id)->exists())->toBeFalse();
 });
 
-it('refuses an unknown e-mail for manager', function () {
+it('cancels a pending invite and never touches another academia invite', function () {
+    Mail::fake();
     [$academia, $dono] = papelTela();
-    Http::fake(['uwata.test/*' => Http::response([], 404)]);
+    [$outra, $outroDono] = papelTela();
+    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_convite' => 'gil@x.com', 'papel' => 'gestor']);
+    $this->actingAs($outroDono)->post(route('academia.equipe.store', $outra), ['email_convite' => 'zed@x.com', 'papel' => 'gestor']);
+    $meu = Convite::query()->where('academia_id', $academia->id)->firstOrFail();
+    $alheio = Convite::query()->where('academia_id', $outra->id)->firstOrFail();
 
-    $this->actingAs($dono)->post(route('academia.equipe.store', $academia), ['email_gestor' => 'nao@x.com'])->assertSessionHasErrors('email_gestor');
+    $this->actingAs($dono)->delete(route('academia.equipe.convites.destroy', [$academia, $alheio->id]))->assertNotFound();
+    $this->actingAs($dono)->delete(route('academia.equipe.convites.destroy', [$academia, $meu->id]))->assertRedirect();
+    expect(Convite::query()->count())->toBe(1);
 });
 
 it('does not reach other academies, forged matricula ids or guests', function () {

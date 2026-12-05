@@ -16,6 +16,7 @@ use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\AdminLoginController;
+use App\Http\Controllers\Auth\ConviteController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use App\Http\Controllers\Webhooks\PagamentoWebhookController;
 use App\Models\User;
@@ -34,6 +35,12 @@ Route::post('/sair', [UwataLoginController::class, 'logout'])->middleware('auth'
 
 // Aviso de pagamento do gateway: sem sessão, autenticado pela credencial do driver, com limite de taxa.
 Route::post('webhooks/pagamento/{gateway}', PagamentoWebhookController::class)->middleware('throttle:120,1')->name('webhooks.pagamento');
+
+// Convite de equipe (D23): o token do e-mail é o segredo; sem token válido, 404.
+Route::middleware('throttle:30,1')->group(function () {
+    Route::get('/convite/{token}', [ConviteController::class, 'mostrar'])->name('convite.mostrar');
+    Route::post('/convite/{token}', [ConviteController::class, 'aceitar'])->name('convite.aceitar');
+});
 
 // Login próprio da equipe do Uwata (D22): senha e segundo fator. Os demais usuários entram só pelo Uwata (D8).
 Route::middleware('guest')->group(function () {
@@ -62,6 +69,7 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
     Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
+    Route::delete('equipe/convites/{convite}', [EquipeController::class, 'cancelarConvite'])->whereNumber('convite')->name('equipe.convites.destroy');
     Route::delete('equipe/{usuario}', [EquipeController::class, 'destroy'])->whereNumber('usuario')->name('equipe.destroy');
     Route::get('configuracoes', [ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
     Route::put('configuracoes', [ConfiguracaoController::class, 'update'])->name('configuracoes.update');
