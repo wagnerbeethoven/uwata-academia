@@ -17,6 +17,9 @@ use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
 use App\Http\Controllers\Webhooks\PagamentoWebhookController;
+use App\Models\User;
+use App\Support\Tenancy\Tenant;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -100,3 +103,15 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::post('matriculas/{matricula}/renovar', [MatriculaController::class, 'renovar'])->whereNumber('matricula')->name('matriculas.renovar');
     Route::post('matriculas/{matricula}/cancelar', [MatriculaController::class, 'cancelar'])->whereNumber('matricula')->name('matriculas.cancelar');
 });
+
+// Só em desenvolvimento local: entra como o dono da primeira academia, sem passar pelo Uwata. Não existe em produção nem nos testes.
+if (app()->environment('local') && config('app.debug')) {
+    Route::get('/dev/entrar', function () {
+        $dono = app(Tenant::class)->executarSemEscopo(fn () => User::query()->whereHas('academias', fn ($q) => $q->where('academia_usuarios.papel', 'dono'))->orderBy('id')->first());
+        abort_if($dono === null, 404, 'Nenhum dono de academia no banco local.');
+        Auth::login($dono);
+        $academia = $dono->academias()->firstOrFail();
+
+        return redirect()->route('academia.painel.index', $academia);
+    })->name('dev.entrar');
+}
