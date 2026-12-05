@@ -129,3 +129,39 @@ it('does not reach other academies, forged matricula ids or guests', function ()
     $this->actingAs($user)->delete(route('academia.equipe.destroy', [$academia, $outroUser->id]))->assertNotFound();
     $this->actingAs($user)->put(route('academia.configuracoes.update', $outra), ['nome' => 'Hack'])->assertNotFound();
 });
+
+it('filters the matriculas by name, status and arrears', function () {
+    [$academia, $user] = papelTela();
+    matriculaTela($academia, ['aluno_nome' => 'Ana Silva']);
+    $b = matriculaTela($academia, ['aluno_nome' => 'Bruno Costa']);
+    semEscopoTela(fn () => Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $b->id, 'competencia' => now()->subMonth()->toDateString(), 'valor_centavos' => 10000, 'vencimento' => now()->subDays(2)->toDateString(), 'status' => CobrancaStatus::Pendente]));
+
+    $this->actingAs($user)->get(route('academia.matriculas.index', [$academia, 'q' => 'ana']))->assertSee('Ana Silva')->assertDontSee('Bruno Costa');
+    $this->actingAs($user)->get(route('academia.matriculas.index', [$academia, 'atraso' => 1]))->assertSee('Bruno Costa')->assertDontSee('Ana Silva');
+    $this->actingAs($user)->get(route('academia.matriculas.index', [$academia, 'situacao' => 'cancelada']))->assertSee('Nenhuma matrícula com esses filtros');
+    $this->actingAs($user)->get(route('academia.matriculas.index', [$academia, 'q' => '%', 'situacao' => 'lixo']))->assertOk();
+});
+
+it('lists students and shows one student across matriculas', function () {
+    [$academia, $user] = papelTela();
+    $m = matriculaTela($academia, ['aluno_nome' => 'Carla Dias']);
+    semEscopoTela(fn () => Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $m->id, 'competencia' => now()->toDateString(), 'valor_centavos' => 12000, 'vencimento' => now()->toDateString(), 'status' => CobrancaStatus::Paga, 'pago_em' => now()]));
+
+    $this->actingAs($user)->get(route('academia.alunos.index', $academia))->assertOk()->assertSee('Carla Dias')->assertSee('1 matrícula, 1 ativa');
+    $this->actingAs($user)->get(route('academia.alunos.index', [$academia, 'q' => 'zzz']))->assertSee('Nenhum aluno');
+    $this->actingAs($user)->get(route('academia.alunos.show', [$academia, $m->uwata_user_id]))->assertOk()->assertSee('Carla Dias')->assertSee('R$ 120,00');
+});
+
+it('does not show a student from another academy', function () {
+    [$academia, $user] = papelTela();
+    [$outra] = papelTela();
+    $alheia = matriculaTela($outra);
+
+    $this->actingAs($user)->get(route('academia.alunos.show', [$academia, $alheia->uwata_user_id]))->assertNotFound();
+});
+
+it('renders friendly error pages', function () {
+    $this->get('/pagina-que-nao-existe')->assertNotFound()->assertSee('Página não encontrada');
+    [$academia, $gestor] = papelTela('gestor');
+    $this->actingAs($gestor)->get(route('academia.configuracoes.edit', $academia))->assertForbidden()->assertSee('Acesso negado');
+});

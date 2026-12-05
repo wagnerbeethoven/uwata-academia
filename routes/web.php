@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Academia\AlunoController;
 use App\Http\Controllers\Academia\CobrancaController;
 use App\Http\Controllers\Academia\ConfiguracaoController;
 use App\Http\Controllers\Academia\EquipeController;
@@ -42,6 +43,8 @@ Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->gro
 // quem não é membro recebe 404.
 Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->name('academia.')->group(function () {
     Route::get('/', [PainelController::class, 'index'])->name('painel.index');
+    Route::get('alunos', [AlunoController::class, 'index'])->name('alunos.index');
+    Route::get('alunos/{aluno}', [AlunoController::class, 'show'])->whereNumber('aluno')->name('alunos.show');
     Route::get('relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
     Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');

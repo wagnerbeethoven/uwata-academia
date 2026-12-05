@@ -8,6 +8,23 @@
                 <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
             </x-layout.actions>
 
+            <x-ui.filter-bar :action="route('academia.matriculas.index', $academia)" :clear-url="$filtrado ? route('academia.matriculas.index', $academia) : null" :count="$matriculas->total()" count-singular="matrícula" count-plural="matrículas" :active="$filtrado">
+                <label for="q">Aluno
+                    <input id="q" name="q" type="search" maxlength="80" value="{{ $busca }}">
+                </label>
+                <label for="situacao">Situação
+                    <select id="situacao" name="situacao">
+                        <option value="">Todas</option>
+                        @foreach(MatriculaStatus::cases() as $status)
+                            <option value="{{ $status->value }}" @selected($situacao === $status)>{{ $status->rotulo() }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label for="atraso" class="uwata-check">
+                    <input id="atraso" name="atraso" type="checkbox" value="1" @checked($soAtraso)> Só em atraso
+                </label>
+            </x-ui.filter-bar>
+
             @forelse($matriculas as $matricula)
                 @php
                     $tom = match ($matricula->status) {
@@ -41,7 +58,11 @@
                     </x-slot:actions>
                 </x-ui.list-item>
             @empty
-                <x-ui.empty title="Nenhuma matrícula ainda" boxed>Cadastre uma filial e um plano, depois matricule o primeiro aluno.</x-ui.empty>
+                @if($filtrado)
+                    <x-ui.empty title="Nenhuma matrícula com esses filtros" boxed>Tente outro nome ou limpe os filtros.</x-ui.empty>
+                @else
+                    <x-ui.empty title="Nenhuma matrícula ainda" boxed>Cadastre uma filial e um plano, depois matricule o primeiro aluno.</x-ui.empty>
+                @endif
             @endforelse
 
             {{ $matriculas->links() }}

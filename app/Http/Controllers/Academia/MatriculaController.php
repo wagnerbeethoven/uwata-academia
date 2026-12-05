@@ -22,13 +22,26 @@ use Illuminate\View\View;
 
 class MatriculaController extends Controller
 {
-    public function index(Academia $academia): View
+    public function index(Request $request, Academia $academia): View
     {
         Gate::authorize('viewAny', Matricula::class);
 
+        $busca = trim((string) $request->query('q'));
+        $situacao = MatriculaStatus::tryFrom((string) $request->query('situacao'));
+        $soAtraso = $request->boolean('atraso');
+
         return view('academia.matriculas.index', [
             'academia' => $academia,
-            'matriculas' => Matricula::query()->with(['plano', 'filial'])->withExists(['cobrancas as em_atraso' => fn ($q) => $q->emAtraso()])->latest('id')->paginate(25),
+            'busca' => $busca,
+            'situacao' => $situacao,
+            'soAtraso' => $soAtraso,
+            'filtrado' => $busca !== '' || $situacao !== null || $soAtraso,
+            'matriculas' => Matricula::query()->with(['plano', 'filial'])
+                ->withExists(['cobrancas as em_atraso' => fn ($q) => $q->emAtraso()])
+                ->when($busca !== '', fn ($q) => $q->where('aluno_nome', 'like', '%'.addcslashes($busca, '%_\\').'%'))
+                ->when($situacao, fn ($q) => $q->where('status', $situacao))
+                ->when($soAtraso, fn ($q) => $q->whereHas('cobrancas', fn ($c) => $c->emAtraso()))
+                ->latest('id')->paginate(25)->withQueryString(),
         ]);
     }
 
