@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Academia\CobrancaController;
 use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
 use App\Http\Controllers\Academia\PlanoController;
@@ -59,6 +60,10 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('professores/{professor}', [ProfessorController::class, 'show'])->whereNumber('professor')->name('professores.show');
     Route::post('professores/{professor}/alternar', [ProfessorController::class, 'alternar'])->whereNumber('professor')->name('professores.alternar');
 
+    Route::get('cobrancas', [CobrancaController::class, 'index'])->name('cobrancas.index');
+    Route::post('cobrancas/{cobranca}/pagar', [CobrancaController::class, 'pagar'])->whereNumber('cobranca')->name('cobrancas.pagar');
+    Route::post('cobrancas/{cobranca}/cancelar', [CobrancaController::class, 'cancelar'])->whereNumber('cobranca')->name('cobrancas.cancelar');
+
     Route::get('frequencia', [PresencaController::class, 'index'])->name('presencas.index');
     Route::post('frequencia', [PresencaController::class, 'store'])->name('presencas.store');
 
@@ -67,5 +72,6 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
     Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
+    Route::post('matriculas/{matricula}/renovar', [MatriculaController::class, 'renovar'])->whereNumber('matricula')->name('matriculas.renovar');
     Route::post('matriculas/{matricula}/cancelar', [MatriculaController::class, 'cancelar'])->whereNumber('matricula')->name('matriculas.cancelar');
 });

@@ -12,6 +12,7 @@ use App\Models\Academia;
 use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
+use App\Services\GerirCobranca;
 use App\Services\GerirMatricula;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class MatriculaController extends Controller
 
         return view('academia.matriculas.index', [
             'academia' => $academia,
-            'matriculas' => Matricula::query()->with(['plano', 'filial'])->latest('id')->paginate(25),
+            'matriculas' => Matricula::query()->with(['plano', 'filial'])->withExists(['cobrancas as em_atraso' => fn ($q) => $q->emAtraso()])->latest('id')->paginate(25),
         ]);
     }
 
@@ -56,6 +57,14 @@ class MatriculaController extends Controller
     public function reativar(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse
     {
         return $this->mudar($request, $academia, $matricula, $gerir, MatriculaStatus::Ativa, 'Matrícula reativada.');
+    }
+
+    public function renovar(Request $request, Academia $academia, Matricula $matricula, GerirCobranca $cobrancas): RedirectResponse
+    {
+        Gate::authorize('update', $matricula);
+        $cobrancas->renovar($request->user(), $matricula);
+
+        return to_route('academia.matriculas.index', $academia)->with('status', 'Matrícula renovada e cobrança gerada.');
     }
 
     public function cancelar(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse

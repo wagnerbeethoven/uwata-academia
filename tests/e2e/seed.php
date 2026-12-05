@@ -8,6 +8,7 @@
 
 use App\Enums\MatriculaStatus;
 use App\Models\Academia;
+use App\Models\Cobranca;
 use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
@@ -44,6 +45,7 @@ $out = app(Tenant::class)->executarSemEscopo(function () {
         'academia_id' => $academia->id, 'filial_id' => $filial->id, 'plano_id' => $plano->id,
         'aluno_nome' => 'Bia Aluna', 'status' => MatriculaStatus::Ativa,
     ]);
+    Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $matricula->id, 'competencia' => now()->subMonth()->toDateString(), 'valor_centavos' => $matricula->preco_centavos, 'vencimento' => now()->subDays(3)->toDateString()]);
     Presenca::query()->create(['academia_id' => $academia->id, 'filial_id' => $filial->id, 'matricula_id' => $matricula->id, 'uwata_user_id' => $matricula->uwata_user_id, 'entrada_em' => now()]);
 
     return ['dono' => $dono, 'academia' => $academia, 'ids' => ['filial' => $filial->id, 'plano' => $plano->id, 'servico' => $servico->id, 'professor' => $professor->id]];

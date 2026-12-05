@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
@@ -66,6 +67,18 @@ class Matricula extends Model
     public function plano(): BelongsTo
     {
         return $this->belongsTo(Plano::class);
+    }
+
+    /** @return HasMany<Cobranca, $this> */
+    public function cobrancas(): HasMany
+    {
+        return $this->hasMany(Cobranca::class);
+    }
+
+    /** Tem mensalidade pendente com vencimento passado. */
+    public function emAtraso(): bool
+    {
+        return $this->cobrancas()->emAtraso()->exists();
     }
 
     /** @return BelongsTo<Filial, $this> */

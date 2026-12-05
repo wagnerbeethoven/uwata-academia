@@ -24,6 +24,10 @@
                     </div>
                     <x-slot:actions>
                         <x-ui.badge :tone="$tom">{{ $matricula->status->rotulo() }}</x-ui.badge>
+                        @if($matricula->em_atraso)<x-ui.badge tone="danger">Em atraso</x-ui.badge>@endif
+                        @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
+                            <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="text" size="sm" :icon="false">Renovar</x-ui.button></form>
+                        @endif
                         @if($matricula->status->podeIrPara(MatriculaStatus::Suspensa))
                             <form method="post" action="{{ route('academia.matriculas.suspender', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="text" size="sm" action="pause">Suspender</x-ui.button></form>
                         @endif

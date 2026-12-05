@@ -46,9 +46,12 @@ class PresencaController extends Controller
 
     public function store(RegistrarPresencaRequest $request, Academia $academia, GerirPresenca $presencas): RedirectResponse
     {
-        $presencas->registrar($request->user(), (int) $request->validated('matricula_id'), (int) $request->validated('filial_id'));
+        $presenca = $presencas->registrar($request->user(), (int) $request->validated('matricula_id'), (int) $request->validated('filial_id'));
 
-        return to_route('academia.presencas.index', $academia)->with('status', 'Entrada registrada.');
+        // A entrada não é barrada por atraso (decisão pendente, ver issue); a recepção só é avisada.
+        $atraso = Matricula::query()->find($presenca->matricula_id)?->emAtraso() ?? false;
+
+        return to_route('academia.presencas.index', $academia)->with('status', $atraso ? 'Entrada registrada. Atenção: mensalidade em atraso.' : 'Entrada registrada.');
     }
 
     /** Data inválida ou ausente vale como hoje. */

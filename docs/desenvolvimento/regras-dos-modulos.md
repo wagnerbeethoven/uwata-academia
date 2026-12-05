@@ -1,0 +1,23 @@
+# Regras dos módulos
+
+Regras de negócio já implementadas, para quem for mexer no código. Decisões de negócio ficam em `uwata-negocio/academia/decisoes.md`.
+
+## Cobranças e inadimplência (M03, fatia manual)
+
+- Valor em centavos, copiado da matrícula (preço congelado na contratação). Mudar o preço do plano não altera cobrança nem matrícula existente.
+- Toda matrícula nova gera a primeira cobrança, com competência e vencimento no início da matrícula.
+- Estados: pendente, paga, cancelada. Só pendente muda: paga (com forma de pagamento e quem registrou) ou cancelada. Pagamento repetido ou em cobrança cancelada é recusado.
+- Atraso não é estado gravado: é derivado (pendente com vencimento anterior a hoje). Vencer hoje não é atraso.
+- Cancelar a matrícula cancela as cobranças pendentes e mantém as pagas.
+- Renovação: só matrícula ativa com data final, e só a até 30 dias do fim. Gera a cobrança do ciclo seguinte e estende o fim em um ciclo do plano, ao preço da matrícula. Cada ciclo tem uma só cobrança (unicidade por matrícula e competência).
+- Toda ação grava auditoria (`cobranca.criada`, `cobranca.paga`, `cobranca.cancelada`, `matricula.renovada`).
+- Gateway (Asaas, D9): ainda não integrado. As colunas `gateway` e `gateway_id` já existem, únicas por par. Depende da decisão P5.
+
+## Frequência (M02)
+
+- Check-in na recepção por matrícula ativa e filial. Matrícula em atraso não bloqueia a entrada: a recepção vê o aviso "mensalidade em atraso". Bloquear fica como decisão em aberto (recomendação: só avisar).
+
+## Professores e serviços (M04, M01)
+
+- Professor é vínculo da academia com um `uwata_user_id`; os alunos dele vêm do Uwata por `UwataClient`.
+- Serviços da academia entram nos planos por vínculo (`plano_servico`).

@@ -58,6 +58,7 @@ final class GerirMatricula
                     'preco_centavos' => $plano->preco_centavos,
                 ]);
                 Auditoria::registrar($ator, 'matricula.criada', $matricula, ['plano_id' => $plano->id, 'uwata_user_id' => $aluno->id]);
+                app(GerirCobranca::class)->gerarPrimeira($ator, $matricula);
 
                 return $matricula;
             });
@@ -77,6 +78,9 @@ final class GerirMatricula
         $matricula->suspensa_em = $destino === MatriculaStatus::Suspensa ? now() : null;
         $matricula->save();
         Auditoria::registrar($ator, 'matricula.'.$destino->value, $matricula, ['de' => $anterior->value]);
+        if ($destino === MatriculaStatus::Cancelada) {
+            app(GerirCobranca::class)->cancelarPendentesDaMatricula($ator, $matricula);
+        }
 
         return $matricula;
     }
