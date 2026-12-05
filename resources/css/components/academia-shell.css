@@ -359,6 +359,18 @@
 
 .ac-search input {
     min-width: 14rem;
+    min-height: var(--control-height, var(--l-touch));
+    padding: 0 14px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+}
+
+.ac-search input:focus-visible {
+    border-color: var(--system-nav-active-border);
+    outline: 2px solid var(--system-nav-active-border);
+    outline-offset: 1px;
 }
 
 /* Tabela financeira: valores à direita, em algarismos tabulares, rodapé com o total da lista. */
@@ -528,4 +540,41 @@
 
 .ac-aging__fill--ok {
     background: var(--system-primary-bg);
+}
+
+/* Pessoa: avatar, nome e contexto lado a lado. */
+.ac-pessoa {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ac-pessoa__texto {
+    display: grid;
+    min-width: 0;
+}
+
+.ac-pessoa__nome,
+.ac-pessoa strong {
+    overflow: hidden;
+    color: var(--system-text-heading);
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+}
+
+.ac-pessoa__sub {
+    overflow: hidden;
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Cabeçalho de ficha: avatar grande ao lado do título. */
+.ac-head__pessoa {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
 }

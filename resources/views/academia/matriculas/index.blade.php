@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Matrículas'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Matrículas</h1><p class="ac-head__sub">Quem treina, em qual plano e até quando.</p></div>
                 <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
             </header>
@@ -38,7 +38,7 @@
                             };
                         @endphp
                         <tr>
-                            <td data-label="Aluno"><a class="ac-link" href="{{ route('academia.matriculas.show', [$academia, $matricula]) }}"><strong>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</strong></a></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id" :href="route('academia.matriculas.show', [$academia, $matricula])" /></td>
                             <td data-label="Plano">{{ $matricula->plano?->nome }}</td>
                             <td data-label="Filial">{{ $matricula->filial?->nome }}</td>
                             <td data-label="Valor" class="is-numeric">{{ Dinheiro::formatar($matricula->preco_centavos) }}</td>

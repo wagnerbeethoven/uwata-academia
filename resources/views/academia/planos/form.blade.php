@@ -2,7 +2,7 @@
 <x-layouts.app :title="$plano ? 'Editar plano' : 'Novo plano'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>{{ $plano ? 'Editar plano' : 'Novo plano' }}</h1></div></header>
+            <header class="ac-head" data-page-heading><div><h1>{{ $plano ? 'Editar plano' : 'Novo plano' }}</h1></div></header>
             @if($plano)<x-ui.notice variant="info">O novo preço vale só para matrículas novas. As que já existem mantêm o preço de quando foram feitas.</x-ui.notice>@endif
             <x-ui.form-errors :errors="$errors" />
             <div class="ac-card ac-pad">

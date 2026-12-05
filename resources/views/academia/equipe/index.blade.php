@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Equipe'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Equipe</h1><p class="ac-head__sub">Quem gerencia a academia.</p></div>
             </header>
             <x-ui.form-errors :errors="$errors" />
@@ -11,7 +11,7 @@
                     <tbody>
                     @foreach($membros as $membro)
                         <tr>
-                            <td data-label="Nome"><strong>{{ $membro->name }}</strong></td>
+                            <td data-label="Nome"><x-ui.pessoa size="sm" :nome="$membro->name" /></td>
                             <td data-label="E-mail">{{ $membro->email }}</td>
                             <td data-label="Papel"><x-ui.badge :tone="$membro->pivot->papel === 'dono' ? 'success' : 'muted'">{{ $membro->pivot->papel === 'dono' ? 'Dono' : 'Gestor' }}</x-ui.badge></td>
                             <td data-label="Ações" class="ac-actions-cell">

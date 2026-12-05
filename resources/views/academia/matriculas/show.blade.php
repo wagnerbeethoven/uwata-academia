@@ -2,8 +2,8 @@
 <x-layouts.app :title="$matricula->aluno_nome ?? 'Matrícula'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
-                <div><h1>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</h1><p class="ac-head__sub">Matrícula, cobranças e entradas.</p></div>
+            <header class="ac-head" data-page-heading>
+                <div class="ac-head__pessoa"><x-ui.avatar size="xl" :nome="$matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id" /><div><h1>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</h1><p class="ac-head__sub">Matrícula, cobranças e entradas.</p></div></div>
                 <x-layout.actions align="start">
                     @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
                         <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">Renovar</x-ui.button></form>

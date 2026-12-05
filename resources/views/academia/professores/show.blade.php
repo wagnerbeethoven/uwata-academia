@@ -1,10 +1,10 @@
 <x-layouts.app :title="$professor->nome">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
-                <div><h1>{{ $professor->nome }}</h1>
+            <header class="ac-head" data-page-heading>
+                <div class="ac-head__pessoa"><x-ui.avatar size="xl" :nome="$professor->nome" /><div><h1>{{ $professor->nome }}</h1>
                     @if($alunos !== null)<p class="ac-head__sub">{{ $alunos['total'] }} {{ $alunos['total'] === 1 ? 'aluno com vínculo ativo' : 'alunos com vínculo ativo' }} no Uwata.</p>@endif
-                </div>
+                </div></div>
                 <x-ui.button variant="secondary" :icon="false" :href="route('academia.professores.index', $academia)">Voltar</x-ui.button>
             </header>
             @if($alunos === null)
@@ -17,7 +17,7 @@
                     @foreach($alunos['alunos'] as $aluno)
                         @php $dias = $diasSemVir[$aluno['user']->id] ?? null; $matriculado = in_array($aluno['user']->id, $matriculados, true); @endphp
                         <tr>
-                            <td data-label="Aluno"><strong>{{ $aluno['user']->name }}</strong></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$aluno['user']->name" /></td>
                             <td data-label="Frequência">
                                 @if($dias !== null)
                                     <x-ui.badge :tone="$dias >= $limiteRisco ? 'danger' : 'muted'">{{ $dias >= $limiteRisco ? 'Sem vir há '.$dias.' dias' : 'Veio há '.$dias.' '.($dias === 1 ? 'dia' : 'dias') }}</x-ui.badge>

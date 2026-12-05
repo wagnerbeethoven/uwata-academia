@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Adicionar professor'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>Adicionar professor</h1></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Adicionar professor</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
             <div class="ac-card ac-pad">
 <form method="post" action="{{ route('academia.professores.store', $academia) }}" class="uwata-stack-form">

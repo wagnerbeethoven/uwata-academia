@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Nova matrícula'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>Nova matrícula</h1></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Nova matrícula</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
             @if($planos->isEmpty() || $filiais->isEmpty())
                 <x-ui.notice variant="warning">Para matricular, cadastre antes ao menos uma filial ativa e um plano ativo.</x-ui.notice>

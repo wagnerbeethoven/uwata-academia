@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Frequência'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>Frequência</h1><p class="ac-head__sub">Registre a entrada dos alunos e veja quem treinou no dia.</p></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Frequência</h1><p class="ac-head__sub">Registre a entrada dos alunos e veja quem treinou no dia.</p></div></header>
             <x-ui.form-errors :errors="$errors" />
 
             <section class="ac-card ac-pad"><h2>Registrar entrada</h2>
@@ -54,7 +54,7 @@
                     <tbody>
                     @foreach($presencas as $presenca)
                         <tr>
-                            <td data-label="Aluno"><strong>{{ $presenca->matricula?->aluno_nome ?? 'Aluno #'.$presenca->uwata_user_id }}</strong></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$presenca->matricula?->aluno_nome ?? 'Aluno #'.$presenca->uwata_user_id" /></td>
                             <td data-label="Filial">{{ $presenca->filial?->nome }}</td>
                             <td data-label="Hora" class="is-numeric">{{ $presenca->entrada_em->format('H:i') }}</td>
                         </tr>

@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Planos'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Planos</h1><p class="ac-head__sub">O que a academia vende e por quanto.</p></div>
                 <x-ui.button :href="route('academia.planos.create', $academia)" action="create">Novo plano</x-ui.button>
             </header>

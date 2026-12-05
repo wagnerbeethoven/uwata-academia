@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Professores'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Professores</h1><p class="ac-head__sub">Quem acompanha os alunos no Uwata.</p></div>
                 <x-ui.button :href="route('academia.professores.create', $academia)" action="create">Adicionar professor</x-ui.button>
             </header>
@@ -13,7 +13,7 @@
                     <tbody>
                     @foreach($professores as $professor)
                         <tr>
-                            <td data-label="Professor"><a class="ac-link" href="{{ route('academia.professores.show', [$academia, $professor]) }}"><strong>{{ $professor->nome }}</strong></a></td>
+                            <td data-label="Professor"><x-ui.pessoa size="sm" :nome="$professor->nome" :href="route('academia.professores.show', [$academia, $professor])" /></td>
                             <td data-label="Situação"><x-ui.badge :tone="$professor->ativo ? 'success' : 'muted'">{{ $professor->ativo ? 'Ativo' : 'Desativado' }}</x-ui.badge></td>
                             <td data-label="Ações" class="ac-actions-cell">
                                 <details class="ac-more">

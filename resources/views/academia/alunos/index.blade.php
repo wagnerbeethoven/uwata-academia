@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Alunos'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Alunos</h1><p class="ac-head__sub">Todos que já tiveram matrícula na academia.</p></div>
             </header>
             <x-ui.filter-bar :action="route('academia.alunos.index', $academia)" :clear-url="$busca !== '' ? route('academia.alunos.index', $academia) : null" :count="$alunos->total()" count-singular="aluno" count-plural="alunos" :active="$busca !== ''">
@@ -16,7 +16,7 @@
                     <tbody>
                     @foreach($alunos as $aluno)
                         <tr>
-                            <td data-label="Aluno"><a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $aluno->uwata_user_id]) }}"><strong>{{ $aluno->nome ?? 'Aluno #'.$aluno->uwata_user_id }}</strong></a></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$aluno->nome ?? 'Aluno #'.$aluno->uwata_user_id" :href="route('academia.alunos.show', [$academia, $aluno->uwata_user_id])" /></td>
                             <td data-label="Matrículas">{{ $aluno->total }} {{ (int) $aluno->total === 1 ? 'matrícula' : 'matrículas' }}, {{ (int) $aluno->ativas }} {{ (int) $aluno->ativas === 1 ? 'ativa' : 'ativas' }}</td>
                             <td data-label="Ações" class="ac-actions-cell"><a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $aluno->uwata_user_id]) }}">Ver aluno</a></td>
                         </tr>

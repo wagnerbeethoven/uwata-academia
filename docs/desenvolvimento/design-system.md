@@ -29,3 +29,11 @@ O que ficou de fora: tudo de treino (sessão, prescrição, exercícios, anamnes
 ## Sincronizar com o Uwata
 
 Mudança de token ou componente no Uwata não chega sozinha. Quando um terceiro produto surgir, extrair um pacote compartilhado em vez de manter três cópias.
+
+## Pessoas, fotos e cabeçalhos (2026-12-05)
+
+- `<x-ui.avatar :nome="..." size="sm|md|lg|xl|2xl">`: iniciais em círculo, como no Uwata. Aceita `src` para a foto. Hoje a foto não chega: ela fica num disco privado do Uwata e só sai pela rota `/fotos/{user}`, com checagem de acesso. O pedido do endpoint para a Academia está em `product-uwata#251`. A Academia nunca guarda cópia da foto.
+- `<x-ui.pessoa :nome="..." :href="..." size="sm">`: avatar, nome e uma linha de contexto, para listas e tabelas. Fichas (aluno, professor, matrícula) usam o avatar `xl` ao lado do título, na classe `.ac-head__pessoa`.
+- Cabeçalho de página: `<header class="ac-head" data-page-heading>`. O atributo `data-page-heading` traz o estilo do título e a linha de baixo do Uwata (`shell.css`).
+- Filtro por situação: `<x-ui.tabs>` com `<x-ui.tab :count>`, como nas telas do Uwata, em vez de componente próprio.
+- Contexto de produto e de design para o Impeccable: `PRODUCT.md` na raiz.

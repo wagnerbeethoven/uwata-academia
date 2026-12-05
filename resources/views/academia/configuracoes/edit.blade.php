@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Configurações'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>Configurações</h1><p class="ac-head__sub">Dados da academia.</p></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Configurações</h1><p class="ac-head__sub">Dados da academia.</p></div></header>
             <x-ui.form-errors :errors="$errors" />
             <section class="ac-card ac-pad">
 <form method="post" action="{{ route('academia.configuracoes.update', $academia) }}" class="uwata-stack-form">

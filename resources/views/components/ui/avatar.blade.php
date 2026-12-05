@@ -1,12 +1,12 @@
-@props(['user' => null, 'seed' => null, 'avatarStyle' => 'thumbs', 'src' => null, 'size' => 'md', 'photo' => true])
-{{-- Avatar do app (#134). Com user: foto (regras de User::photoUrl() e UserPhotoController) ou iniciais.
-     Com seed: avatar de pseudônimo do ranking e dos desafios, com foto só quando o aluno autorizou (src). --}}
+@props(['nome' => '', 'src' => null, 'size' => 'md'])
+{{-- Avatar de pessoa (aluno, professor, gestor). Hoje só iniciais: o Uwata ainda não entrega a foto para a Academia
+     (a foto é privada e sai por /fotos/{user} com checagem de acesso). Quando entregar, basta passar `src`. --}}
 @php
     $pixels = ['sm' => 32, 'md' => 40, 'lg' => 48, 'xl' => 56, '2xl' => 72];
     $size = array_key_exists($size, $pixels) ? $size : 'md';
-    $play = $user === null && $seed !== null;
-    $url = $play ? ($src ?: \App\Support\PlayAvatar::dataUri((string) $seed, $avatarStyle)) : ($photo ? $user?->photoUrl() : null);
+    $partes = preg_split('/\s+/u', trim((string) $nome), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $iniciais = $partes === [] ? '?' : mb_strtoupper(mb_substr($partes[0], 0, 1).(count($partes) > 1 ? mb_substr($partes[array_key_last($partes)], 0, 1) : ''));
 @endphp
-<span {{ $attributes->class(['uwata-avatar', 'uwata-avatar--'.$size, 'uwata-avatar--play' => $play]) }} aria-hidden="true">
-    @if($url)<img src="{{ $url }}" alt="" width="{{ $pixels[$size] }}" height="{{ $pixels[$size] }}" loading="lazy" decoding="async">@else{{ $user?->initials() }}@endif
+<span {{ $attributes->class(['uwata-avatar', 'uwata-avatar--'.$size]) }} aria-hidden="true">
+    @if($src)<img src="{{ $src }}" alt="" width="{{ $pixels[$size] }}" height="{{ $pixels[$size] }}" loading="lazy" decoding="async">@else{{ $iniciais }}@endif
 </span>

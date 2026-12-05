@@ -1,7 +1,7 @@
 <x-layouts.app :title="$filial ? 'Editar filial' : 'Nova filial'">
     <x-layout.page width="narrow">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>{{ $filial ? 'Editar filial' : 'Nova filial' }}</h1></div></header>
+            <header class="ac-head" data-page-heading><div><h1>{{ $filial ? 'Editar filial' : 'Nova filial' }}</h1></div></header>
             <x-ui.form-errors :errors="$errors" />
             <div class="ac-card ac-pad">
 <form method="post" action="{{ $filial ? route('academia.filiais.update', [$academia, $filial]) : route('academia.filiais.store', $academia) }}" class="uwata-stack-form">

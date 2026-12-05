@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Filiais'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Filiais</h1><p class="ac-head__sub">Unidades onde os alunos treinam.</p></div>
                 <x-ui.button :href="route('academia.filiais.create', $academia)" action="create">Nova filial</x-ui.button>
             </header>

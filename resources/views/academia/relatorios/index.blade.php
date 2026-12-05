@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Relatórios'">
     <x-layout.page width="wide">
         <x-layout.stack>
-            <header class="ac-head"><div><h1>Relatórios</h1><p class="ac-head__sub">Caixa, previsão e retrato da base de alunos.</p></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Relatórios</h1><p class="ac-head__sub">Caixa, previsão e retrato da base de alunos.</p></div></header>
 
             <section class="ac-kpis" aria-label="Resumo financeiro">
                 <div class="ac-kpi">

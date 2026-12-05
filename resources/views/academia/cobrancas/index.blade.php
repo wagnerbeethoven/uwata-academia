@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Cobranças'">
     <x-layout.page width="wide">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Cobranças</h1><p class="ac-head__sub">Mensalidades geradas, o que já entrou e o que está atrasado.</p></div>
                 <x-ui.button variant="secondary" :icon="false" :href="route('academia.cobrancas.exportar', array_filter(['situacao' => $filtro, 'q' => $busca !== '' ? $busca : null, 'academia' => $academia]))">Baixar CSV</x-ui.button>
             </header>
@@ -36,11 +36,11 @@
             </section>
 
             <div class="ac-toolbar">
-                <nav class="ac-segments" aria-label="Situação">
+                <x-ui.tabs label="Situação das cobranças">
                     @foreach($filtros as $chave => $rotulo)
-                        <a href="{{ route('academia.cobrancas.index', array_filter(['academia' => $academia, 'situacao' => $chave, 'q' => $busca !== '' ? $busca : null])) }}" @if($filtro === $chave) aria-current="page" @endif>{{ $rotulo }} <span class="ac-segments__count">{{ $contagens[$chave] }}</span></a>
+                        <x-ui.tab :href="route('academia.cobrancas.index', array_filter(['academia' => $academia, 'situacao' => $chave, 'q' => $busca !== '' ? $busca : null]))" :active="$filtro === $chave" :count="$contagens[$chave]">{{ $rotulo }}</x-ui.tab>
                     @endforeach
-                </nav>
+                </x-ui.tabs>
                 <form method="get" action="{{ route('academia.cobrancas.index', $academia) }}" class="ac-search" role="search">
                     <input type="hidden" name="situacao" value="{{ $filtro }}">
                     <label for="busca" class="sr-only">Buscar aluno</label>
@@ -64,7 +64,7 @@
                             };
                         @endphp
                         <tr>
-                            <td data-label="Aluno"><strong>{{ $cobranca->matricula?->aluno_nome ?? 'Aluno #'.$cobranca->matricula?->uwata_user_id }}</strong></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$cobranca->matricula?->aluno_nome ?? 'Aluno #'.$cobranca->matricula?->uwata_user_id" /></td>
                             <td data-label="Competência">{{ $cobranca->competencia->format('m/Y') }}</td>
                             <td data-label="Vencimento">{{ $cobranca->vencimento->format('d/m/Y') }}@if($atraso)<span class="ac-sub is-danger"> · há {{ $diasAtraso }} {{ $diasAtraso === 1 ? 'dia' : 'dias' }}</span>@endif</td>
                             <td data-label="Valor" class="is-numeric ac-money @if($cobranca->status === CobrancaStatus::Cancelada) is-struck @endif">{{ Dinheiro::formatar($cobranca->valor_centavos) }}</td>

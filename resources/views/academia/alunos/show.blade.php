@@ -2,8 +2,8 @@
 <x-layouts.app :title="$nome">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
-                <div><h1>{{ $nome }}</h1><p class="ac-head__sub">Resumo financeiro e de frequência.</p></div>
+            <header class="ac-head" data-page-heading>
+                <div class="ac-head__pessoa"><x-ui.avatar size="xl" :nome="$nome" /><div><h1>{{ $nome }}</h1><p class="ac-head__sub">Resumo financeiro e de frequência.</p></div></div>
                 <x-ui.button variant="secondary" :icon="false" :href="route('academia.alunos.index', $academia)">Voltar</x-ui.button>
             </header>
             <x-ui.stats variant="boxed">

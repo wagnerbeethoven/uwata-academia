@@ -2,7 +2,7 @@
 <x-layouts.app :title="'Retenção'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head">
+            <header class="ac-head" data-page-heading>
                 <div><h1>Retenção</h1><p class="ac-head__sub">Quem está perto de sair e quanto a base se mantém.</p></div>
             </header>
             <x-ui.stats variant="boxed">
@@ -21,7 +21,7 @@
                     <tbody>
                     @foreach($emRisco as $linha)
                         <tr>
-                            <td data-label="Aluno"><strong>{{ $linha['matricula']->aluno_nome ?? 'Aluno #'.$linha['matricula']->uwata_user_id }}</strong></td>
+                            <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$linha['matricula']->aluno_nome ?? 'Aluno #'.$linha['matricula']->uwata_user_id" /></td>
                             <td data-label="Situação">{{ $linha['nunca_veio'] ? 'Ainda não veio desde a matrícula, há '.$linha['dias'].' dias' : 'Sem vir há '.$linha['dias'].' dias' }}</td>
                             <td data-label="Ações" class="ac-actions-cell"><a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $linha['matricula']->uwata_user_id]) }}">Ver aluno</a></td>
                         </tr>
