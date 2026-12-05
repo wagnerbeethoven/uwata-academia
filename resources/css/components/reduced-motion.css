@@ -6,19 +6,6 @@
         scroll-behavior: auto;
     }
 
-    .uwata-primary-action {
-        transition: none;
-    }
-
-    .uwata-exercise-drawer {
-        animation: none;
-    }
-
-    .uwata-sheet-enter,
-    .uwata-sheet-leave {
-        transition: none;
-    }
-
     /* !important: o Alpine escreve estilos inline de transição (transform, escala) que só assim cedem a prefers-reduced-motion; fica só o fade. */
     [x-transition],
     [x-transition\:enter],

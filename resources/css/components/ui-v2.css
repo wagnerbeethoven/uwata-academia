@@ -179,14 +179,3 @@
 }
 
 /* ── Início do aluno (home/student-v2) ── */
-.uwata-home-v2 {
-    display: grid;
-    /* Track auto cresceria até o min-content do carrossel e esticaria a página inteira. */
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    /* Largura da tela vem do arquétipo: sem modificador, coluna estreita (45rem). `uwata-l-page--medium` e `--wide`
-       (layout/primitives.css) só trocam esta variável; o respiro lateral continua da casca. */
-    max-width: var(--l-page-max, 45rem);
-    margin-inline: auto;
-}

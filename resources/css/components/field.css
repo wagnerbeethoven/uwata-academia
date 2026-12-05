@@ -28,8 +28,7 @@
 /* .uwata-control: o mesmo controle fora de .uwata-stack-form (linha de grade, card de configuração). */
 .uwata-stack-form input:not([type="radio"]):not([type="checkbox"]),
 .uwata-stack-form textarea,
-.uwata-stack-form select,
-.uwata-system .uwata-control {
+.uwata-stack-form select {
     width: 100%;
     min-height: var(--control-md);
     padding: 4px 11px;
@@ -52,22 +51,19 @@
 }
 
 .uwata-stack-form input::placeholder,
-.uwata-stack-form textarea::placeholder,
-.uwata-system .uwata-control::placeholder {
+.uwata-stack-form textarea::placeholder {
     color: var(--system-text-kicker);
 }
 
 .uwata-stack-form input:not([type="radio"]):not([type="checkbox"]):hover,
 .uwata-stack-form textarea:hover,
-.uwata-stack-form select:hover,
-.uwata-system .uwata-control:hover {
+.uwata-stack-form select:hover {
     border-color: var(--forest);
 }
 
 .uwata-stack-form input:not([type="radio"]):not([type="checkbox"]):focus,
 .uwata-stack-form textarea:focus,
-.uwata-stack-form select:focus,
-.uwata-system .uwata-control:focus {
+.uwata-stack-form select:focus {
     border-color: var(--forest);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--system-accent) 38%, transparent);
     outline: none;
@@ -75,8 +71,7 @@
 
 .uwata-stack-form input[aria-invalid="true"],
 .uwata-stack-form textarea[aria-invalid="true"],
-.uwata-stack-form select[aria-invalid="true"],
-.uwata-system .uwata-control[aria-invalid="true"] {
+.uwata-stack-form select[aria-invalid="true"] {
     border-color: var(--system-severity-danger);
 }
 
@@ -91,8 +86,7 @@
     min-height: 80px;
 }
 
-.uwata-stack-form select,
-.uwata-system select.uwata-control {
+.uwata-stack-form select {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23595959' d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -102,8 +96,7 @@
 
 .uwata-stack-form input:disabled,
 .uwata-stack-form textarea:disabled,
-.uwata-stack-form select:disabled,
-.uwata-system .uwata-control:disabled {
+.uwata-stack-form select:disabled {
     opacity: 0.55;
     cursor: not-allowed;
     background-color: var(--system-surface-muted);
@@ -116,79 +109,12 @@
 }
 
 /* Indicador de campo opcional, ao lado do nome. */
-.uwata-optional {
-    color: var(--system-text-muted);
-    font-size: 0.8125rem;
-    font-weight: var(--font-weight-normal, 400);
-}
 
 /* Campos lado a lado: 3 colunas (ou 2 com -two); uma só abaixo de md. */
-.uwata-form-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.uwata-form-row-two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 
 /* Campo e ação na mesma linha (e-mail pendente, decisão de reconhecimento). */
-.uwata-inline-form {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.uwata-inline-form > label {
-    font-weight: var(--font-weight-semibold);
-}
-
-.uwata-inline-form > div {
-    display: flex;
-    gap: 8px;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.uwata-inline-form input,
-.uwata-inline-form select {
-    flex: 1 1 0;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    min-height: var(--control-md);
-    padding: 0 13px;
-    border: 1px solid var(--system-input-border, var(--system-border-strong));
-    border-radius: var(--system-radius-sm);
-    background-color: var(--system-input-bg);
-    color: var(--system-text);
-    font: inherit;
-}
 
 /* Espaço para a seta do select (base.css). */
-.uwata-inline-form select {
-    padding-right: 30px;
-}
-
-@media (max-width: 767px) {
-    .uwata-form-row,
-    .uwata-form-row-two {
-        grid-template-columns: 1fr;
-    }
-
-    .uwata-inline-form > div {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .uwata-inline-form button {
-        width: 100%;
-        white-space: normal;
-    }
-}
 
 /* Resumo de erros do formulário (x-ui.form-errors). */
 .uwata-field-error {
@@ -212,28 +138,6 @@
 }
 
 .uwata-field-error li {
-    margin-block-end: 0.25rem;
-    line-height: 1.5;
-}
-
-.uwata-error-actions {
-    margin-block-start: 0.75rem;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px solid color-mix(in srgb, var(--system-severity-danger) 20%, transparent);
-    color: var(--system-text);
-}
-
-.uwata-error-actions p {
-    font-weight: 600;
-    margin-block-end: 0.25rem;
-}
-
-.uwata-error-actions ul {
-    list-style: disc;
-    padding-inline-start: 1.25rem;
-}
-
-.uwata-error-actions li {
     margin-block-end: 0.25rem;
     line-height: 1.5;
 }

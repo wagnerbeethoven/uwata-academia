@@ -59,27 +59,3 @@
     font-size: 0.75rem;
     font-weight: var(--font-weight-medium);
 }
-
-.uwata-progress {
-    display: block;
-    width: 100%;
-    height: 8px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    appearance: none;
-    accent-color: var(--system-primary-bg);
-    background: var(--system-surface-muted);
-}
-
-.uwata-progress::-webkit-progress-bar {
-    background: var(--system-surface-muted);
-}
-
-.uwata-progress::-webkit-progress-value {
-    background: var(--system-primary-bg);
-}
-
-.uwata-progress::-moz-progress-bar {
-    background: var(--system-primary-bg);
-}

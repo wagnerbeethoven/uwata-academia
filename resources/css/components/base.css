@@ -434,16 +434,10 @@ body {
 @media (pointer: coarse) {
     /* Toque de 44px em links de título, trilha, resumo do mapa corporal.
        Padding e margem negativa iguais: a área cresce, o desenho não muda (#120). */
-    .uwata-system main :is(h1, h2, h3, h4) > a,
-    .uwata-breadcrumbs a {
+    .uwata-system main :is(h1, h2, h3, h4) > a {
         display: inline-block;
         padding-block: max(0px, (44px - 1lh) / 2);
         margin-block: min(0px, (1lh - 44px) / 2);
-    }
-
-    .uwata-body-map-header {
-        min-height: 44px;
-        align-items: center;
     }
 }
 

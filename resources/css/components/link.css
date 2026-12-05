@@ -1,18 +1,1 @@
 /* Link de texto (#125): dentro de frase ou célula de tabela. Ação sozinha usa <x-ui.button variant="text" href>. */
-
-.uwata-link {
-    color: var(--system-text-heading, currentColor);
-    text-decoration: underline;
-    text-decoration-thickness: from-font;
-    text-underline-offset: 0.2em;
-}
-
-.uwata-link:hover {
-    color: var(--system-accent, currentColor);
-}
-
-.uwata-link:focus-visible {
-    outline: 2px solid var(--system-focus, currentColor);
-    outline-offset: 2px;
-    border-radius: 2px;
-}

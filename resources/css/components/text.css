@@ -4,38 +4,10 @@
 /* Sobretítulo: agrupador curto acima de um título ou valor.
    !important: kickers sit inside containers that colour every <p> with a more
    specific selector (e.g. .uwata-list-item p); the kicker tone must still win. */
-.uwata-kicker {
-    color: var(--system-text-kicker) !important;
-    font-size: var(--text-label);
-    font-weight: var(--font-weight-semibold);
-}
 
 /* Apoio: ajuda abaixo de campo, subtítulo de tela, explicação curta. */
-.uwata-text-help {
-    margin: 0;
-    color: var(--system-text-muted);
-    font-size: var(--text-help);
-}
-
-.uwata-text-help + .uwata-text-help {
-    margin-top: 4px;
-}
 
 /* Dentro de rótulo de formulário, a ajuda ocupa a linha toda. */
-.uwata-stack-form label > .uwata-text-help {
-    flex: 1 1 100%;
-    min-width: 0;
-}
 
 /* Legenda: nota de rodapé, fonte do dado, valor ausente em tabela. Como nota em bloco,
    afasta-se do conteúdo acima; dentro de <x-layout.stack> o gap da pilha faz isso. */
-.uwata-text-caption {
-    margin: 20px 0 0;
-    color: var(--system-text-muted);
-    font-size: var(--text-caption);
-}
-
-.uwata-l-stack > .uwata-text-caption,
-.uwata-text-caption:first-child {
-    margin-top: 0;
-}

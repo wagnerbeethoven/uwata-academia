@@ -45,94 +45,9 @@
     padding: 16px;
 }
 
-.uwata-dialog__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 8px;
-}
-
-.uwata-dialog__title {
-    min-width: 0;
-    margin: 0;
-    color: var(--system-text-heading);
-    font-size: 1.05rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.35;
-    overflow-wrap: break-word;
-}
-
-.uwata-dialog__text {
-    margin: 8px 0 0;
-    color: var(--system-text-muted);
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
 /* Dois níveis de classe: vence .uwata-app-page button (altura e padding de botão comum). */
-.uwata-dialog .uwata-dialog__close {
-    display: inline-grid;
-    flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    padding: 0;
-    border: 1px solid var(--system-border);
-    border-radius: var(--radius-pill);
-    background: var(--system-surface);
-    color: var(--system-text);
-    cursor: pointer;
-}
-
-.uwata-dialog .uwata-dialog__close:hover {
-    background: var(--system-surface-accent);
-}
-
-.uwata-dialog__close:focus-visible {
-    outline: 2px solid var(--system-focus);
-    outline-offset: 2px;
-}
 
 /* Campo opcional da confirmação (ask({ noteLabel })), ex.: observação da decisão na curadoria. */
-.uwata-dialog__note {
-    display: grid;
-    gap: 4px;
-    margin-top: 14px;
-    color: var(--system-text);
-    font-size: 0.875rem;
-}
-
-fieldset.uwata-dialog__note {
-    min-width: 0;
-    margin-inline: 0;
-    padding: 0;
-    border: 0;
-}
-
-fieldset.uwata-dialog__note legend {
-    margin-bottom: 4px;
-    padding: 0;
-    font-weight: 600;
-}
-
-.uwata-dialog__note :is(input:not([type="radio"], [type="checkbox"]), textarea) {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1px solid var(--system-input-border);
-    border-radius: var(--system-radius-sm);
-    background: var(--system-surface);
-    color: var(--system-text);
-}
-
-.uwata-dialog__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 20px;
-}
 
 /* flux:modal (menos o flyout) e <dialog> nativo: mesma superfície, borda e sombra do .uwata-dialog__panel. */
 :is([data-flux-modal] > dialog:not([data-flux-flyout]), dialog.uwata-dialog--native) {
@@ -167,13 +82,5 @@ fieldset.uwata-dialog__note legend {
 
     .uwata-dialog__panel {
         padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .uwata-dialog__actions {
-        flex-direction: column-reverse;
-    }
-
-    .uwata-dialog__actions > * {
-        width: 100%;
     }
 }

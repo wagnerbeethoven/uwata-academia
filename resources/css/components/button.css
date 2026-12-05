@@ -173,11 +173,6 @@
     .uwata-button,
 .uwata-system :is(button, a).uwata-button { transition: none; }
 }
-.uwata-menu-action-icon {
-    display: inline-flex;
-    flex: 0 0 auto;
-    margin-inline-end: 8px;
-}
 
 /* Public/auth surfaces use the same action controls without inheriting app layouts.
    The sign-in surface (body.auth-page) is always light: dark tokens stay out even with the dark theme saved. */

@@ -13,6 +13,7 @@
             <meta property="og:locale" content="pt_BR">
             @if($image)<meta property="og:image" content="{{ $image }}">@endif
         @endif
+        <link rel="preload" href="{{ Vite::asset('resources/fonts/instrument-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="uwata-system lp">

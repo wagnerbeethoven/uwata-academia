@@ -113,8 +113,7 @@
 }
 
 /* Célula fixa (sticky) com border-collapse deixa frestas: as bordas não acompanham a célula. */
-.uwata-table--sticky-first,
-.uwata-table-wrap--scroll .uwata-table {
+.uwata-table--sticky-first {
     border-collapse: separate;
     border-spacing: 0;
 }
@@ -139,16 +138,6 @@
 
 /* Região com altura limitada: rola por dentro e o cabeçalho fica no topo.
    Leva role="region", aria-label e tabindex="0" para rolar pelo teclado. */
-.uwata-table-wrap--scroll {
-    max-height: 320px;
-    overflow-y: auto;
-}
-
-.uwata-table-wrap--scroll thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-}
 
 @media (max-width: 639px) {
     .uwata-table--stack thead {
@@ -218,76 +207,4 @@
     }
 }
 
-.uwata-feedback-type {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 8px;
-    font-size: .75rem;
-    font-weight: var(--font-weight-semibold);
-    white-space: nowrap;
-}
-
-.uwata-feedback-type.is-danger {
-    background: color-mix(in srgb, var(--system-severity-danger) 12%, transparent);
-    color: var(--system-severity-danger);
-}
-
-.uwata-feedback-type.is-info {
-    background: color-mix(in srgb, var(--orange) 12%, transparent);
-    color: var(--system-highlight-text);
-}
-
-.uwata-feedback-type.is-success {
-    background: color-mix(in srgb, var(--forest) 12%, transparent);
-    color: var(--forest);
-}
-
-.uwata-feedback-type.is-muted {
-    background: var(--system-surface-alt);
-    color: var(--system-text-muted);
-}
-
-.uwata-feedback-message {
-    max-width: 400px;
-    white-space: pre-line;
-    line-height: 1.5;
-}
-
 /* Feedback do app (#155): não lido em destaque; a mensagem abre o detalhe. */
-.uwata-feedback-admin-table tr.is-unread td:first-child {
-    box-shadow: inset 3px 0 0 var(--system-severity-warn);
-}
-
-.uwata-feedback-tags {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-}
-
-.uwata-feedback-admin-table tr.is-unread .uwata-feedback-open {
-    font-weight: var(--font-weight-semibold);
-}
-
-.uwata-feedback-open {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--system-border);
-    text-underline-offset: 3px;
-}
-
-.uwata-feedback-open:hover {
-    text-decoration-color: currentColor;
-}
-
-.uwata-feedback-replies {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.78rem;
-    color: var(--system-text-muted);
-}
-
-.uwata-feedback-date {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}

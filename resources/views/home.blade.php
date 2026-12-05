@@ -28,7 +28,7 @@
             <div class="lp-hero__visual" aria-hidden="false">
                 <figure class="lp-janela lp-hero__painel">
                     <span class="lp-janela__barra"><i></i><i></i><i></i></span>
-                    <img src="{{ $imagem('painel.jpg') }}" width="1180" height="760" alt="Painel da academia com receita do mês, cobranças em atraso e fluxo de caixa dos últimos seis meses">
+                    <img src="{{ $imagem('painel.jpg') }}" width="1180" height="760" fetchpriority="high" alt="Painel da academia com receita do mês, cobranças em atraso e fluxo de caixa dos últimos seis meses">
                 </figure>
                 <figure class="lp-celular lp-hero__celular">
                     <img src="{{ $imagem('cobrancas-celular.jpg') }}" width="390" height="844" alt="Lista de cobranças no celular, com o valor e a situação de cada aluno">
