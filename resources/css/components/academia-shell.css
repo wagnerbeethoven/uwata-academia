@@ -106,9 +106,30 @@
     border-top-right-radius: var(--system-radius);
 }
 
-.ac-card .uwata-table td,
-.ac-card .uwata-table th {
-    padding: 12px 16px;
+/* Só a partir de 640px: abaixo disso a tabela empilha e o recuo do rótulo (data-label) manda no padding. */
+@media (min-width: 640px) {
+    .ac-card .uwata-table td,
+    .ac-card .uwata-table th {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 639px) {
+    .ac-card .uwata-table--stack tbody tr {
+        padding: 14px 16px;
+    }
+
+    .ac-card .uwata-table.uwata-table--stack td[data-label] {
+        padding: 4px 0 4px 7.5rem;
+    }
+
+    .ac-card .uwata-table.uwata-table--stack td[data-label]:first-child {
+        padding-left: 0;
+    }
+
+    .ac-card .uwata-table.uwata-table--stack td[data-label]:first-child::before {
+        display: none;
+    }
 }
 
 .ac-card .uwata-table tbody tr:hover {
