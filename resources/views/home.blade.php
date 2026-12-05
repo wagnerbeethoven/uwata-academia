@@ -1,10 +1,145 @@
-<x-layouts.app :title="'Início'">
-    <x-layout.page width="medium">
-        <x-layout.stack>
-            <h1>{{ config('app.name') }}</h1>
-            <x-ui.empty title="Nada por aqui ainda" boxed>
-                Academia, filiais, planos e matrículas chegam nos próximos marcos.
-            </x-ui.empty>
-        </x-layout.stack>
-    </x-layout.page>
-</x-layouts.app>
+@php
+    $agenda = config('services.agenda.url') ?: 'https://uwata.app.br/contact';
+    $nome = config('app.name');
+    $imagem = fn (string $arquivo): string => asset('img/landing/'.$arquivo);
+@endphp
+<x-layouts.landing :title="$nome.': gestão de academia ligada ao treino do aluno'" description="Matrícula, frequência, cobrança por Pix e boleto e retenção de alunos, ligados ao Uwata, o app que o professor já usa para acompanhar o treino." :image="$imagem('painel.jpg')">
+    <header class="lp-top">
+        <a class="lp-brand" href="{{ route('home') }}" aria-label="{{ $nome }}, início"><x-app-logo-icon class="lp-brand__mark" /><span>{{ $nome }}</span></a>
+        <nav class="lp-top__nav" aria-label="Principal">
+            <a href="#jornada">Como funciona</a>
+            <a href="#preco">Preço</a>
+            <a href="{{ route('login') }}">Entrar</a>
+            <a class="lp-btn lp-btn--small" href="{{ $agenda }}">Agendar reunião</a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section class="lp-hero" aria-labelledby="titulo">
+            <div class="lp-hero__texto">
+                <h1 id="titulo">A academia inteira no mesmo aluno, do treino ao Pix.</h1>
+                <p class="lp-hero__sub">Matrícula, entrada, cobrança e retenção ligadas ao Uwata, o app em que o professor já acompanha o treino. Um aluno, um professor, um lugar só.</p>
+                <p class="lp-hero__acoes">
+                    <a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a>
+                    <a class="lp-link" href="#jornada">Ver como funciona</a>
+                </p>
+                <p class="lp-hero__preco"><strong>R$ 180</strong> por mês por academia. <span>Primeiro ano grátis para quem migra de outro sistema.</span></p>
+            </div>
+            <div class="lp-hero__visual" aria-hidden="false">
+                <figure class="lp-janela lp-hero__painel">
+                    <span class="lp-janela__barra"><i></i><i></i><i></i></span>
+                    <img src="{{ $imagem('painel.jpg') }}" width="1180" height="760" alt="Painel da academia com receita do mês, cobranças em atraso e fluxo de caixa dos últimos seis meses">
+                </figure>
+                <figure class="lp-celular lp-hero__celular">
+                    <img src="{{ $imagem('cobrancas-celular.jpg') }}" width="390" height="844" alt="Lista de cobranças no celular, com o valor e a situação de cada aluno">
+                </figure>
+            </div>
+        </section>
+
+        <section class="lp-jornada" id="jornada" aria-labelledby="titulo-jornada">
+            <div class="lp-jornada__intro">
+                <x-ui.avatar nome="Camila Duarte" size="2xl" class="lp-camila" />
+                <h2 id="titulo-jornada">Conheça a Camila. Veja o mês dela na sua academia.</h2>
+                <p>Cada passo abaixo é uma tela real do sistema, com dados de demonstração.</p>
+            </div>
+
+            <ol class="lp-atos">
+                <li class="lp-ato">
+                    <div class="lp-ato__texto">
+                        <h3>Ela se matricula.</h3>
+                        <p>Plano, filial e preço combinado numa tela só. A Camila já tem conta no Uwata, então a recepção não cadastra tudo de novo: busca pelo e-mail e matricula.</p>
+                    </div>
+                    <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('matriculas.jpg') }}" width="924" height="620" loading="lazy" alt="Lista de matrículas com plano, filial, valor, vencimento e situação de cada aluno"></figure>
+                </li>
+                <li class="lp-ato lp-ato--inverso">
+                    <div class="lp-ato__texto">
+                        <h3>Ela entra.</h3>
+                        <p>A recepção registra a entrada em segundos. Se a mensalidade está atrasada, o sistema avisa e a recepção decide. Nada trava a porta.</p>
+                    </div>
+                    <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('frequencia.jpg') }}" width="924" height="620" loading="lazy" alt="Tela de frequência com o registro de entrada e as entradas do dia por filial"></figure>
+                </li>
+                <li class="lp-ato">
+                    <div class="lp-ato__texto">
+                        <h3>Ela paga.</h3>
+                        <p>Pix ou boleto, com link de pagamento. Quando o pagamento cai, a cobrança baixa. Quem está atrasado aparece primeiro, com quantos dias e quanto soma.</p>
+                    </div>
+                    <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('cobrancas.jpg') }}" width="924" height="620" loading="lazy" alt="Tela de cobranças com recebido no mês, a receber, em atraso e a lista por situação"></figure>
+                </li>
+                <li class="lp-ato lp-ato--inverso">
+                    <div class="lp-ato__texto">
+                        <h3>O professor acompanha.</h3>
+                        <p>O professor que monta o treino da Camila no Uwata é o mesmo que a academia cadastra. Você vê quem acompanha quem, e quem do grupo dele está sumindo.</p>
+                    </div>
+                    <figure class="lp-par" aria-label="Exemplo de vínculo entre professor e aluna">
+                        <span class="lp-par__pessoa"><x-ui.avatar nome="Rafael Moura" size="2xl" /><strong>Rafael Moura</strong><small>Professor</small></span>
+                        <span class="lp-par__fio" aria-hidden="true"></span>
+                        <span class="lp-par__pessoa"><x-ui.avatar nome="Camila Duarte" size="2xl" /><strong>Camila Duarte</strong><small>Aluna</small></span>
+                        <figcaption>Exemplo ilustrativo.</figcaption>
+                    </figure>
+                </li>
+                <li class="lp-ato">
+                    <div class="lp-ato__texto">
+                        <h3>Ela sai de cena. Você sabe antes.</h3>
+                        <p>O painel de retenção lista quem está há dias sem vir e mostra quantos alunos de cada mês de início continuam ativos. Um contato rápido costuma segurar o aluno.</p>
+                    </div>
+                    <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('retencao.jpg') }}" width="924" height="620" loading="lazy" alt="Painel de retenção com alunos em risco e o percentual de ativos por mês de início"></figure>
+                </li>
+                <li class="lp-ato lp-ato--inverso">
+                    <div class="lp-ato__texto">
+                        <h3>O dia fecha. O mês também.</h3>
+                        <p>Ao fim do dia, tudo que entrou, por forma de pagamento, para conferir o caixa. Ao fim do mês, receita, inadimplência e quanto vence nos próximos dias.</p>
+                    </div>
+                    <figure class="lp-janela"><span class="lp-janela__barra"><i></i><i></i><i></i></span><img src="{{ $imagem('caixa.jpg') }}" width="924" height="500" loading="lazy" alt="Caixa do dia com o total recebido e a divisão por forma de pagamento"></figure>
+                </li>
+            </ol>
+        </section>
+
+        <section class="lp-uwata" aria-labelledby="titulo-uwata">
+            <div class="lp-uwata__texto">
+                <p class="lp-uwata__marca"><x-app-logo-icon class="lp-brand__mark" /> Uwata</p>
+                <h2 id="titulo-uwata">O treino mora no Uwata. A gestão da academia, aqui.</h2>
+                <p>O Uwata é o app de acompanhamento de treino: o professor monta o treino, o aluno registra cada sessão e os dois enxergam a evolução. A Uwata Academia liga esse mundo ao seu caixa.</p>
+            </div>
+            <ul class="lp-uwata__lista">
+                <li><strong>Mesma conta.</strong> O aluno e o professor entram com a conta do Uwata. A academia não cria senha nem duplica cadastro.</li>
+                <li><strong>Mesmo professor.</strong> Quem acompanha o treino é quem aparece na lista de alunos da academia.</li>
+                <li><strong>Dados separados.</strong> Cada academia vê só os próprios alunos, cobranças e relatórios.</li>
+            </ul>
+        </section>
+
+        <section class="lp-preco" id="preco" aria-labelledby="titulo-preco">
+            <h2 id="titulo-preco">Um preço fixo por academia, não importa quantos alunos.</h2>
+            <div class="lp-preco__painel">
+                <p class="lp-preco__valor"><strong>R$ 180</strong><span>por mês, por academia</span></p>
+                <div class="lp-preco__detalhe">
+                    <p><strong>R$ 390 de setup</strong>, uma vez. Cobre cadastro, reunião de entrada, importação dos seus dados, instruções de uso e o suporte previsto.</p>
+                    <p class="lp-preco__promo"><strong>Está trocando de sistema?</strong> O primeiro ano de mensalidade é por nossa conta. Você paga só o setup.</p>
+                    <p class="lp-preco__nota">Depois do primeiro ano, R$ 180 por mês, combinado na reunião.</p>
+                    <p><a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-faq" aria-labelledby="titulo-faq">
+            <h2 id="titulo-faq">Perguntas de quem decide</h2>
+            <div class="lp-faq__lista">
+                <details><summary>Como faço para sair do meu sistema atual?</summary><p>Na reunião de entrada a gente cadastra a academia, importa os seus dados e mostra como a equipe usa o dia a dia. É o que o setup cobre.</p></details>
+                <details><summary>O dinheiro dos alunos passa pelo Uwata?</summary><p>Não. A Uwata não guarda o dinheiro de terceiros: a cobrança é dividida na origem e a mensalidade vai para a conta da academia.</p></details>
+                <details><summary>Meus alunos precisam ter conta no Uwata?</summary><p>Sim. A academia matricula quem já tem conta, e o professor também entra com a conta dele. É isso que liga a gestão ao treino.</p></details>
+                <details><summary>Posso bloquear a entrada de quem está em atraso?</summary><p>Hoje o sistema avisa a recepção e a decisão é dela. O bloqueio automático pode virar opção se a sua academia pedir.</p></details>
+                <details><summary>Meus dados ficam misturados com os de outras academias?</summary><p>Não. Cada academia enxerga só os próprios alunos, matrículas, cobranças e relatórios.</p></details>
+            </div>
+        </section>
+
+        <section class="lp-fim" aria-labelledby="titulo-fim">
+            <h2 id="titulo-fim">Vamos conversar sobre a sua academia?</h2>
+            <p>Uma reunião curta para ver o sistema funcionando e entender o que muda na sua recepção.</p>
+            <p><a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a></p>
+        </section>
+    </main>
+
+    <footer class="lp-rodape">
+        <span>© {{ date('Y') }} {{ $nome }}</span>
+        <a href="{{ route('login') }}">Entrar</a>
+    </footer>
+</x-layouts.landing>

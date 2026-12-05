@@ -42,6 +42,11 @@ return [
         'key' => env('ASAAS_API_KEY'),
     ],
 
+    // Landing de vendas: link de agenda da reunião (Cal.com, Calendly, Google Agenda). Sem ele, o botão leva ao contato do Uwata.
+    'agenda' => [
+        'url' => env('AGENDA_URL'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

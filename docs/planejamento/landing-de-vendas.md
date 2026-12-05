@@ -1,6 +1,6 @@
 # Landing de vendas da Uwata Academia
 
-Plano da página pública que apresenta o produto às academias e leva a agendar uma reunião. Origem: D12 e D20 em `uwata-negocio/academia/decisoes.md` e a issue #29. Nada aqui está construído ainda.
+Plano da página pública que apresenta o produto às academias e leva a agendar uma reunião. Origem: D12 e D20 em `uwata-negocio/academia/decisoes.md` e a issue #29. Primeira versão construída em 2026-12-05 (rota `/`, `resources/views/home.blade.php`, `resources/css/components/landing.css`). O brief e o contrato de direção ficam em `.impeccable/surfaces/landing.md`.
 
 ## Decisões tomadas (2026-12-05)
 
@@ -53,3 +53,12 @@ Superfície de venda, então a página pode ter mais voz que as telas do sistema
 3. Conferência em 390, 1024, 1280 e 1536 px, sem rolagem lateral e sem erro de CSP, no e2e que já existe para a home.
 4. Metadados de busca e de compartilhamento (título, descrição, imagem), e dados estruturados em array PHP renderizados com `json_encode` (nunca JSON-LD inline no Blade).
 5. Sem cookie de análise até existir decisão sobre isso (LGPD).
+
+## Estado da primeira versão
+
+- Estrutura escolhida (delegada ao assistente): a jornada de um aluno, a Camila, em seis atos, cada um com uma captura real da academia de demonstração.
+- Link de agenda: variável `AGENDA_URL`. Sem ela, o botão leva à página de contato do Uwata (`https://uwata.app.br/contact`). Falta o link real.
+- Fora da página, de propósito, até haver confirmação: a taxa de 4% do aluno (tarifa real do Asaas, #30) e o módulo de nota fiscal e cobrança integradas.
+- O texto do mês 13 usa a sugestão: "Depois do primeiro ano, R$ 180 por mês, combinado na reunião." Falta confirmar (P6).
+- As capturas ficam em `public/img/landing/` e foram geradas do banco de demonstração. Para refazer, subir o servidor com o banco de demonstração e recapturar as telas.
+- Não há fotos de academia nem de pessoas: o projeto não tem esses ativos e a página não inventa. O avatar de pessoa usa iniciais, como o resto do sistema.
