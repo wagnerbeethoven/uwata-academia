@@ -15,6 +15,7 @@ const PUBLIC_ROUTES = [
     'login' => 'tela de entrada',
     'login.uwata' => 'inicia o login com o Uwata',
     'login.uwata.retorno' => 'retorno do login com o Uwata (valida state e code)',
+    'webhooks.pagamento' => 'aviso do gateway de pagamento (credencial do driver, 404 sem driver configurado)',
 ];
 
 /** Rotas de pacote e do framework (assets do Flux e do Livewire, storage local, health check): fora do guarda. */

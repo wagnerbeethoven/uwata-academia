@@ -23,7 +23,7 @@ Ajuste `DB_*` no `.env` se o MySQL não for `root` sem senha em `127.0.0.1`.
 composer run dev
 ```
 
-Sobe servidor (`php artisan serve`, porta 8000), fila, logs e Vite. Para só ver telas, `php artisan serve` mais `npm run dev` bastam. A home e `/entrar` abrem sem o Uwata.
+Sobe servidor (`php artisan serve`, porta 8000), fila e Vite. Os logs ficam em `storage/logs/laravel.log`; o `php artisan pail` não roda no Windows (exige a extensão `pcntl`), por isso saiu do `composer run dev`. Para só ver telas, `php artisan serve` mais `npm run dev` bastam. A home e `/entrar` abrem sem o Uwata.
 
 ## Entrar na área da academia
 

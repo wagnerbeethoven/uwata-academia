@@ -30,6 +30,12 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    // Gateway de pagamento (D9). Driver vazio desliga o webhook. A credencial é só do ambiente.
+    'pagamento' => [
+        'driver' => env('PAGAMENTO_DRIVER'),
+        'segredo' => env('PAGAMENTO_WEBHOOK_SEGREDO'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

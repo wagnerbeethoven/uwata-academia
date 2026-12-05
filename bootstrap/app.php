@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        // O gateway não tem sessão nem token CSRF; a autenticação do aviso é a credencial do driver.
+        $middleware->validateCsrfTokens(except: ['webhooks/*']);
         $middleware->alias(['super-admin' => EnsureSuperAdmin::class, 'academia' => ResolverAcademia::class]);
         // A academia tem de estar fixada antes do binding de {filial}, {plano} e {matricula}.
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: ResolverAcademia::class);

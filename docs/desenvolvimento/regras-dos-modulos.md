@@ -11,7 +11,7 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Cancelar a matrícula cancela as cobranças pendentes e mantém as pagas.
 - Renovação: só matrícula ativa com data final, e só a até 30 dias do fim. Gera a cobrança do ciclo seguinte e estende o fim em um ciclo do plano, ao preço da matrícula. Cada ciclo tem uma só cobrança (unicidade por matrícula e competência).
 - Toda ação grava auditoria (`cobranca.criada`, `cobranca.paga`, `cobranca.cancelada`, `matricula.renovada`).
-- Gateway (Asaas, D9): ainda não integrado. As colunas `gateway` e `gateway_id` já existem, únicas por par. Depende da decisão P5.
+- Gateway (Asaas, D9): o driver real ainda não existe e depende da decisão P5. Já está pronto o que não depende dela: contrato `GatewayPagamento` (`app/Integrations/Pagamento`), tabela `eventos_pagamento` e `POST /webhooks/pagamento/{gateway}`. O aviso é autenticado pela credencial do driver (401 se errada), aplicado por `ProcessarEventoPagamento` e idempotente pela chave única (gateway, evento). Pago marca a cobrança paga (sem `registrada_por`), cancelado cancela, qualquer outro tipo é ignorado, e cobrança já paga não muda. Sem `PAGAMENTO_DRIVER` o endpoint responde 404. O driver `falso` serve a testes e nunca responde em produção. Falta o driver real, que também cria a cobrança no gateway (Pix e boleto).
 
 ## Frequência (M02)
 
