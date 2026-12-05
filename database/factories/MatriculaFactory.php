@@ -14,12 +14,12 @@ class MatriculaFactory extends Factory
 {
     public function definition(): array
     {
-        $academia = Academia::factory();
+        $academia = Academia::factory()->create();
 
         return [
-            'academia_id' => $academia,
-            'filial_id' => Filial::factory()->state(['academia_id' => $academia]),
-            'plano_id' => Plano::factory()->state(['academia_id' => $academia]),
+            'academia_id' => $academia->id,
+            'filial_id' => Filial::factory()->state(['academia_id' => $academia->id]),
+            'plano_id' => Plano::factory()->state(['academia_id' => $academia->id]),
             'uwata_user_id' => fake()->unique()->numberBetween(1, 999999),
             'status' => MatriculaStatus::Ativa,
             'inicio' => now()->toDateString(),

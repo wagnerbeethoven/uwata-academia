@@ -14,14 +14,19 @@ use App\Models\Presenca;
 use App\Services\Financeiro;
 use App\Services\GerirCobranca;
 use App\Services\Retencao;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class PainelController extends Controller
 {
-    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro): View
+    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro): View|RedirectResponse
     {
         Gate::authorize('view', $academia);
+
+        if (Gate::denies('gerir', $academia)) {
+            return redirect()->route('academia.presencas.index', $academia);
+        }
 
         $hoje = now()->startOfDay();
         $atraso = Cobranca::query()->emAtraso();

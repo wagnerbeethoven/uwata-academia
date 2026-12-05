@@ -51,7 +51,7 @@ class CobrancaController extends Controller
     /** Baixa a lista filtrada em CSV (separador ponto e vírgula, como o Excel brasileiro espera). */
     public function exportar(Request $request, Academia $academia): StreamedResponse
     {
-        Gate::authorize('viewAny', Cobranca::class);
+        Gate::authorize('exportar', Cobranca::class);
 
         [$filtro, $busca] = $this->criterios($request);
         $consulta = $this->consulta($filtro, $busca)->with('matricula')->orderBy('vencimento')->orderBy('id');

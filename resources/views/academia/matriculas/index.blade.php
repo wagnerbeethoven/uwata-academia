@@ -49,16 +49,16 @@
                                     <summary aria-label="Ações de {{ $matricula->aluno_nome ?? 'aluno' }}">Ações</summary>
                                     <div class="ac-more__menu">
                                         <a href="{{ route('academia.matriculas.show', [$academia, $matricula]) }}">Detalhes</a>
-                                        @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
+                                        @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim && auth()->user()->can('update', $matricula))
                                             <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<button type="submit">Renovar</button></form>
                                         @endif
-                                        @if($matricula->status->podeIrPara(MatriculaStatus::Suspensa))
+                                        @if($matricula->status->podeIrPara(MatriculaStatus::Suspensa) && auth()->user()->can('update', $matricula))
                                             <form method="post" action="{{ route('academia.matriculas.suspender', [$academia, $matricula]) }}">@csrf<button type="submit">Suspender</button></form>
                                         @endif
-                                        @if($matricula->status === MatriculaStatus::Suspensa)
+                                        @if($matricula->status === MatriculaStatus::Suspensa && auth()->user()->can('update', $matricula))
                                             <form method="post" action="{{ route('academia.matriculas.reativar', [$academia, $matricula]) }}">@csrf<button type="submit">Reativar</button></form>
                                         @endif
-                                        @if($matricula->status->podeIrPara(MatriculaStatus::Cancelada))
+                                        @if($matricula->status->podeIrPara(MatriculaStatus::Cancelada) && auth()->user()->can('update', $matricula))
                                             <form method="post" action="{{ route('academia.matriculas.cancelar', [$academia, $matricula]) }}">@csrf<button type="submit" class="is-danger">Cancelar matrícula</button></form>
                                         @endif
                                     </div>

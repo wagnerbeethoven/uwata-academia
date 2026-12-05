@@ -9,6 +9,10 @@
     ];
     $atual = $academia ? (string) str(request()->route()->getName())->after('academia.')->before('.') : null;
     $podeConfigurar = $academia && auth()->user()?->can('configurar', $academia);
+    // A recepção só opera o dia a dia: sem painel financeiro, planos, equipe nem relatórios.
+    if ($academia && ! auth()->user()?->can('gerir', $academia)) {
+        $grupos = ['Recepção' => ['presencas' => 'Frequência', 'matriculas' => 'Matrículas', 'alunos' => 'Alunos', 'cobrancas' => 'Cobranças']];
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

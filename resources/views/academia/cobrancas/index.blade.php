@@ -4,7 +4,7 @@
         <x-layout.stack>
             <header class="ac-head" data-page-heading>
                 <div><h1>Cobranças</h1><p class="ac-head__sub">Mensalidades geradas, o que já entrou e o que está atrasado.</p></div>
-                <x-ui.button variant="secondary" :icon="false" :href="route('academia.cobrancas.exportar', array_filter(['situacao' => $filtro, 'q' => $busca !== '' ? $busca : null, 'academia' => $academia]))">Baixar CSV</x-ui.button>
+                @can('exportar', \App\Models\Cobranca::class)<x-ui.button variant="secondary" :icon="false" :href="route('academia.cobrancas.exportar', array_filter(['situacao' => $filtro, 'q' => $busca !== '' ? $busca : null, 'academia' => $academia]))">Baixar CSV</x-ui.button>@endcan
             </header>
             <x-ui.form-errors :errors="$errors" />
 
@@ -71,7 +71,7 @@
                             <td data-label="Situação"><x-ui.badge :tone="$tom">{{ $atraso ? 'Em atraso' : $cobranca->status->rotulo() }}</x-ui.badge></td>
                             <td data-label="Pagamento">@if($cobranca->pago_em){{ $cobranca->pago_em->format('d/m/Y') }}<span class="ac-sub"> · {{ $cobranca->forma_pagamento?->rotulo() }}</span>@else<span class="ac-sub">—</span>@endif</td>
                             <td data-label="Ações" class="ac-actions-cell">
-                                @if($cobranca->status === CobrancaStatus::Pendente)
+                                @if($cobranca->status === CobrancaStatus::Pendente && auth()->user()->can('update', $cobranca))
                                     <details class="ac-more">
                                         <summary aria-label="Ações da cobrança de {{ $cobranca->matricula?->aluno_nome ?? 'aluno' }}">Ações</summary>
                                         <div class="ac-more__menu ac-more__menu--form">

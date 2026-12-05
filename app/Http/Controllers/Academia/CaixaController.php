@@ -19,7 +19,7 @@ class CaixaController extends Controller
 {
     public function index(Request $request, Academia $academia): View
     {
-        Gate::authorize('viewAny', Cobranca::class);
+        Gate::authorize('caixa', Cobranca::class);
 
         $dia = $this->dia((string) $request->query('data'));
         $pagamentos = Cobranca::query()->with('matricula')->where('status', CobrancaStatus::Paga)

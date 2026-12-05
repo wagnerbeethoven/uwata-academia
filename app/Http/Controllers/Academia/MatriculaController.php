@@ -47,7 +47,7 @@ class MatriculaController extends Controller
 
     public function show(Academia $academia, Matricula $matricula): View
     {
-        Gate::authorize('update', $matricula);
+        Gate::authorize('view', $matricula);
 
         return view('academia.matriculas.show', [
             'academia' => $academia,

@@ -14,7 +14,7 @@ class RetencaoController extends Controller
 {
     public function index(Academia $academia, Retencao $retencao): View
     {
-        Gate::authorize('view', $academia);
+        Gate::authorize('gerir', $academia);
 
         return view('academia.retencao.index', [
             'academia' => $academia,

@@ -5,7 +5,7 @@
             <header class="ac-head" data-page-heading>
                 <div class="ac-head__pessoa"><x-ui.avatar size="xl" :nome="$matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id" /><div><h1>{{ $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id }}</h1><p class="ac-head__sub">Matrícula, cobranças e entradas.</p></div></div>
                 <x-layout.actions align="start">
-                    @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim)
+                    @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim && auth()->user()->can('update', $matricula))
                         <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">Renovar</x-ui.button></form>
                     @endif
                     <x-ui.button variant="text" :icon="false" :href="route('academia.alunos.show', [$academia, $matricula->uwata_user_id])">Ver aluno</x-ui.button>

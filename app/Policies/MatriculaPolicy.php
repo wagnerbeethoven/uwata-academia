@@ -14,12 +14,17 @@ class MatriculaPolicy
 
     public function viewAny(User $user): bool
     {
-        return $this->administra($user);
+        return $this->opera($user);
+    }
+
+    public function view(User $user, Matricula $matricula): bool
+    {
+        return $this->opera($user, $matricula->academia_id);
     }
 
     public function create(User $user): bool
     {
-        return $this->administra($user);
+        return $this->opera($user);
     }
 
     public function update(User $user, Matricula $matricula): bool

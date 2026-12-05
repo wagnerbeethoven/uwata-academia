@@ -22,7 +22,7 @@ class RelatorioController extends Controller
 {
     public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro): View
     {
-        Gate::authorize('view', $academia);
+        Gate::authorize('gerir', $academia);
 
         $inicio = now()->startOfMonth()->subMonths(5);
         $pagas = Cobranca::query()->where('status', CobrancaStatus::Paga)->where('pago_em', '>=', $inicio)->get(['pago_em', 'valor_centavos']);

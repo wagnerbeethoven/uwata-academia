@@ -19,6 +19,12 @@ class AcademiaPolicy
         return $user->is_super_admin || $user->academias()->whereKey($academia->id)->exists();
     }
 
+    /** Painel, relatórios e retenção: dono, gestor e a equipe do Uwata. A recepção cai em Frequência. */
+    public function gerir(User $user, Academia $academia): bool
+    {
+        return $user->is_super_admin || $user->academias()->whereKey($academia->id)->wherePivotIn('papel', ['dono', 'gestor'])->exists();
+    }
+
     public function create(User $user): bool
     {
         return $user->is_super_admin;

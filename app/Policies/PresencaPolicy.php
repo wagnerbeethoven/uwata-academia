@@ -14,16 +14,16 @@ class PresencaPolicy
 
     public function viewAny(User $user): bool
     {
-        return $this->administra($user);
+        return $this->opera($user);
     }
 
     public function create(User $user): bool
     {
-        return $this->administra($user);
+        return $this->opera($user);
     }
 
     public function view(User $user, Presenca $presenca): bool
     {
-        return $this->administra($user, $presenca->academia_id);
+        return $this->opera($user, $presenca->academia_id);
     }
 }
