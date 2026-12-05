@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureSuperAdmin;
+use App\Http\Middleware\ExigeSegundoFator;
 use App\Http\Middleware\ResolverAcademia;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -18,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         // O gateway não tem sessão nem token CSRF; a autenticação do aviso é a credencial do driver.
         $middleware->validateCsrfTokens(except: ['webhooks/*']);
-        $middleware->alias(['super-admin' => EnsureSuperAdmin::class, 'academia' => ResolverAcademia::class]);
+        $middleware->alias(['super-admin' => EnsureSuperAdmin::class, 'academia' => ResolverAcademia::class, '2fa' => ExigeSegundoFator::class]);
         // A academia tem de estar fixada antes do binding de {filial}, {plano} e {matricula}.
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: ResolverAcademia::class);
         // Troca de senha derruba as sessões abertas em outros dispositivos.

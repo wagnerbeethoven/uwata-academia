@@ -97,7 +97,7 @@ it('keeps the secret encrypted at rest and out of the serialized user', function
 });
 
 it('sets the password and the second factor with the command, only for the team', function () {
-    $outro = User::factory()->create(['email' => 'aluno@exemplo.com', 'is_super_admin' => false]);
+    $outro = User::factory()->semSegundoFator()->create(['email' => 'aluno@exemplo.com', 'is_super_admin' => false]);
 
     $this->artisan('equipe:acesso', ['email' => 'aluno@exemplo.com'])->assertFailed();
     expect($outro->fresh()->two_factor_secret)->toBeNull();

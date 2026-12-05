@@ -63,6 +63,7 @@
                             <flux:text class="truncate">{{ $usuario?->email }}</flux:text>
                         </div>
                         <flux:menu.separator />
+                        <flux:menu.item :href="route('conta.seguranca')">Autenticador</flux:menu.item>
                         <form method="POST" action="{{ route('logout') }}" class="w-full">
                             @csrf
                             <flux:menu.item as="button" type="submit" class="w-full cursor-pointer" data-test="logout-button">Sair</flux:menu.item>
@@ -87,6 +88,7 @@
                             <p class="uwata-nav-label">Conta</p>
                             <x-ui.sidebar-item icon="settings" :href="route('academia.configuracoes.edit', $academia)" :current="$atual === 'configuracoes'">Configurações</x-ui.sidebar-item>
                         @endif
+                        <x-ui.sidebar-item icon="settings" :href="route('conta.seguranca')">Autenticador</x-ui.sidebar-item>
                         <form method="POST" action="{{ route('logout') }}" class="ac-mobile-menu__logout">@csrf<x-ui.button variant="secondary" size="sm" type="submit" :icon="false">Sair</x-ui.button></form>
                     </nav>
                 </details>

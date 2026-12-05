@@ -12,7 +12,14 @@ use Illuminate\Support\Facades\Route;
 /** Nome da rota => motivo de ser pública. */
 const PUBLIC_ROUTES = [
     'home' => 'página inicial',
-    'login' => 'tela de entrada',
+    'login' => 'tela de entrada (e-mail e senha)',
+    'login.store' => 'entrada por senha: mesma mensagem para qualquer falha, limite de tentativas; com autenticador, segue para o código',
+    'login.codigo' => 'tela do código do autenticador (só com a senha já conferida na sessão)',
+    'login.codigo.store' => 'confere o código do autenticador: uso único, limite de tentativas',
+    'senha.pedir' => 'tela de esqueci a senha',
+    'senha.enviar' => 'pedido do link de nova senha: mesma resposta exista a conta ou não, limite de taxa',
+    'senha.redefinir' => 'tela de nova senha (token do e-mail)',
+    'senha.salvar' => 'grava a nova senha: token de uso único com validade, limite de taxa',
     'login.uwata' => 'inicia o login com o Uwata',
     'login.uwata.retorno' => 'retorno do login com o Uwata (valida state e code)',
     'convite.mostrar' => 'página do convite de equipe (token do e-mail; 404 se inválido, vencido ou usado)',

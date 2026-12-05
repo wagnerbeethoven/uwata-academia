@@ -17,7 +17,10 @@ use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\ConviteController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RedefinirSenhaController;
 use App\Http\Controllers\Auth\UwataLoginController;
+use App\Http\Controllers\Conta\SegurancaController;
 use App\Http\Controllers\Webhooks\PagamentoWebhookController;
 use App\Models\User;
 use App\Support\Tenancy\Tenant;
@@ -27,8 +30,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
-// Entrada pública e login com Uwata (OAuth 2 com PKCE, D8).
-Route::view('/entrar', 'auth.login')->name('login');
+// Entrada de quem trabalha na academia (D23): senha local, com código do autenticador quando ativo, e recuperação de senha.
+Route::middleware('guest')->group(function () {
+    Route::get('/entrar', [LoginController::class, 'create'])->name('login');
+    Route::post('/entrar', [LoginController::class, 'store'])->middleware('throttle:20,1')->name('login.store');
+    Route::get('/entrar/codigo', [LoginController::class, 'codigo'])->name('login.codigo');
+    Route::post('/entrar/codigo', [LoginController::class, 'verificarCodigo'])->middleware('throttle:20,1')->name('login.codigo.store');
+    Route::get('/esqueci-senha', [RedefinirSenhaController::class, 'pedir'])->name('senha.pedir');
+    Route::post('/esqueci-senha', [RedefinirSenhaController::class, 'enviar'])->middleware('throttle:5,1')->name('senha.enviar');
+    Route::get('/redefinir-senha/{token}', [RedefinirSenhaController::class, 'formulario'])->name('senha.redefinir');
+    Route::post('/redefinir-senha', [RedefinirSenhaController::class, 'salvar'])->middleware('throttle:10,1')->name('senha.salvar');
+});
+
+// Login com Uwata (OAuth 2 com PKCE, D8): mantido no código, sem botão na tela desde a D23.
 Route::get('/entrar/uwata', [UwataLoginController::class, 'redirect'])->name('login.uwata');
 Route::get('/entrar/uwata/retorno', [UwataLoginController::class, 'callback'])->name('login.uwata.retorno');
 Route::post('/sair', [UwataLoginController::class, 'logout'])->middleware('auth')->name('logout');
@@ -49,7 +63,7 @@ Route::middleware('guest')->group(function () {
 });
 
 // Painel interno da equipe do Uwata (D7). Quem não é super-admin recebe 404.
-Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'super-admin', '2fa'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('academias', [AcademiaController::class, 'index'])->name('academias.index');
     Route::get('academias/nova', [AcademiaController::class, 'create'])->name('academias.create');
     Route::post('academias', [AcademiaController::class, 'store'])->name('academias.store');
@@ -61,7 +75,13 @@ Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->gro
 
 // Área da academia (dono e gestor). A academia vem da URL e é fixada antes do binding (ResolverAcademia);
 // quem não é membro recebe 404.
-Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->name('academia.')->group(function () {
+// Ativação do autenticador: obrigatória para dono, gestor e equipe do Uwata; opcional para a recepção (D23).
+Route::middleware('auth')->prefix('conta')->name('conta.')->group(function () {
+    Route::get('seguranca', [SegurancaController::class, 'show'])->name('seguranca');
+    Route::post('seguranca', [SegurancaController::class, 'store'])->middleware('throttle:10,1')->name('seguranca.store');
+});
+
+Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}')->name('academia.')->group(function () {
     Route::get('/', [PainelController::class, 'index'])->name('painel.index');
     Route::get('alunos', [AlunoController::class, 'index'])->name('alunos.index');
     Route::get('alunos/{aluno}', [AlunoController::class, 'show'])->whereNumber('aluno')->name('alunos.show');
