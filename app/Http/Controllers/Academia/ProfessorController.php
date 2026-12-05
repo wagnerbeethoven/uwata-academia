@@ -14,6 +14,7 @@ use App\Models\Matricula;
 use App\Models\Professor;
 use App\Services\Auditoria;
 use App\Services\GerirProfessor;
+use App\Services\Retencao;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -61,7 +62,7 @@ class ProfessorController extends Controller
             ->unique()
             ->all();
 
-        return view('academia.professores.show', ['academia' => $academia, 'professor' => $professor, 'alunos' => $alunos, 'matriculados' => $matriculados]);
+        return view('academia.professores.show', ['academia' => $academia, 'professor' => $professor, 'alunos' => $alunos, 'matriculados' => $matriculados, 'diasSemVir' => app(Retencao::class)->diasSemVirPorAluno(), 'limiteRisco' => Retencao::DIAS_SEM_VIR]);
     }
 
     public function alternar(Request $request, Academia $academia, Professor $professor): RedirectResponse

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\CobrancaStatus;
 use App\Enums\MatriculaStatus;
+use App\Models\Cobranca;
 use App\Models\Matricula;
 use App\Models\Presenca;
 use Illuminate\Support\Carbon;
@@ -36,6 +38,59 @@ final class Retencao
         usort($linhas, fn (array $a, array $b) => $b['dias'] <=> $a['dias']);
 
         return array_slice($linhas, 0, $limite);
+    }
+
+    /**
+     * Dias sem vir de cada aluno com matrícula ativa, pela entrada mais recente (ou pelo início, se nunca veio).
+     * Aluno com mais de uma matrícula ativa fica com o menor valor.
+     *
+     * @return array<int, int>
+     */
+    public function diasSemVirPorAluno(): array
+    {
+        $hoje = now()->startOfDay();
+        $mapa = [];
+        foreach (Matricula::query()->where('status', MatriculaStatus::Ativa)->withMax('presencas as ultima_entrada', 'entrada_em')->get() as $m) {
+            $ultima = $m->getAttribute('ultima_entrada');
+            $referencia = is_string($ultima) ? Carbon::parse($ultima)->startOfDay() : $m->inicio->copy()->startOfDay();
+            $dias = (int) $referencia->diffInDays($hoje);
+            $mapa[$m->uwata_user_id] = isset($mapa[$m->uwata_user_id]) ? min($mapa[$m->uwata_user_id], $dias) : $dias;
+        }
+
+        return $mapa;
+    }
+
+    /**
+     * Quantas matrículas das coortes com mais de um mês seguem ativas; null sem histórico para estimar.
+     * Aproxima a renovação: quem sai antes do fim some da base, quem fica renova.
+     */
+    public function taxaDeRetencao(): ?float
+    {
+        $corte = now()->startOfMonth()->subMonth();
+        $antigas = Matricula::query()->where('inicio', '>=', now()->startOfMonth()->subMonths(5)->toDateString())->where('inicio', '<', $corte->toDateString())->get(['status']);
+
+        return $antigas->isEmpty() ? null : $antigas->where('status', MatriculaStatus::Ativa)->count() / $antigas->count();
+    }
+
+    /**
+     * Dinheiro esperado em cada horizonte: cobranças já geradas e vencendo até lá, e uma estimativa
+     * das renovações (preço das matrículas que acabam no período vezes a taxa de retenção observada).
+     *
+     * @return list<array{dias: int, pendentes: int, renovacoes: int|null}>
+     */
+    public function previsaoDeCaixa(): array
+    {
+        $hoje = now()->startOfDay();
+        $taxa = $this->taxaDeRetencao();
+        $linhas = [];
+        foreach ([30, 60, 90] as $dias) {
+            $limite = $hoje->copy()->addDays($dias);
+            $pendentes = (int) Cobranca::query()->where('status', CobrancaStatus::Pendente)->where('vencimento', '<=', $limite->toDateString())->sum('valor_centavos');
+            $acabando = (int) Matricula::query()->where('status', MatriculaStatus::Ativa)->where('fim', '>', $hoje->toDateString())->where('fim', '<=', $limite->toDateString())->sum('preco_centavos');
+            $linhas[] = ['dias' => $dias, 'pendentes' => $pendentes, 'renovacoes' => $taxa === null ? null : (int) round($acabando * $taxa)];
+        }
+
+        return $linhas;
     }
 
     /** Receita mensal recorrente: preço de cada matrícula ativa dividido pelos meses do seu ciclo. */

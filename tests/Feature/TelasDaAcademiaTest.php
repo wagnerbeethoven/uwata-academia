@@ -204,3 +204,30 @@ it('shows retention by cohort and peak hours, isolated per academy', function ()
     $this->actingAs($user)->get(route('academia.retencao.index', $academia))->assertSee('1 de 1 ativas (100%)')->assertSee('Quando o espaço enche');
     $this->actingAs($user)->get(route('academia.retencao.index', $outra))->assertNotFound();
 });
+
+it('forecasts cash from pending cobrancas and estimates renewals only with history', function () {
+    [$academia, $user] = papelTela();
+    $m = matriculaTela($academia, ['inicio' => now()->subDays(10)->toDateString(), 'fim' => now()->addDays(20)->toDateString(), 'preco_centavos' => 20000]);
+    semEscopoTela(fn () => Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $m->id, 'competencia' => now()->toDateString(), 'valor_centavos' => 5000, 'vencimento' => now()->addDays(5)->toDateString(), 'status' => CobrancaStatus::Pendente]));
+
+    $this->actingAs($user)->get(route('academia.relatorios.index', $academia))->assertOk()->assertSee('Previsão de caixa')->assertSee('R$ 50,00 em cobranças')->assertSee('renovações sem histórico para estimar');
+});
+
+it('estimates renewals when older cohorts exist', function () {
+    [$academia, $user] = papelTela();
+    matriculaTela($academia, ['inicio' => now()->subMonths(3)->toDateString(), 'fim' => now()->addDays(20)->toDateString(), 'preco_centavos' => 20000]);
+
+    $this->actingAs($user)->get(route('academia.relatorios.index', $academia))->assertSee('cerca de R$ 200,00 em renovações');
+});
+
+it('shows days without coming for each student of a trainer', function () {
+    [$academia, $user] = papelTela();
+    $m = matriculaTela($academia, ['inicio' => now()->subDays(40)->toDateString()]);
+    $dias = app(Tenant::class)->executarSemEscopo(function () use ($academia) {
+        app(Tenant::class)->definir($academia->id);
+
+        return app(Retencao::class)->diasSemVirPorAluno();
+    });
+
+    expect($dias[$m->uwata_user_id])->toBe(40);
+});

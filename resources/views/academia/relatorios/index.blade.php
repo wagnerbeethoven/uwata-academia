@@ -9,6 +9,14 @@
                 <x-ui.stat label="Em atraso" :value="Dinheiro::formatar($emAtraso)" :alert="$emAtraso > 0" />
             </x-ui.stats>
 
+            <h2>Previsão de caixa</h2>
+            <p>Cobranças já geradas que vencem até a data, mais uma estimativa das renovações (preço das matrículas que acabam no período vezes a taxa de permanência observada). É estimativa, não promessa.</p>
+            <x-ui.detail-list>
+                @foreach($previsao as $linha)
+                    <x-ui.detail :label="'Próximos '.$linha['dias'].' dias'">{{ Dinheiro::formatar($linha['pendentes']) }} em cobranças · {{ $linha['renovacoes'] !== null ? 'cerca de '.Dinheiro::formatar($linha['renovacoes']).' em renovações' : 'renovações sem histórico para estimar' }}</x-ui.detail>
+                @endforeach
+            </x-ui.detail-list>
+
             <h2>Recebido por mês</h2>
             <x-ui.detail-list>
                 @foreach($receita as $mes => $valor)

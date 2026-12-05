@@ -37,3 +37,5 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Coorte: das matrículas iniciadas em cada um dos últimos 6 meses, quantas seguem ativas.
 - Horário de pico: entradas dos últimos 30 dias por dia da semana e período (manhã até 11h59, tarde até 17h59, noite).
 - Cruzar com o treino do Uwata (adesão, metas) fica de fora até a base legal da LGPD (#9).
+- Previsão de caixa (relatórios): cobranças pendentes que vencem em 30, 60 e 90 dias, mais renovações estimadas (preço das matrículas que acabam no período vezes a taxa de permanência das coortes com mais de um mês). Sem histórico, a estimativa não aparece. É estimativa, e a tela diz isso.
+- Tela do professor: cada aluno matriculado mostra há quantos dias veio; em risco (14 dias ou mais) fica em destaque.

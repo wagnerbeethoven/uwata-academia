@@ -13,12 +13,13 @@ use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\Presenca;
+use App\Services\Retencao;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class RelatorioController extends Controller
 {
-    public function index(Academia $academia): View
+    public function index(Academia $academia, Retencao $retencao): View
     {
         Gate::authorize('view', $academia);
 
@@ -36,6 +37,7 @@ class RelatorioController extends Controller
         return view('academia.relatorios.index', [
             'academia' => $academia,
             'receita' => $receita,
+            'previsao' => $retencao->previsaoDeCaixa(),
             'pendente' => (int) Cobranca::query()->where('status', CobrancaStatus::Pendente)->sum('valor_centavos'),
             'emAtraso' => (int) Cobranca::query()->emAtraso()->sum('valor_centavos'),
             'porStatus' => Matricula::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status'),
