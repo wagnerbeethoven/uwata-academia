@@ -1,0 +1,25 @@
+<x-layouts.app :title="'Configurações'">
+    <x-layout.page width="narrow">
+        <x-layout.stack>
+            @include('academia._nav', ['academia' => $academia, 'atual' => 'configuracoes'])
+            <h1>Configurações</h1>
+            <x-ui.form-errors :errors="$errors" />
+            <form method="post" action="{{ route('academia.configuracoes.update', $academia) }}" class="uwata-stack-form">
+                @csrf @method('PUT')
+                <label for="nome">Nome
+                    <input id="nome" name="nome" type="text" maxlength="120" required value="{{ old('nome', $academia->nome) }}" @error('nome') aria-invalid="true" @enderror>
+                    @error('nome')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                </label>
+                <label for="documento">CNPJ (opcional)
+                    <input id="documento" name="documento" type="text" maxlength="18" value="{{ old('documento', $academia->documento) }}" @error('documento') aria-invalid="true" @enderror>
+                    @error('documento')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                </label>
+                <label for="cor_primaria">Cor principal (opcional, #RRGGBB)
+                    <input id="cor_primaria" name="cor_primaria" type="text" maxlength="7" value="{{ old('cor_primaria', $academia->cor_primaria) }}" @error('cor_primaria') aria-invalid="true" @enderror>
+                    @error('cor_primaria')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                </label>
+                <x-layout.actions><x-ui.button type="submit" action="save">Salvar</x-ui.button></x-layout.actions>
+            </form>
+        </x-layout.stack>
+    </x-layout.page>
+</x-layouts.app>

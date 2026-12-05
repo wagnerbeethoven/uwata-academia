@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\Academia\CobrancaController;
+use App\Http\Controllers\Academia\ConfiguracaoController;
+use App\Http\Controllers\Academia\EquipeController;
 use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
+use App\Http\Controllers\Academia\PainelController;
 use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Academia\PresencaController;
 use App\Http\Controllers\Academia\ProfessorController;
+use App\Http\Controllers\Academia\RelatorioController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
@@ -33,6 +37,14 @@ Route::middleware(['auth', 'super-admin'])->prefix('admin')->name('admin.')->gro
 // Área da academia (dono e gestor). A academia vem da URL e é fixada antes do binding (ResolverAcademia);
 // quem não é membro recebe 404.
 Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->name('academia.')->group(function () {
+    Route::get('/', [PainelController::class, 'index'])->name('painel.index');
+    Route::get('relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
+    Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
+    Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
+    Route::delete('equipe/{usuario}', [EquipeController::class, 'destroy'])->whereNumber('usuario')->name('equipe.destroy');
+    Route::get('configuracoes', [ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
+    Route::put('configuracoes', [ConfiguracaoController::class, 'update'])->name('configuracoes.update');
+
     Route::get('filiais', [FilialController::class, 'index'])->name('filiais.index');
     Route::get('filiais/nova', [FilialController::class, 'create'])->name('filiais.create');
     Route::post('filiais', [FilialController::class, 'store'])->name('filiais.store');
@@ -70,6 +82,7 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
     Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
+    Route::get('matriculas/{matricula}', [MatriculaController::class, 'show'])->whereNumber('matricula')->name('matriculas.show');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
     Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
     Route::post('matriculas/{matricula}/renovar', [MatriculaController::class, 'renovar'])->whereNumber('matricula')->name('matriculas.renovar');

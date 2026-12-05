@@ -12,6 +12,7 @@ use App\Models\Academia;
 use App\Models\Filial;
 use App\Models\Matricula;
 use App\Models\Plano;
+use App\Models\Presenca;
 use App\Services\GerirCobranca;
 use App\Services\GerirMatricula;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +29,18 @@ class MatriculaController extends Controller
         return view('academia.matriculas.index', [
             'academia' => $academia,
             'matriculas' => Matricula::query()->with(['plano', 'filial'])->withExists(['cobrancas as em_atraso' => fn ($q) => $q->emAtraso()])->latest('id')->paginate(25),
+        ]);
+    }
+
+    public function show(Academia $academia, Matricula $matricula): View
+    {
+        Gate::authorize('update', $matricula);
+
+        return view('academia.matriculas.show', [
+            'academia' => $academia,
+            'matricula' => $matricula->load(['plano', 'filial']),
+            'cobrancas' => $matricula->cobrancas()->orderByDesc('competencia')->get(),
+            'presencas' => Presenca::query()->where('matricula_id', $matricula->id)->with('filial')->latest('entrada_em')->limit(20)->get(),
         ]);
     }
 

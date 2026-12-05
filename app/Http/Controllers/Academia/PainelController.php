@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Academia;
+
+use App\Enums\CobrancaStatus;
+use App\Enums\MatriculaStatus;
+use App\Http\Controllers\Controller;
+use App\Models\Academia;
+use App\Models\Cobranca;
+use App\Models\Matricula;
+use App\Models\Presenca;
+use App\Services\GerirCobranca;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class PainelController extends Controller
+{
+    public function index(Academia $academia): View
+    {
+        Gate::authorize('view', $academia);
+
+        $hoje = now()->startOfDay();
+        $atraso = Cobranca::query()->emAtraso();
+
+        return view('academia.painel', [
+            'academia' => $academia,
+            'ativas' => Matricula::query()->where('status', MatriculaStatus::Ativa)->count(),
+            'vencendo' => Matricula::query()->where('status', MatriculaStatus::Ativa)->whereBetween('fim', [$hoje->toDateString(), $hoje->copy()->addDays(GerirCobranca::RENOVACAO_DIAS_ANTES)->toDateString()])->count(),
+            'cobrancasEmAtraso' => (clone $atraso)->count(),
+            'valorEmAtraso' => (int) (clone $atraso)->sum('valor_centavos'),
+            'recebidoNoMes' => (int) Cobranca::query()->where('status', CobrancaStatus::Paga)->whereBetween('pago_em', [now()->startOfMonth(), now()->endOfMonth()])->sum('valor_centavos'),
+            'entradasHoje' => Presenca::query()->whereBetween('entrada_em', [$hoje, $hoje->copy()->endOfDay()])->count(),
+            'proximosVencimentos' => Matricula::query()->where('status', MatriculaStatus::Ativa)->whereNotNull('fim')->where('fim', '>=', $hoje->toDateString())->orderBy('fim')->limit(5)->get(),
+            'maisAtrasadas' => Cobranca::query()->emAtraso()->with('matricula')->orderBy('vencimento')->limit(5)->get(),
+        ]);
+    }
+}

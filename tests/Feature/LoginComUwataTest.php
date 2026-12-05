@@ -72,7 +72,7 @@ it('logs in an academia member and sends them to their academia', function () {
     [$state] = iniciarLogin($this);
     fakeUwata(id: 901);
 
-    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('academia.matriculas.index', $academia));
+    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('academia.painel.index', $academia));
     $this->assertAuthenticatedAs($dono);
 });
 

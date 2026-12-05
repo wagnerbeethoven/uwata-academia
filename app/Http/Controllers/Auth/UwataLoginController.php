@@ -69,7 +69,7 @@ class UwataLoginController extends Controller
 
         $academia = $user->is_super_admin ? null : $user->academias()->orderBy('nome')->first();
 
-        return redirect()->intended($academia === null ? route('admin.academias.index') : route('academia.matriculas.index', $academia));
+        return redirect()->intended($academia === null ? route('admin.academias.index') : route('academia.painel.index', $academia));
     }
 
     public function logout(Request $request): RedirectResponse

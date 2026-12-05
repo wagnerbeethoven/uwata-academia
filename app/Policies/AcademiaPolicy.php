@@ -29,6 +29,12 @@ class AcademiaPolicy
         return $user->is_super_admin;
     }
 
+    /** Dados da academia e equipe: o dono (ou a equipe do Uwata). Gestor só opera. */
+    public function configurar(User $user, Academia $academia): bool
+    {
+        return $user->is_super_admin || $user->academias()->whereKey($academia->id)->wherePivot('papel', 'dono')->exists();
+    }
+
     /** Suspender e reativar: só a equipe do Uwata (D7). */
     public function suspend(User $user, Academia $academia): bool
     {

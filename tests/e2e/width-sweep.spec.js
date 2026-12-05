@@ -7,9 +7,9 @@ const VIEWPORTS = [[390, 800], [1024, 800], [1280, 900], [1536, 900]];
 
 const SCREENS = {
     public: ['/'],
-    // Caminhos relativos à academia de teste; {filial}, {plano}, {servico} e {professor} vêm do seed.
+    // Caminhos relativos à academia de teste; {filial}, {plano}, {servico}, {professor} e {matricula} vêm do seed.
     authenticated: [
-        'matriculas', 'matriculas/nova', 'frequencia', 'cobrancas',
+        '', 'matriculas', 'matriculas/nova', 'matriculas/{matricula}', 'frequencia', 'cobrancas', 'relatorios', 'equipe', 'configuracoes',
         'planos', 'planos/novo', 'planos/{plano}',
         'servicos', 'servicos/novo', 'servicos/{servico}',
         'professores', 'professores/novo', 'professores/{professor}',
@@ -40,7 +40,7 @@ test('public screens fit every viewport without CSP errors @smoke', async ({ pag
 });
 
 test('academy screens fit every viewport without CSP errors', async ({ page, context }) => {
-    // 16 telas em 4 larguras passam dos 30 s padrão.
+    // 21 telas em 4 larguras passam dos 30 s padrão.
     test.setTimeout(120_000);
     const seed = seedAcademia();
     await context.addCookies([{ ...seed.cookie, url: e2eEnv.APP_URL }]);
