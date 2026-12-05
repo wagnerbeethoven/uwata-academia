@@ -49,9 +49,10 @@ final class GatewayAsaas implements GatewayPagamento
                 'split' => [['walletId' => $dados->carteiraAcademia, 'fixedValue' => round($dados->repasseCentavos / 100, 2)]],
             ])->throw()->json();
         } catch (ConnectionException|RequestException $e) {
-            // O corpo da resposta pode ter dado do pagador: o log leva só o status.
-            Log::warning('Asaas recusou ou não respondeu.', ['status' => $e instanceof RequestException ? $e->response->status() : null]);
-            throw new FalhaNoGateway('O Asaas não aceitou a cobrança agora. Confira o CPF do aluno e tente de novo.', previous: $e);
+            // O corpo da resposta pode ter dado do pagador: o log leva só o status e o código do erro.
+            $codigo = $e instanceof RequestException ? $e->response->json('errors.0.code') : null;
+            Log::warning('Asaas recusou ou não respondeu.', ['status' => $e instanceof RequestException ? $e->response->status() : null, 'codigo' => is_string($codigo) ? $codigo : null]);
+            throw new FalhaNoGateway(self::mensagemPara(is_string($codigo) ? $codigo : null), previous: $e);
         }
 
         if (! is_array($cobranca) || ! is_string($cobranca['id'] ?? null) || ! is_string($clienteId)) {
@@ -97,6 +98,17 @@ final class GatewayAsaas implements GatewayPagamento
                 default => null,
             },
         );
+    }
+
+    /** Mensagem segura por código de erro do Asaas; nunca repete a descrição dele, que pode trazer CPF. */
+    private static function mensagemPara(?string $codigo): string
+    {
+        return match ($codigo) {
+            'invalid_action' => 'O split ainda não está habilitado na conta do gateway. Peça à equipe do Uwata para habilitá-lo.',
+            'invalid_cpfCnpj', 'invalid_customer' => 'O Asaas não aceitou o CPF ou CNPJ informado. Confira e tente de novo.',
+            'invalid_wallet', 'invalid_split' => 'A carteira da academia no gateway não foi aceita. Peça à equipe do Uwata para conferi-la.',
+            default => 'O Asaas não aceitou a cobrança agora. Tente de novo em instantes.',
+        };
     }
 
     private function cliente(): PendingRequest

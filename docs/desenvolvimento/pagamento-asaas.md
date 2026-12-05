@@ -14,9 +14,10 @@ ASAAS_URL=https://api-sandbox.asaas.com
 ASAAS_API_KEY=<chave do sandbox>
 ```
 
-3. Crie uma subconta para a academia de teste (`POST /v3/accounts` com a sua chave) e guarde o `walletId` da resposta. Depois: `php artisan academia:carteira <slug> <walletId>`.
-4. Cadastre o webhook no painel do Asaas (Integrações, Webhooks): URL `https://<endereço público>/webhooks/pagamento/asaas`, o mesmo token do `.env` no campo de token de autenticação e os eventos `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED` e `PAYMENT_DELETED`. O Asaas precisa alcançar a URL: em desenvolvimento use um túnel (Cloudflare Tunnel ou ngrok).
-5. Em Cobranças, abra "Ações" de uma cobrança pendente, escolha Pix ou boleto, informe o CPF do pagador e emita. O link do Asaas fica na cobrança. No sandbox, a página da cobrança tem o botão de simular pagamento, que dispara o webhook.
+3. Habilite o split na conta principal: no painel do Asaas, Integrações, Segurança, painel "Habilitar Split de pagamento", botão "Habilitar Split", e confirme com o código enviado por SMS ou pelo Token App. Sem isso a criação da cobrança volta `invalid_action`.
+4. Crie uma subconta para a academia de teste (`POST /v3/accounts` com a sua chave) e guarde o `walletId` da resposta. Depois: `php artisan academia:carteira <slug> <walletId>`.
+5. Cadastre o webhook no painel do Asaas (Integrações, Webhooks): URL `https://<endereço público>/webhooks/pagamento/asaas`, o mesmo token do `.env` no campo de token de autenticação e os eventos `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED` e `PAYMENT_DELETED`. O Asaas precisa alcançar a URL: em desenvolvimento use um túnel (Cloudflare Tunnel ou ngrok).
+6. Em Cobranças, abra "Ações" de uma cobrança pendente, escolha Pix ou boleto, informe o CPF do pagador e emita. O link do Asaas fica na cobrança. No sandbox, a página da cobrança tem o botão de simular pagamento, que dispara o webhook.
 
 ## Como funciona no código
 
@@ -44,3 +45,10 @@ O painel do sandbox traz o aviso: em produção, criar subconta para terceiros (
 Para testar no sandbox, deixe o modelo em "Parceiro de indicação" e a auto-aprovação de subcontas em "Sim". "White label" fica em "Não".
 
 Em aberto para a produção: perguntar ao Asaas qual modelo aprovam para a Uwata, e se a academia abre a própria conta (e a Uwata só guarda o `walletId`, que não exige criar subconta de terceiros pela API) ou se a Uwata cria as subcontas. A segunda forma depende da análise cadastral. Recomendação: a academia abre a própria conta, por link de indicação, e informa o `walletId` ao Uwata; é o caminho com menos risco regulatório e já é o que o código espera.
+
+## Registro dos testes no sandbox (2026-12-06)
+
+- Chave de API do sandbox no `.env` (`ASAAS_API_KEY`), autenticação confirmada.
+- Subconta de teste criada com `POST /v3/accounts` (campos exigidos: nome, e-mail, CPF ou CNPJ válido e ainda não usado, data de nascimento, celular em formato válido, renda, endereço e CEP). O `walletId` foi ligado à academia de demonstração com `php artisan academia:carteira`.
+- Cliente criado com `POST /v3/customers` (só nome e CPF).
+- Emissão da cobrança com split recusada com `invalid_action`: o split vem desligado na conta e é habilitado no painel, com código por SMS (passo 3 acima). O sistema agora mostra uma mensagem própria para esse caso, sem repetir o texto do Asaas, que pode trazer CPF.

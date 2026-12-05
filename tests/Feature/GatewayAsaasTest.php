@@ -124,3 +124,15 @@ it('ignores Asaas events it does not use', function () {
 
     expect(app(Tenant::class)->executarSemEscopo(fn () => $cobranca->fresh()->status))->toBe(CobrancaStatus::Pendente);
 });
+
+it('explains a disabled split without repeating what Asaas says', function () {
+    Http::fake([
+        '*/customers' => Http::response(['id' => 'cus_1']),
+        '*/payments' => Http::response(['errors' => [['code' => 'invalid_action', 'description' => 'Split desabilitado para 123.456.789-09']]], 400),
+    ]);
+    [$academia, $dono, $cobranca] = cenarioAsaas();
+
+    $this->actingAs($dono)->post(route('academia.cobrancas.emitir', [$academia, $cobranca]), ['forma' => 'pix', 'cpf_cnpj' => '12345678909'])->assertSessionHasErrors('cobranca');
+
+    expect(session('errors')->first('cobranca'))->toContain('split')->not->toContain('123.456');
+});
