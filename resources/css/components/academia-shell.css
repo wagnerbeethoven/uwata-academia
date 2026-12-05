@@ -19,7 +19,7 @@
 .ac-mobile-menu > summary {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: var(--l-touch);
     padding: 0 14px;
     border: 1px solid var(--system-border);
     border-radius: var(--system-radius-sm);
@@ -591,4 +591,57 @@
     align-items: center;
     gap: 16px;
     min-width: 0;
+}
+
+/* Alvos de toque: links de linha de tabela ganham área de clique sem mudar o visual.
+   Mouse: 32 px (acima dos 24 px do WCAG 2.5.8). Toque: --l-touch (44 px). */
+.ac-link,
+.ac-pessoa__nome {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+}
+
+@media (pointer: coarse) {
+    .ac-link,
+    .ac-pessoa__nome {
+        min-height: var(--l-touch);
+    }
+}
+
+/* Campo dentro do menu de ação (CPF ou CNPJ do pagador): mesmo desenho dos campos do sistema. */
+.ac-more__menu--form input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--l-touch);
+    padding: 0 12px;
+    border: 1px solid var(--system-border);
+    border-radius: var(--system-radius-sm);
+    background: var(--system-surface);
+    color: var(--system-text-heading);
+    font: inherit;
+}
+
+.ac-more__menu--form input:focus-visible {
+    border-color: var(--system-nav-active-border);
+    outline: 2px solid var(--system-nav-active-border);
+    outline-offset: 1px;
+}
+
+.ac-more__menu--form label {
+    color: var(--system-text-muted);
+    font-size: 0.8125rem;
+}
+
+/* Menu do celular: cada item com área de toque de 44 px. */
+.ac-mobile-menu__panel a {
+    min-height: var(--l-touch);
+}
+
+/* Menu "Ações" no toque: gatilho e itens com 44 px. */
+@media (pointer: coarse) {
+    .ac-more > summary,
+    .ac-more__menu :is(a, button) {
+        min-height: var(--l-touch);
+    }
 }

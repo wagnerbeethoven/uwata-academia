@@ -643,3 +643,12 @@
         }
     }
 }
+
+/* Alvos de toque do topo e do rodapé: texto igual, área de toque de 44 px. */
+.lp-top__nav a:not(.lp-btn),
+.lp-rodape a,
+.lp-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--l-touch);
+}
