@@ -1,0 +1,47 @@
+/*
+ * Logo (x-app-logo): os dois traços + "uwata". Tudo é medido em em, então
+ * sm e md mudam só a escala. O primeiro traço usa currentColor e acompanha
+ * a cor da palavra em fundo claro, escuro ou colorido; o segundo é sempre
+ * laranja. O contexto define só a cor (color) do link.
+ */
+.uwata-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38em;
+    font-family: 'Instrument Sans', Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Sem especificidade: a cor do contexto (.uwata-brand, barra lateral) sempre vence. */
+:where(.uwata-logo) {
+    color: inherit;
+}
+
+.uwata-logo-sm {
+    font-size: 1.125rem;
+}
+
+.uwata-logo-md {
+    font-size: 1.3rem;
+}
+
+.uwata-logo-mark {
+    width: 1.3em;
+    height: 1.3em;
+    flex-shrink: 0;
+}
+
+/* Barra lateral recolhida no desktop: fica só o ícone. */
+[data-flux-sidebar-collapsed-desktop] .uwata-logo-word {
+    display: none;
+}
+
+@media (forced-colors: active) {
+    .uwata-logo-bar-2 {
+        forced-color-adjust: none;
+    }
+}

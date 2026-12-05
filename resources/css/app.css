@@ -21,6 +21,7 @@
 @import './components/base.css';
 @import './components/ui-v2.css';
 @import './components/shell.css';
+@import './components/logo.css';
 @import './components/field.css';
 @import './components/form-patterns.css';
 @import './components/button.css';

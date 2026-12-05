@@ -22,32 +22,77 @@
     <body class="uwata-system min-h-screen">
         <a href="#main-content" class="uwata-skip-link">Ir para o conteúdo</a>
         @if($academia)
-            <div class="ac-shell">
-                <aside class="ac-side">
-                    <details class="ac-side__menu">
-                        <summary class="ac-side__bar">
-                            <span class="ac-side__brand"><span class="ac-side__logo" aria-hidden="true">{{ mb_substr($academia->nome, 0, 1) }}</span><span>{{ $academia->nome }}</span></span>
-                            <span class="ac-side__toggle">Menu</span>
-                        </summary>
-                        <nav aria-label="Academia" class="ac-nav">
-                            @foreach($grupos as $grupo => $itens)
-                                <p class="ac-nav__group">{{ $grupo }}</p>
-                                @foreach($itens as $chave => $rotulo)
-                                    <a class="ac-nav__link" href="{{ route('academia.'.$chave.'.index', $academia) }}" @if($atual === $chave) aria-current="page" @endif>{{ $rotulo }}</a>
-                                @endforeach
+            @php
+                $icones = ['painel' => 'home', 'alunos' => 'users', 'matriculas' => 'matriculas', 'presencas' => 'presencas', 'cobrancas' => 'cobrancas', 'planos' => 'planos', 'relatorios' => 'relatorios', 'retencao' => 'retencao', 'professores' => 'professores', 'servicos' => 'servicos', 'filiais' => 'filiais', 'equipe' => 'equipe'];
+                $usuario = auth()->user();
+                $iniciais = collect(explode(' ', (string) $usuario?->name))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+            @endphp
+            <x-ui.nav-sprite />
+            <flux:sidebar sticky collapsible class="uwata-system-sidebar">
+                <flux:sidebar.header>
+                    <x-app-logo size="sm" :href="route('academia.painel.index', $academia)" class="uwata-sidebar-logo h-10 min-w-0 px-2 in-data-flux-sidebar-collapsed-desktop:w-10 in-data-flux-sidebar-collapsed-desktop:px-0 in-data-flux-sidebar-collapsed-desktop:justify-center in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:absolute in-data-flux-sidebar-collapsed-desktop:in-data-flux-sidebar-active:opacity-0" />
+                    <flux:sidebar.collapse class="hidden lg:block" tooltip="Alternar barra lateral" />
+                </flux:sidebar.header>
+                <div class="uwata-context-switcher in-data-flux-sidebar-collapsed-desktop:hidden">
+                    <span class="uwata-context-switcher-label">Academia</span>
+                    <strong class="ac-gym">{{ $academia->nome }}</strong>
+                </div>
+                <flux:sidebar.nav>
+                    <div class="uwata-system-nav flex flex-col">
+                        @foreach($grupos as $grupo => $itens)
+                            <p class="uwata-nav-label in-data-flux-sidebar-collapsed-desktop:hidden">{{ $grupo }}</p>
+                            @foreach($itens as $chave => $rotulo)
+                                <x-ui.sidebar-item :icon="$icones[$chave]" :href="route('academia.'.$chave.'.index', $academia)" :current="$atual === $chave">{{ $rotulo }}</x-ui.sidebar-item>
                             @endforeach
-                            @if($podeConfigurar)
-                                <p class="ac-nav__group">Conta</p>
-                                <a class="ac-nav__link" href="{{ route('academia.configuracoes.edit', $academia) }}" @if($atual === 'configuracoes') aria-current="page" @endif>Configurações</a>
-                            @endif
-                        </nav>
-                    </details>
-                </aside>
-                <main id="main-content" tabindex="-1" class="ac-main">
-                    @if(session('status'))<x-ui.notice variant="success" live>{{ session('status') }}</x-ui.notice>@endif
-                    {{ $slot }}
-                </main>
-            </div>
+                        @endforeach
+                        @if($podeConfigurar)
+                            <p class="uwata-nav-label in-data-flux-sidebar-collapsed-desktop:hidden">Conta</p>
+                            <x-ui.sidebar-item icon="settings" :href="route('academia.configuracoes.edit', $academia)" :current="$atual === 'configuracoes'">Configurações</x-ui.sidebar-item>
+                        @endif
+                    </div>
+                </flux:sidebar.nav>
+                <flux:spacer />
+                <flux:dropdown position="bottom" align="start" class="hidden lg:block">
+                    <flux:sidebar.profile :name="$usuario?->name" :initials="$iniciais" data-test="sidebar-menu-button" />
+                    <flux:menu>
+                        <div class="px-2 py-1.5 text-start text-sm leading-tight">
+                            <flux:heading class="truncate">{{ $usuario?->name }}</flux:heading>
+                            <flux:text class="truncate">{{ $usuario?->email }}</flux:text>
+                        </div>
+                        <flux:menu.separator />
+                        <form method="POST" action="{{ route('logout') }}" class="w-full">
+                            @csrf
+                            <flux:menu.item as="button" type="submit" class="w-full cursor-pointer" data-test="logout-button">Sair</flux:menu.item>
+                        </form>
+                    </flux:menu>
+                </flux:dropdown>
+            </flux:sidebar>
+
+            <header class="uwata-mobile-header">
+                <x-app-logo size="sm" :href="route('academia.painel.index', $academia)" class="uwata-mobile-logo" />
+                <details class="ac-mobile-menu">
+                    <summary>Menu</summary>
+                    <nav aria-label="Academia" class="ac-mobile-menu__panel">
+                        <strong class="ac-gym">{{ $academia->nome }}</strong>
+                        @foreach($grupos as $grupo => $itens)
+                            <p class="uwata-nav-label">{{ $grupo }}</p>
+                            @foreach($itens as $chave => $rotulo)
+                                <x-ui.sidebar-item :icon="$icones[$chave]" :href="route('academia.'.$chave.'.index', $academia)" :current="$atual === $chave">{{ $rotulo }}</x-ui.sidebar-item>
+                            @endforeach
+                        @endforeach
+                        @if($podeConfigurar)
+                            <p class="uwata-nav-label">Conta</p>
+                            <x-ui.sidebar-item icon="settings" :href="route('academia.configuracoes.edit', $academia)" :current="$atual === 'configuracoes'">Configurações</x-ui.sidebar-item>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="ac-mobile-menu__logout">@csrf<x-ui.button variant="secondary" size="sm" type="submit" :icon="false">Sair</x-ui.button></form>
+                    </nav>
+                </details>
+            </header>
+
+            <flux:main class="uwata-system-main ac-main" id="main-content" tabindex="-1">
+                @if(session('status'))<x-ui.notice variant="success" live>{{ session('status') }}</x-ui.notice>@endif
+                {{ $slot }}
+            </flux:main>
         @else
             <main id="main-content" tabindex="-1">
                 @if(session('status'))<x-ui.notice variant="success" live class="uwata-l-page uwata-l-page--narrow">{{ session('status') }}</x-ui.notice>@endif
