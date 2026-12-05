@@ -36,6 +36,12 @@ return [
         'segredo' => env('PAGAMENTO_WEBHOOK_SEGREDO'),
     ],
 
+    // Asaas (D17). Sandbox por padrão; a chave é só do ambiente.
+    'asaas' => [
+        'url' => env('ASAAS_URL', 'https://api-sandbox.asaas.com'),
+        'key' => env('ASAAS_API_KEY'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

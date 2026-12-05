@@ -8,7 +8,15 @@ namespace App\Integrations\Pagamento;
 final class Gateways
 {
     /** @var array<string, class-string<GatewayPagamento>> */
-    private const DRIVERS = ['falso' => GatewayFalso::class];
+    private const DRIVERS = ['falso' => GatewayFalso::class, 'asaas' => GatewayAsaas::class];
+
+    /** O driver configurado em PAGAMENTO_DRIVER, ou null com o gateway desligado. */
+    public static function configurado(): ?GatewayPagamento
+    {
+        $nome = config('services.pagamento.driver');
+
+        return is_string($nome) && $nome !== '' ? self::resolver($nome) : null;
+    }
 
     public static function resolver(string $nome): ?GatewayPagamento
     {

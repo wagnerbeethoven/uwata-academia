@@ -9,6 +9,7 @@ use App\Enums\FormaPagamento;
 use App\Http\Controllers\Controller;
 use App\Models\Academia;
 use App\Models\Cobranca;
+use App\Services\EmitirCobrancaNoGateway;
 use App\Services\Financeiro;
 use App\Services\GerirCobranca;
 use Illuminate\Database\Eloquent\Builder;
@@ -43,6 +44,7 @@ class CobrancaController extends Controller
             'contagens' => collect(self::FILTROS)->map(fn ($r, $chave) => $this->consulta($chave, '')->count())->all(),
             'resumo' => $financeiro->resumo(),
             'emAtraso' => Cobranca::query()->emAtraso()->count(),
+            'gatewayLigado' => EmitirCobrancaNoGateway::disponivel(),
         ]);
     }
 
@@ -101,6 +103,18 @@ class CobrancaController extends Controller
         $cobrancas->registrarPagamento($request->user(), $cobranca, FormaPagamento::from($dados['forma']));
 
         return back()->with('status', 'Pagamento registrado.');
+    }
+
+    public function emitir(Request $request, Academia $academia, Cobranca $cobranca, EmitirCobrancaNoGateway $emitir): RedirectResponse
+    {
+        Gate::authorize('update', $cobranca);
+        $dados = $request->validate([
+            'forma' => ['required', Rule::in([FormaPagamento::Pix->value, FormaPagamento::Boleto->value])],
+            'cpf_cnpj' => ['nullable', 'string', 'max:20'],
+        ]);
+        $emitida = $emitir->executar($request->user(), $cobranca, FormaPagamento::from($dados['forma']), $dados['cpf_cnpj'] ?? null);
+
+        return back()->with('status', 'Cobrança emitida. Link de pagamento: '.($emitida->link_pagamento ?? 'em instantes, pelo gateway').'.');
     }
 
     public function cancelar(Request $request, Academia $academia, Cobranca $cobranca, GerirCobranca $cobrancas): RedirectResponse

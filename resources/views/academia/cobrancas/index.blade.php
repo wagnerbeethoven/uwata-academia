@@ -85,6 +85,23 @@
                                                 </select>
                                                 <x-ui.button type="submit" size="sm" :icon="false">Registrar pagamento</x-ui.button>
                                             </form>
+                                            @if($gatewayLigado && $cobranca->gateway_id === null)
+                                                <form method="post" action="{{ route('academia.cobrancas.emitir', [$academia, $cobranca]) }}" class="ac-pay">
+                                                    @csrf
+                                                    <label for="emitir-{{ $cobranca->id }}">Cobrar pelo gateway</label>
+                                                    <select id="emitir-{{ $cobranca->id }}" name="forma" required>
+                                                        <option value="pix">Pix</option>
+                                                        <option value="boleto">Boleto</option>
+                                                    </select>
+                                                    @if(blank($cobranca->matricula->cpf_cnpj))
+                                                        <label for="cpf-{{ $cobranca->id }}">CPF ou CNPJ do pagador</label>
+                                                        <input id="cpf-{{ $cobranca->id }}" name="cpf_cnpj" inputmode="numeric" maxlength="18" autocomplete="off" required>
+                                                    @endif
+                                                    <x-ui.button type="submit" size="sm" variant="secondary" :icon="false">Emitir cobrança</x-ui.button>
+                                                </form>
+                                            @elseif($cobranca->link_pagamento)
+                                                <a href="{{ $cobranca->link_pagamento }}" rel="noopener noreferrer" target="_blank">Abrir link de pagamento</a>
+                                            @endif
                                             <form method="post" action="{{ route('academia.cobrancas.cancelar', [$academia, $cobranca]) }}">@csrf<button type="submit" class="is-danger">Cancelar cobrança</button></form>
                                         </div>
                                     </details>

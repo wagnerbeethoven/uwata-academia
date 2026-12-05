@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $vencimento
  * @property Carbon|null $pago_em
  */
-#[Fillable(['academia_id', 'matricula_id', 'competencia', 'valor_centavos', 'vencimento', 'status', 'pago_em', 'forma_pagamento', 'gateway', 'gateway_id', 'registrada_por'])]
+#[Fillable(['academia_id', 'matricula_id', 'competencia', 'valor_centavos', 'vencimento', 'status', 'pago_em', 'forma_pagamento', 'gateway', 'gateway_id', 'registrada_por', 'taxa_centavos', 'link_pagamento'])]
 class Cobranca extends Model
 {
     /** @use HasFactory<CobrancaFactory> */

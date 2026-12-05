@@ -22,6 +22,13 @@ final class GatewayFalso implements GatewayPagamento
         return false;
     }
 
+    public function criarCobranca(CobrancaParaGateway $dados): CobrancaCriada
+    {
+        $id = 'falso_'.bin2hex(random_bytes(6));
+
+        return new CobrancaCriada($id, $dados->clientePagadorId ?? 'cli_'.$id, 'https://pagamento.falso.test/'.$id);
+    }
+
     public function lerWebhook(Request $request): ?EventoPagamento
     {
         $segredo = (string) config('services.pagamento.segredo');

@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property AcademiaStatus $status
  */
-#[Fillable(['nome', 'slug', 'documento', 'status', 'logo', 'cor_primaria'])]
+#[Fillable(['nome', 'slug', 'documento', 'status', 'logo', 'cor_primaria', 'gateway_carteira_id'])]
 class Academia extends Model
 {
     /** @use HasFactory<AcademiaFactory> */
