@@ -25,3 +25,24 @@ it('refuses an e-mail that has no active account in the Uwata', function () {
 
     expect(User::query()->count())->toBe(0);
 });
+
+it('creates a local staff account without asking the Uwata, and promotes an existing one', function () {
+    Http::fake();
+
+    $this->artisan('equipe:adicionar', ['email' => 'Dona@Exemplo.com', '--nome' => 'Dona Forma'])->assertSuccessful();
+    $this->artisan('equipe:adicionar', ['email' => 'dona@exemplo.com', '--nome' => 'Outro Nome'])->assertSuccessful();
+
+    $usuario = User::query()->firstOrFail();
+    expect(User::query()->count())->toBe(1)
+        ->and($usuario->email)->toBe('dona@exemplo.com')->and($usuario->name)->toBe('Dona Forma')
+        ->and($usuario->is_super_admin)->toBeTrue()->and($usuario->uwata_user_id)->toBeNull();
+    Http::assertNothingSent();
+});
+
+it('generates a strong password and the authenticator key without any prompt', function () {
+    $this->artisan('equipe:adicionar', ['email' => 'dona@exemplo.com', '--nome' => 'Dona Forma'])->assertSuccessful();
+    $this->artisan('equipe:acesso', ['email' => 'dona@exemplo.com', '--gerar' => true])->expectsOutputToContain('Senha provisória: ')->assertSuccessful();
+
+    $usuario = User::query()->firstOrFail();
+    expect($usuario->password)->not->toBeNull()->and($usuario->two_factor_secret)->not->toBeNull();
+});
