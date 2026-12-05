@@ -1,7 +1,7 @@
 @props(['persona', 'eager' => false])
 @php
     $base = asset('img/landing/pessoas/'.$persona['slug']);
-    $alt = 'Imagem ilustrativa gerada por IA: '.$persona['descricao'].' olham o treino no tablet.';
+    $alt = ucfirst($persona['descricao']).' olham o treino no tablet, numa academia de paredes verdes e plantas.';
 @endphp
 <picture>
     <source type="image/avif" srcset="{{ $base }}-1264.avif" sizes="(min-width: 1024px) 560px, 100vw">

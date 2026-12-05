@@ -50,7 +50,6 @@
             </div>
             <figure class="lp-foto">
                 <x-landing.foto :persona="$persona" :eager="true" />
-                <figcaption>Imagem ilustrativa gerada por IA.</figcaption>
             </figure>
 
             <ol class="lp-atos">
@@ -84,7 +83,6 @@
                         <span class="lp-par__pessoa"><x-ui.avatar :nome="$persona['professor']" size="2xl" /><strong>{{ $persona['professor'] }}</strong><small>{{ $professor === 'professora' ? 'Professora' : 'Professor' }}</small></span>
                         <span class="lp-par__fio" aria-hidden="true"></span>
                         <span class="lp-par__pessoa"><x-ui.avatar :nome="$persona['nome']" size="2xl" /><strong>{{ $persona['nome'] }}</strong><small>{{ $persona['ela'] ? 'Aluna' : 'Aluno' }}</small></span>
-                        <figcaption>Exemplo ilustrativo.</figcaption>
                     </figure>
                 </li>
                 <li class="lp-ato">
@@ -149,7 +147,6 @@
             </div>
             <figure class="lp-foto lp-foto--fim">
                 <x-landing.foto :persona="$fecho" />
-                <figcaption>Imagem ilustrativa gerada por IA.</figcaption>
             </figure>
         </section>
     </main>
