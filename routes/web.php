@@ -11,6 +11,7 @@ use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Academia\PresencaController;
 use App\Http\Controllers\Academia\ProfessorController;
 use App\Http\Controllers\Academia\RelatorioController;
+use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\UwataLoginController;
@@ -45,6 +46,7 @@ Route::middleware(['auth', 'academia'])->prefix('academia/{academia:slug}')->nam
     Route::get('/', [PainelController::class, 'index'])->name('painel.index');
     Route::get('alunos', [AlunoController::class, 'index'])->name('alunos.index');
     Route::get('alunos/{aluno}', [AlunoController::class, 'show'])->whereNumber('aluno')->name('alunos.show');
+    Route::get('retencao', [RetencaoController::class, 'index'])->name('retencao.index');
     Route::get('relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
     Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');

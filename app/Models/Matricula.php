@@ -81,6 +81,12 @@ class Matricula extends Model
         return $this->cobrancas()->emAtraso()->exists();
     }
 
+    /** @return HasMany<Presenca, $this> */
+    public function presencas(): HasMany
+    {
+        return $this->hasMany(Presenca::class);
+    }
+
     /** @return BelongsTo<Filial, $this> */
     public function filial(): BelongsTo
     {

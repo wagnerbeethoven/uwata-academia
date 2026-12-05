@@ -9,6 +9,7 @@ use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\Presenca;
 use App\Models\User;
+use App\Services\Retencao;
 use App\Support\Tenancy\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -164,4 +165,42 @@ it('renders friendly error pages', function () {
     $this->get('/pagina-que-nao-existe')->assertNotFound()->assertSee('Página não encontrada');
     [$academia, $gestor] = papelTela('gestor');
     $this->actingAs($gestor)->get(route('academia.configuracoes.edit', $academia))->assertForbidden()->assertSee('Acesso negado');
+});
+
+it('lists active students who stopped coming and skips the recent ones', function () {
+    [$academia, $user] = papelTela();
+    $sumido = matriculaTela($academia, ['aluno_nome' => 'Davi Sumido', 'inicio' => now()->subDays(60)->toDateString()]);
+    semEscopoTela(fn () => Presenca::query()->create(['academia_id' => $academia->id, 'filial_id' => $sumido->filial_id, 'matricula_id' => $sumido->id, 'uwata_user_id' => $sumido->uwata_user_id, 'entrada_em' => now()->subDays(20)]));
+    $nunca = matriculaTela($academia, ['aluno_nome' => 'Eva Nunca', 'inicio' => now()->subDays(30)->toDateString()]);
+    $assiduo = matriculaTela($academia, ['aluno_nome' => 'Fabio Assiduo', 'inicio' => now()->subDays(60)->toDateString()]);
+    semEscopoTela(fn () => Presenca::query()->create(['academia_id' => $academia->id, 'filial_id' => $assiduo->filial_id, 'matricula_id' => $assiduo->id, 'uwata_user_id' => $assiduo->uwata_user_id, 'entrada_em' => now()->subDays(2)]));
+    matriculaTela($academia, ['aluno_nome' => 'Gil Novato', 'inicio' => now()->subDays(3)->toDateString()]);
+
+    $this->actingAs($user)->get(route('academia.retencao.index', $academia))->assertOk()
+        ->assertSee('Davi Sumido')->assertSee('Sem vir há 20 dias')->assertSee('Eva Nunca')->assertSee('Ainda não veio desde a matrícula')
+        ->assertDontSee('Fabio Assiduo')->assertDontSee('Gil Novato');
+    $this->actingAs($user)->get(route('academia.painel.index', $academia))->assertSee('2 alunos ativos estão sem vir');
+});
+
+it('computes monthly recurring revenue from the cycle of each plan', function () {
+    [$academia, $user] = papelTela();
+    $m = matriculaTela($academia, ['preco_centavos' => 30000]);
+    semEscopoTela(fn () => $m->plano()->update(['ciclo' => 'trimestral']));
+    matriculaTela($academia, ['preco_centavos' => 10000]);
+
+    expect(app(Tenant::class)->executarSemEscopo(function () use ($academia) {
+        app(Tenant::class)->definir($academia->id);
+
+        return app(Retencao::class)->receitaRecorrente();
+    }))->toBe(10000 + 10000);
+});
+
+it('shows retention by cohort and peak hours, isolated per academy', function () {
+    [$academia, $user] = papelTela();
+    [$outra] = papelTela();
+    matriculaTela($academia, ['inicio' => now()->toDateString()]);
+    matriculaTela($outra, ['inicio' => now()->toDateString()]);
+
+    $this->actingAs($user)->get(route('academia.retencao.index', $academia))->assertSee('1 de 1 ativas (100%)')->assertSee('Quando o espaço enche');
+    $this->actingAs($user)->get(route('academia.retencao.index', $outra))->assertNotFound();
 });

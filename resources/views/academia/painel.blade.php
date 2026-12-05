@@ -4,6 +4,9 @@
         <x-layout.stack>
             @include('academia._nav', ['academia' => $academia, 'atual' => 'painel'])
             <h1>Painel</h1>
+            @if($emRisco > 0)
+                <x-ui.notice variant="warning">{{ $emRisco }} {{ $emRisco === 1 ? 'aluno ativo está' : 'alunos ativos estão' }} sem vir há duas semanas ou mais. <a href="{{ route('academia.retencao.index', $academia) }}">Ver quem são</a></x-ui.notice>
+            @endif
             @if($cobrancasEmAtraso > 0)
                 <x-ui.notice variant="warning">{{ $cobrancasEmAtraso }} {{ $cobrancasEmAtraso === 1 ? 'cobrança em atraso' : 'cobranças em atraso' }}, somando {{ Dinheiro::formatar($valorEmAtraso) }}. <a href="{{ route('academia.cobrancas.index', [$academia, 'situacao' => 'atraso']) }}">Ver cobranças</a></x-ui.notice>
             @endif
@@ -13,6 +16,8 @@
                 <x-ui.stat label="Entradas hoje" :value="$entradasHoje" />
                 <x-ui.stat label="Recebido no mês" :value="Dinheiro::formatar($recebidoNoMes)" />
                 <x-ui.stat label="Em atraso" :value="Dinheiro::formatar($valorEmAtraso)" :alert="$cobrancasEmAtraso > 0" />
+                <x-ui.stat label="Receita mensal recorrente" :value="Dinheiro::formatar($receitaRecorrente)" />
+                <x-ui.stat label="Alunos em risco" :value="$emRisco" :alert="$emRisco > 0" />
             </x-ui.stats>
 
             <x-layout.actions align="start">

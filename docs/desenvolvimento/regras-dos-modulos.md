@@ -28,3 +28,12 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Equipe e configurações (nome, CNPJ, cor) são do dono. Gestor recebe 403. O endereço (slug) não muda por aqui.
 - Gestor é adicionado por e-mail e precisa de conta ativa no Uwata (D3). Só gestor é removido; o dono não sai por essa tela.
 - O detalhe da matrícula mostra dados, todas as cobranças e as últimas 20 entradas.
+
+## Retenção (valor além da gestão)
+
+- Tela `Retenção` e dois números no painel. Tudo derivado de matrícula, frequência e cobrança; nada novo é gravado.
+- Aluno em risco: matrícula ativa sem entrada há 14 dias ou mais (`Retencao::DIAS_SEM_VIR`). Quem nunca veio conta a partir do início da matrícula, e quem começou há menos de 14 dias ainda não entra.
+- Receita mensal recorrente: preço de cada matrícula ativa dividido pelos meses do ciclo do plano.
+- Coorte: das matrículas iniciadas em cada um dos últimos 6 meses, quantas seguem ativas.
+- Horário de pico: entradas dos últimos 30 dias por dia da semana e período (manhã até 11h59, tarde até 17h59, noite).
+- Cruzar com o treino do Uwata (adesão, metas) fica de fora até a base legal da LGPD (#9).
