@@ -114,3 +114,28 @@ it('never exports or totals another academy’s charges', function () {
 it('formats compact money for chart labels', function () {
     expect(Dinheiro::compacto(85000))->toBe('R$ 850')->and(Dinheiro::compacto(160000))->toBe('R$ 1,6 mil')->and(Dinheiro::compacto(200000))->toBe('R$ 2 mil');
 });
+
+it('closes the day: totals by method, who registered, and navigation limited to today', function () {
+    [$academia, $dono, $m] = academiaFin('Carla Souza');
+    $c1 = cobFin($m, '2026-12-01', 10000, CobrancaStatus::Paga, '2026-12-14 09:30:00', FormaPagamento::Pix);
+    $c1->forceFill(['registrada_por' => $dono->id])->save();
+    cobFin($m, '2026-11-01', 5000, CobrancaStatus::Paga, '2026-12-14 17:00:00', FormaPagamento::Dinheiro);
+    cobFin($m, '2026-10-01', 7000, CobrancaStatus::Paga, '2026-12-13 10:00:00', FormaPagamento::Pix);
+
+    $tela = $this->actingAs($dono)->get(route('academia.caixa.index', [$academia, 'data' => '2026-12-14']))->assertOk();
+    $tela->assertSee('R$ 150,00')->assertSee('Pix')->assertSee('Dinheiro')->assertSee('Carla Souza')->assertSee('09:30')->assertSee($dono->name)->assertSee('R$ 220,00');
+    $tela->assertDontSee('R$ 70,00');
+
+    $this->actingAs($dono)->get(route('academia.caixa.index', [$academia, 'data' => '2099-01-01']))->assertOk()->assertSee('Nenhum pagamento neste dia');
+    $this->actingAs($dono)->get(route('academia.caixa.index', [$academia, 'data' => 'lixo']))->assertOk();
+    $this->actingAs($dono)->get(route('academia.caixa.index', [$academia, 'data' => '2026-02-31']))->assertOk();
+});
+
+it('keeps the cash screen inside the academy', function () {
+    [$a, $donoA] = academiaFin();
+    [$b, , $mB] = academiaFin('Aluno B');
+    cobFin($mB, '2026-12-01', 99900, CobrancaStatus::Paga, '2026-12-15 08:00:00', FormaPagamento::Pix);
+
+    $this->actingAs($donoA)->get(route('academia.caixa.index', $a))->assertOk()->assertDontSee('Aluno B')->assertDontSee('R$ 999,00');
+    $this->actingAs($donoA)->get(route('academia.caixa.index', $b))->assertNotFound();
+});

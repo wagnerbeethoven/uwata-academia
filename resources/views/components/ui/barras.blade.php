@@ -2,7 +2,7 @@
 {{-- Barras agrupadas por mês, desenhadas no servidor (SVG, sem JavaScript): "esperado" em tom claro e "recebido" em tom cheio.
      Cada linha: rotulo, esperado e recebido (centavos), atual. A tabela escondida repete os números para leitor de tela. --}}
 @php
-    $largura = 640; $altura = 240; $margemEsq = 56; $margemTopo = 24; $margemBase = 28;
+    $largura = 640; $altura = 240; $margemEsq = 76; $margemTopo = 24; $margemBase = 28;
     $maximo = max(1, ...array_map(fn ($l) => max($l['esperado'], $l['recebido']), $linhas));
     $passo = 10 ** max(0, strlen((string) intdiv($maximo, 100)) - 1) * 100;
     $topo = (int) (ceil($maximo / $passo) * $passo);
