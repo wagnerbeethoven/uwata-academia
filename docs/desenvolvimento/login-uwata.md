@@ -1,6 +1,6 @@
 # Login com Uwata e login local
 
-Desde a D23, dono, gestor e recepção entram com conta local (seção "Conta local de quem opera a academia", no fim). O login com Uwata descrito logo abaixo (D8) continua no código, sem botão na tela, para quando o aluno ou o professor entrar na Academia.
+Desde a D25 há uma tela de entrada só, `/entrar`, com o botão "Entrar com Uwata" (D8, abaixo) e o formulário de e-mail e senha locais (D23, no fim). Vale para dono, gestor, recepção e equipe do Uwata. A conta local é ligada ao Uwata pelo e-mail verificado na primeira entrada pelo Uwata, e o autenticador local, se ativo, é pedido também depois do Uwata.
 
 Decisão D8 (`uwata-negocio/academia/decisoes.md`). O Uwata é o provedor de identidade (OAuth 2, authorization code com PKCE S256); a academia é cliente confidencial. Contrato do lado do Uwata: `uwata-app/docs/desenvolvimento/oauth-provedor.md`.
 
@@ -41,9 +41,9 @@ O teste achou dois defeitos do lado do Uwata, já corrigidos na branch `feature/
 
 Aluno entrar pela academia (ver matrícula e frequência) chega com o M02 e o M04.
 
-## Login próprio da equipe do Uwata (D22)
+## Equipe do Uwata: plano B por senha (D22, D25)
 
-Quem administra as academias (super-admin) também pode entrar em `/admin/entrar`, com e-mail, senha e código do aplicativo autenticador. Dono, gestor e recepção entram pela conta local da D23 (`/entrar`).
+Quem administra as academias (super-admin) entra pela tela única, com o botão do Uwata ou com e-mail, senha e código do aplicativo autenticador. `/admin/entrar` só redireciona para `/entrar`. A entrada por senha é o plano B para quando o Uwata estiver fora do ar.
 
 Dar acesso a alguém da equipe, por SSH no servidor:
 
@@ -61,6 +61,8 @@ Regras de segurança do login: só entra quem é super-admin e tem senha e segun
 Decisão D23 (`uwata-negocio/academia/decisoes.md`). Dono, gestor e recepção entram em `/entrar` com e-mail e senha criados na própria Academia, sem conta no Uwata.
 
 ### Convite
+
+O convite também pode ser aceito com o Uwata (D25): o botão "Aceitar e entrar com Uwata" vincula a pessoa à academia sem criar senha, e ela entra pelo Uwata com o mesmo e-mail do convite.
 
 1. A equipe do Uwata cadastra a academia em `/admin/academias/nova` e informa o e-mail do dono. O sistema envia o convite.
 2. O dono abre o link do e-mail, escolhe o nome e uma senha de pelo menos 12 caracteres e já entra.

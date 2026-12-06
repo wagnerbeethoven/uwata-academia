@@ -9,7 +9,7 @@ use App\Support\Totp;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 
-/** Define a senha e o segundo fator de quem é da equipe, para entrar em /admin/entrar (D22). Roda no servidor, nunca pela web. */
+/** Define a senha e o segundo fator de quem é da equipe, para entrar por senha em /entrar, plano B do login com o Uwata (D22, D25). Roda no servidor, nunca pela web. */
 class DefinirAcessoDaEquipe extends Command
 {
     private const TAMANHO_MINIMO = 14;

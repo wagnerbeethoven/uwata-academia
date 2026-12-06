@@ -24,8 +24,7 @@ const PUBLIC_ROUTES = [
     'login.uwata.retorno' => 'retorno do login com o Uwata (valida state e code)',
     'convite.mostrar' => 'página do convite de equipe (token do e-mail; 404 se inválido, vencido ou usado)',
     'convite.aceitar' => 'aceite do convite: define a senha, token de uso único, limite de taxa',
-    'admin.entrar' => 'tela de entrada da equipe do Uwata (D22)',
-    'admin.entrar.store' => 'entrada da equipe: só super-admin com senha e segundo fator, mesma mensagem para qualquer falha, limite de tentativas',
+    'admin.entrar' => 'endereço antigo da entrada da equipe: só redireciona para a tela única (D25)',
     'webhooks.pagamento' => 'aviso do gateway de pagamento (credencial do driver, 404 sem driver configurado)',
 ];
 

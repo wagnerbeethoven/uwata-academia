@@ -23,5 +23,11 @@
             @endif
             <x-ui.button type="submit" action="login" size="lg" class="ac-auth__entrar">{{ $contaExistente ? 'Aceitar o convite' : 'Criar senha e entrar' }}</x-ui.button>
         </form>
+        <form method="post" action="{{ route('convite.aceitar', $token) }}" class="uwata-stack-form">
+            @csrf
+            <input type="hidden" name="via" value="uwata">
+            <p class="ac-auth__nota">Prefere não criar senha? Entre com a sua conta do Uwata (Google, Apple ou e-mail). Ela precisa usar {{ $convite->email }}.</p>
+            <x-ui.button type="submit" variant="secondary" size="lg" class="ac-auth__entrar">Aceitar e entrar com Uwata</x-ui.button>
+        </form>
     </div>
 </x-layouts.auth>

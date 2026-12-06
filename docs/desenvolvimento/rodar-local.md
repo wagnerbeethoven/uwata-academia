@@ -29,7 +29,7 @@ Sobe servidor (`php artisan serve`, porta 8000), fila e Vite. Os logs ficam em `
 
 Dono, gestor e recepção entram com conta local (D23), sem Uwata. Em desenvolvimento, deixe `MAIL_MAILER=log`: os e-mails de convite e de recuperação de senha caem em `storage/logs/laravel.log`, e o link está lá. O passo a passo completo está em [login-uwata.md](login-uwata.md). Resumo:
 
-1. Dê acesso de super-admin a você: `php artisan equipe:adicionar <email>` e depois `php artisan equipe:acesso <email>` (senha e chave do autenticador). A entrada da equipe é `/admin/entrar`.
+1. Dê acesso de super-admin a você: `php artisan equipe:adicionar <email>` e depois `php artisan equipe:acesso <email>` (senha e chave do autenticador). A entrada da equipe é `/entrar`, com a senha e o código do autenticador.
 2. Cadastre uma academia em `/admin/academias/nova` com o e-mail do dono. O convite sai no e-mail (ou no log).
 3. Abra o link do convite, crie a senha e ative o autenticador. O dono cai no painel da academia e convida gestor e recepção pela tela de Equipe.
 

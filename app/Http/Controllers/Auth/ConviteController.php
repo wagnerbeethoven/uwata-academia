@@ -32,6 +32,13 @@ class ConviteController extends Controller
         $convite = AceitarConvite::achar($token);
         abort_if($convite === null, 404);
 
+        // Aceitar com o Uwata (D25): sem senha aqui; o vínculo vem do e-mail verificado na entrada.
+        if ($request->input('via') === 'uwata') {
+            $aceitar->executar($convite, null, null, comUwata: true);
+
+            return to_route('login.uwata');
+        }
+
         $existente = AceitarConvite::contaExistente($convite) !== null;
         $dados = $existente ? [] : $request->validate([
             'name' => ['required', 'string', 'max:120'],

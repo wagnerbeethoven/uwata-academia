@@ -33,8 +33,8 @@ function entrarComSenha($teste, string $senha = 'senha-bem-longa-1')
     return $teste->post(route('login.store'), ['email' => 'pessoa@exemplo.com', 'password' => $senha]);
 }
 
-it('shows the login form without the Uwata button', function () {
-    $this->get(route('login'))->assertOk()->assertSee('Esqueci a senha')->assertDontSee('Entrar com Uwata');
+it('shows the login form with the Uwata button and the password form', function () {
+    $this->get(route('login'))->assertOk()->assertSee('Esqueci a senha')->assertSee('Entrar com Uwata');
 });
 
 it('logs a receptionist in with the local password and lands on the attendance screen', function () {

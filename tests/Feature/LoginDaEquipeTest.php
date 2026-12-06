@@ -11,7 +11,8 @@ use Illuminate\Testing\TestResponse;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    RateLimiter::clear('admin-login:equipe@exemplo.com|127.0.0.1');
+    RateLimiter::clear('login:equipe@exemplo.com|127.0.0.1');
+    RateLimiter::clear('login-codigo:1|127.0.0.1');
     $this->segredo = Totp::novoSegredo();
     $this->equipe = User::factory()->create([
         'email' => 'equipe@exemplo.com',
@@ -23,58 +24,61 @@ beforeEach(function () {
 
 function entrarComoEquipe($test, array $troca = []): TestResponse
 {
-    return $test->post(route('admin.entrar.store'), array_merge([
+    return $test->post(route('login.store'), array_merge([
         'email' => 'equipe@exemplo.com',
         'password' => 'uma-senha-bem-longa-123',
-        'codigo' => Totp::codigo($test->segredo),
     ], $troca));
 }
 
-it('shows the team login page to guests', function () {
-    $this->get(route('admin.entrar'))->assertOk()->assertSee('Entrada da equipe')->assertSee('Código do autenticador');
+it('shows one login screen with the Uwata button and no separate team link', function () {
+    $this->get(route('login'))->assertOk()->assertSee(route('login.uwata'), false)->assertDontSee('Sou da equipe do Uwata');
 });
 
-it('links the team login from the main login and back', function () {
-    $this->get(route('login'))->assertSee(route('admin.entrar'), false);
-    $this->get(route('admin.entrar'))->assertSee(route('login'), false);
+it('redirects the old team address to the single login', function () {
+    $this->get('/admin/entrar')->assertRedirect('/entrar');
 });
 
-it('lets the team in with password and code, and opens the admin panel', function () {
-    entrarComoEquipe($this)->assertRedirect(route('admin.academias.index'));
+it('lets the team in with password and then the code, and opens the admin panel', function () {
+    entrarComoEquipe($this)->assertRedirect(route('login.codigo'));
+    $this->assertGuest();
+
+    $this->post(route('login.codigo.store'), ['codigo' => Totp::codigo($this->segredo)])->assertRedirect(route('admin.academias.index'));
 
     $this->assertAuthenticatedAs($this->equipe);
     $this->get(route('admin.academias.index'))->assertOk();
 });
 
-it('refuses a wrong password, a wrong code and an unknown e-mail with the same message', function () {
-    foreach ([['password' => 'errada-errada-errada'], ['codigo' => '000000'], ['email' => 'ninguem@exemplo.com']] as $troca) {
-        entrarComoEquipe($this, $troca)->assertSessionHasErrors(['email' => 'Dados de acesso inválidos.']);
+it('refuses a wrong password and an unknown e-mail with the same message', function () {
+    foreach ([['password' => 'errada-errada-errada'], ['email' => 'ninguem@exemplo.com']] as $troca) {
+        entrarComoEquipe($this, $troca)->assertSessionHasErrors(['email' => 'E-mail ou senha incorretos.']);
         $this->assertGuest();
     }
 });
 
-it('refuses someone who is not on the team even with the right password', function () {
-    $this->equipe->forceFill(['is_super_admin' => false])->save();
+it('refuses a wrong code', function () {
+    entrarComoEquipe($this);
 
-    entrarComoEquipe($this)->assertSessionHasErrors('email');
+    $this->post(route('login.codigo.store'), ['codigo' => '000000'])->assertSessionHasErrors('codigo');
     $this->assertGuest();
 });
 
-it('refuses an account without a second factor', function () {
+it('refuses a team account without a second factor, even with the right password', function () {
     $this->equipe->forceFill(['two_factor_secret' => null])->save();
 
-    entrarComoEquipe($this, ['codigo' => '123456'])->assertSessionHasErrors('email');
+    entrarComoEquipe($this)->assertSessionHasErrors('email');
     $this->assertGuest();
 });
 
 it('does not accept the same code twice', function () {
     $codigo = Totp::codigo($this->segredo);
 
-    entrarComoEquipe($this, ['codigo' => $codigo])->assertRedirect(route('admin.academias.index'));
+    entrarComoEquipe($this);
+    $this->post(route('login.codigo.store'), ['codigo' => $codigo])->assertRedirect(route('admin.academias.index'));
     auth()->logout();
     $this->flushSession();
 
-    entrarComoEquipe($this, ['codigo' => $codigo])->assertSessionHasErrors('email');
+    entrarComoEquipe($this);
+    $this->post(route('login.codigo.store'), ['codigo' => $codigo])->assertSessionHasErrors('codigo');
     $this->assertGuest();
 });
 

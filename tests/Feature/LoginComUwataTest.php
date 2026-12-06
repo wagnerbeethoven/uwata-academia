@@ -3,6 +3,7 @@
 use App\Integrations\Uwata\UwataOAuth;
 use App\Models\Academia;
 use App\Models\User;
+use App\Support\Totp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -52,7 +53,7 @@ it('derives the challenge from the verifier as the RFC 7636 example', function (
 });
 
 it('logs in a staff member and sends the verifier, not the secret, in the URL', function () {
-    $equipe = User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
+    $equipe = User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata();
 
@@ -66,7 +67,7 @@ it('logs in a staff member and sends the verifier, not the secret, in the URL', 
 });
 
 it('logs in an academia member and sends them to their academia', function () {
-    $dono = User::factory()->create(['uwata_user_id' => 901, 'password' => null]);
+    $dono = User::factory()->semSegundoFator()->create(['uwata_user_id' => 901, 'password' => null]);
     $academia = Academia::factory()->create();
     $academia->usuarios()->attach($dono->id, ['papel' => 'dono']);
     [$state] = iniciarLogin($this);
@@ -88,7 +89,7 @@ it('refuses a wrong or missing state and never calls the Uwata', function () {
 });
 
 it('uses the state only once', function () {
-    User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
+    User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata();
 
@@ -99,7 +100,7 @@ it('uses the state only once', function () {
 });
 
 it('refuses when the Uwata rejects the code', function () {
-    User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
+    User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata(tokenStatus: 400);
 
@@ -108,7 +109,7 @@ it('refuses when the Uwata rejects the code', function () {
 });
 
 it('refuses an Uwata account with an unverified e-mail', function () {
-    User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
+    User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata(verificado: false);
 
@@ -127,7 +128,7 @@ it('does not create an account for someone with no access', function () {
 });
 
 it('does not log in a known user who has no academia and is not staff', function () {
-    User::factory()->create(['uwata_user_id' => 902, 'password' => null]);
+    User::factory()->semSegundoFator()->create(['uwata_user_id' => 902, 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata(id: 902);
 
@@ -136,7 +137,7 @@ it('does not log in a known user who has no academia and is not staff', function
 });
 
 it('shows a friendly error and leaks nothing when the Uwata is down', function () {
-    User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
+    User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'password' => null]);
     [$state] = iniciarLogin($this);
     Http::fake(['uwata.test/*' => Http::response('boom', 500)]);
 
@@ -162,16 +163,53 @@ it('does not start the login when the OAuth client is not configured', function 
 });
 
 it('logs out and invalidates the session', function () {
-    $this->actingAs(User::factory()->create(['password' => null]))->post(route('logout'))->assertRedirect(route('home'));
+    $this->actingAs(User::factory()->semSegundoFator()->create(['password' => null]))->post(route('logout'))->assertRedirect(route('home'));
     $this->assertGuest();
 });
 
 it('updates the name and e-mail from the Uwata on login', function () {
-    $equipe = User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'name' => 'Antigo', 'email' => 'antigo@x.co', 'password' => null]);
+    $equipe = User::factory()->semSegundoFator()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'name' => 'Antigo', 'email' => 'antigo@x.co', 'password' => null]);
     [$state] = iniciarLogin($this);
     fakeUwata();
 
     $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']));
 
     expect($equipe->fresh()->only(['name', 'email']))->toBe(['name' => 'Equipe Uwata', 'email' => 'equipe@uwata.test']);
+});
+
+it('links a local account with the same verified e-mail on the first Uwata login (D25)', function () {
+    $dono = User::factory()->semSegundoFator()->create(['email' => 'equipe@uwata.test', 'password' => 'senha-local-1234', 'uwata_user_id' => null]);
+    $academia = Academia::factory()->create();
+    $academia->usuarios()->attach($dono->id, ['papel' => 'dono']);
+    [$state] = iniciarLogin($this);
+    fakeUwata(id: 905);
+
+    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('academia.painel.index', $academia));
+
+    expect($dono->fresh()->uwata_user_id)->toBe(905);
+    $this->assertAuthenticatedAs($dono);
+});
+
+it('does not take over a local account already linked to another Uwata identity', function () {
+    $dono = User::factory()->semSegundoFator()->create(['email' => 'equipe@uwata.test', 'uwata_user_id' => 12]);
+    Academia::factory()->create()->usuarios()->attach($dono->id, ['papel' => 'dono']);
+    [$state] = iniciarLogin($this);
+    fakeUwata(id: 905);
+
+    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('login'));
+
+    expect($dono->fresh()->uwata_user_id)->toBe(12);
+    $this->assertGuest();
+});
+
+it('still asks for the local authenticator code after the Uwata login', function () {
+    $equipe = User::factory()->create(['is_super_admin' => true, 'uwata_user_id' => 900, 'two_factor_secret' => Totp::novoSegredo()]);
+    [$state] = iniciarLogin($this);
+    fakeUwata();
+
+    $this->get(route('login.uwata.retorno', ['state' => $state, 'code' => 'c']))->assertRedirect(route('login.codigo'));
+    $this->assertGuest();
+
+    $this->post(route('login.codigo.store'), ['codigo' => Totp::codigo($equipe->two_factor_secret)])->assertRedirect(route('admin.academias.index'));
+    $this->assertAuthenticatedAs($equipe);
 });

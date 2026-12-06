@@ -103,3 +103,15 @@ it('sets a password for a person who exists without one (created from the Uwata)
         ->and(password_verify('senha-bem-longa-1', (string) $existente->fresh()->password))->toBeTrue()
         ->and($academia->usuarios()->whereKey($existente->id)->exists())->toBeTrue();
 });
+
+it('accepts the invite without a password so the person enters with the Uwata (D25)', function () {
+    [$academia, $token] = convidar();
+
+    $this->post(route('convite.aceitar', $token), ['via' => 'uwata'])->assertRedirect(route('login.uwata'));
+
+    $usuario = User::query()->where('email', 'rita@exemplo.com')->firstOrFail();
+    expect($usuario->password)->toBeNull()
+        ->and($academia->usuarios()->whereKey($usuario->id)->first()->pivot->papel)->toBe('recepcao');
+    $this->assertGuest();
+    $this->get(route('convite.mostrar', $token))->assertNotFound();
+});

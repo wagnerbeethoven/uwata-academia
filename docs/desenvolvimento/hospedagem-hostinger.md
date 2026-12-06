@@ -155,7 +155,7 @@ Depois de qualquer mudança no `.env`, rode `php artisan config:cache` de novo.
 
 1. Abra `https://<domínio>/`: a landing deve abrir, com a foto sorteada e sem erro no console.
 2. Dê acesso de super-admin a quem opera, sem precisar do Uwata: `php artisan equipe:adicionar <email> --nome="<nome>"` e `php artisan equipe:acesso <email> --gerar`. O segundo comando mostra uma única vez a senha provisória e a chave do autenticador (sem perguntar nada, serve para rodar sem terminal interativo). Cadastre a chave no aplicativo autenticador, entre e troque a senha por `/esqueci-senha`, que mantém o autenticador. Sem `--nome`, `equipe:adicionar` procura a conta no Uwata.
-3. Entre por `/admin/entrar` e cadastre a primeira academia em `/admin/academias`. O dono recebe o convite por e-mail e cria a própria senha. Antes, confirme que o e-mail sai: peça um "Esqueci a senha" em `/esqueci-senha` com o seu e-mail.
+3. Entre por `/entrar` (e-mail, senha e código do autenticador) e cadastre a primeira academia em `/admin/academias`. O dono recebe o convite por e-mail e cria a própria senha. Antes, confirme que o e-mail sai: peça um "Esqueci a senha" em `/esqueci-senha` com o seu e-mail.
 4. Se a academia usar cobrança: `php artisan academia:carteira <slug> <walletId>` com o `walletId` da subconta no Asaas.
 
 ## 9. Webhook de pagamento, fila e agendamentos

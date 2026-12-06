@@ -19,7 +19,6 @@ use App\Http\Controllers\Academia\RelatorioController;
 use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Admin\AcademiaController;
-use App\Http\Controllers\Auth\AdminLoginController;
 use App\Http\Controllers\Auth\ConviteController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RedefinirSenhaController;
@@ -47,7 +46,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/redefinir-senha', [RedefinirSenhaController::class, 'salvar'])->middleware('throttle:10,1')->name('senha.salvar');
 });
 
-// Login com Uwata (OAuth 2 com PKCE, D8): mantido no código, sem botão na tela desde a D23.
+// Login com Uwata (OAuth 2 com PKCE, D8): botão na tela única de entrada (D25).
 Route::get('/entrar/uwata', [UwataLoginController::class, 'redirect'])->name('login.uwata');
 Route::get('/entrar/uwata/retorno', [UwataLoginController::class, 'callback'])->name('login.uwata.retorno');
 Route::post('/sair', [UwataLoginController::class, 'logout'])->middleware('auth')->name('logout');
@@ -61,11 +60,8 @@ Route::middleware('throttle:30,1')->group(function () {
     Route::post('/convite/{token}', [ConviteController::class, 'aceitar'])->name('convite.aceitar');
 });
 
-// Login próprio da equipe do Uwata (D22): senha e segundo fator. Os demais usuários entram só pelo Uwata (D8).
-Route::middleware('guest')->group(function () {
-    Route::get('/admin/entrar', [AdminLoginController::class, 'create'])->name('admin.entrar');
-    Route::post('/admin/entrar', [AdminLoginController::class, 'store'])->middleware('throttle:20,1')->name('admin.entrar.store');
-});
+// Entrada única (D25): a equipe do Uwata usa o mesmo /entrar. O endereço antigo só redireciona.
+Route::redirect('/admin/entrar', '/entrar')->name('admin.entrar');
 
 // Painel interno da equipe do Uwata (D7). Quem não é super-admin recebe 404.
 Route::middleware(['auth', 'super-admin', '2fa'])->prefix('admin')->name('admin.')->group(function () {

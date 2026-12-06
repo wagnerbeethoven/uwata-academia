@@ -17,14 +17,14 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
- * Entrada de quem trabalha na academia (D23): e-mail e senha locais; com autenticador ativo, pede o código em seguida.
+ * Entrada única (D25) de quem trabalha na academia e da equipe do Uwata: e-mail e senha locais (o botão do Uwata fica na mesma tela); com autenticador ativo, pede o código em seguida.
  * Qualquer falha da senha dá a mesma mensagem, para não revelar se o e-mail existe.
  */
 class LoginController extends Controller
 {
     private const MAX_TENTATIVAS = 5;
 
-    private const SESSAO_PENDENTE = 'login_segundo_fator';
+    public const SESSAO_PENDENTE = 'login_segundo_fator';
 
     public function create(): View
     {
@@ -56,7 +56,7 @@ class LoginController extends Controller
             return to_route('login.codigo');
         }
 
-        // A equipe do Uwata só entra com o segundo fator definido pelo servidor (D22).
+        // A equipe do Uwata só entra por senha com o segundo fator definido pelo servidor (D22).
         if ($usuario->is_super_admin) {
             RateLimiter::hit($chave, 300);
 
