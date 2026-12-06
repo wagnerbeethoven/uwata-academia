@@ -14,6 +14,8 @@ Decisão D8 (`uwata-negocio/academia/decisoes.md`). O Uwata é o provedor de ide
 
 ## Configuração
 
+Para ligar em produção, siga o roteiro em [login-uwata-producao.md](login-uwata-producao.md).
+
 ```
 UWATA_API_URL=https://uwata.exemplo.com.br
 UWATA_OAUTH_CLIENT_ID=
