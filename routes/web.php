@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Academia\AlunoController;
+use App\Http\Controllers\Academia\AtividadeController;
 use App\Http\Controllers\Academia\CaixaController;
 use App\Http\Controllers\Academia\CobrancaController;
 use App\Http\Controllers\Academia\ConfiguracaoController;
@@ -90,6 +91,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::get('alunos/{aluno}', [AlunoController::class, 'show'])->whereNumber('aluno')->name('alunos.show');
     Route::get('retencao', [RetencaoController::class, 'index'])->name('retencao.index');
     Route::get('relatorios', [RelatorioController::class, 'index'])->name('relatorios.index');
+    Route::get('atividade', [AtividadeController::class, 'index'])->name('atividade.index');
     Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
     Route::delete('equipe/convites/{convite}', [EquipeController::class, 'cancelarConvite'])->whereNumber('convite')->name('equipe.convites.destroy');

@@ -5,7 +5,7 @@
     $grupos = [
         'Dia a dia' => ['painel' => 'Painel', 'alunos' => 'Alunos', 'matriculas' => 'Matrículas', 'presencas' => 'Frequência'],
         'Financeiro' => ['cobrancas' => 'Cobranças', 'caixa' => 'Caixa', 'planos' => 'Planos', 'relatorios' => 'Relatórios', 'retencao' => 'Retenção'],
-        'Gestão' => ['professores' => 'Professores', 'servicos' => 'Serviços', 'filiais' => 'Filiais', 'equipe' => 'Equipe'],
+        'Gestão' => ['professores' => 'Professores', 'servicos' => 'Serviços', 'filiais' => 'Filiais', 'equipe' => 'Equipe', 'atividade' => 'Atividade'],
     ];
     $atual = $academia ? (string) str(request()->route()->getName())->after('academia.')->before('.') : null;
     $podeConfigurar = $academia && auth()->user()?->can('configurar', $academia);
@@ -27,7 +27,7 @@
         <a href="#main-content" class="uwata-skip-link">Ir para o conteúdo</a>
         @if($academia)
             @php
-                $icones = ['painel' => 'home', 'alunos' => 'users', 'matriculas' => 'matriculas', 'presencas' => 'presencas', 'cobrancas' => 'cobrancas', 'caixa' => 'caixa', 'planos' => 'planos', 'relatorios' => 'relatorios', 'retencao' => 'retencao', 'professores' => 'professores', 'servicos' => 'servicos', 'filiais' => 'filiais', 'equipe' => 'equipe'];
+                $icones = ['painel' => 'home', 'alunos' => 'users', 'matriculas' => 'matriculas', 'presencas' => 'presencas', 'cobrancas' => 'cobrancas', 'caixa' => 'caixa', 'planos' => 'planos', 'relatorios' => 'relatorios', 'retencao' => 'retencao', 'professores' => 'professores', 'servicos' => 'servicos', 'filiais' => 'filiais', 'equipe' => 'equipe', 'atividade' => 'atividade'];
                 $usuario = auth()->user();
                 $iniciais = collect(explode(' ', (string) $usuario?->name))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
             @endphp
