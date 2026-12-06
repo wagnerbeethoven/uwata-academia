@@ -25,6 +25,7 @@
                                     <summary aria-label="Ações de {{ $plano->nome }}">Ações</summary>
                                     <div class="ac-more__menu">
                                         <a href="{{ route('academia.planos.edit', [$academia, $plano]) }}">Editar</a>
+                                        <a href="{{ route('academia.planos.reajuste.edit', [$academia, $plano]) }}">Reajustar preço</a>
                                         <form method="post" action="{{ route('academia.planos.alternar', [$academia, $plano]) }}">@csrf<button type="submit">{{ $ativo ? 'Arquivar' : 'Reativar' }}</button></form>
                                     </div>
                                 </details>

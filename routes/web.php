@@ -14,6 +14,7 @@ use App\Http\Controllers\Academia\PainelController;
 use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Academia\PresencaController;
 use App\Http\Controllers\Academia\ProfessorController;
+use App\Http\Controllers\Academia\ReajusteDePlanoController;
 use App\Http\Controllers\Academia\RelatorioController;
 use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
@@ -113,6 +114,8 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::post('planos', [PlanoController::class, 'store'])->name('planos.store');
     Route::get('planos/{plano}', [PlanoController::class, 'edit'])->whereNumber('plano')->name('planos.edit');
     Route::put('planos/{plano}', [PlanoController::class, 'update'])->whereNumber('plano')->name('planos.update');
+    Route::get('planos/{plano}/reajuste', [ReajusteDePlanoController::class, 'edit'])->whereNumber('plano')->name('planos.reajuste.edit');
+    Route::put('planos/{plano}/reajuste', [ReajusteDePlanoController::class, 'update'])->whereNumber('plano')->name('planos.reajuste.update');
     Route::post('planos/{plano}/alternar', [PlanoController::class, 'alternar'])->whereNumber('plano')->name('planos.alternar');
 
     Route::get('servicos', [ServicoController::class, 'index'])->name('servicos.index');

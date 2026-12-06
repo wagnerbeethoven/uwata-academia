@@ -70,3 +70,12 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 ## Lembrete antes do vencimento (#19)
 
 - Em Cobranças, mensalidade pendente que vence em até 3 dias ganha "Lembrar no WhatsApp", com texto amigável (`MensagemDeContato::lembrete`). Cobrança em atraso continua com "Cobrar no WhatsApp"; cobrança distante não mostra link. Só aparece com telefone válido.
+
+## Reajuste de preço por plano (#25, D14)
+
+- Em Planos, "Reajustar preço" (dono e gestor, policy `PlanoPolicy::update`). O percentual vai de -50 a 100, com até duas casas (`5`, `4,5`, `-3,25`); zero e valores fora do limite são recusados.
+- A tela mostra a prévia antes de gravar: quantas matrículas, quanto elas somam hoje, quanto passam a somar e a diferença por mês. A prévia não altera nada.
+- Ao aplicar, cada matrícula pendente, ativa ou suspensa do plano recebe o percentual sobre o próprio preço, arredondado ao centavo (`ReajustarPlano::reajustar`, conta em inteiros). Matrícula com desconto mantém a proporção. Canceladas e encerradas ficam como estão.
+- Vale a partir das próximas cobranças: cobrança já emitida e contrato já gerado nunca mudam. A caixa "Aplicar também ao preço do plano" (marcada por padrão) ajusta o preço para matrículas novas.
+- Tudo roda em uma transação e grava `plano.reajustado` na auditoria, com percentual, quantidade de matrículas e se o plano foi atualizado. A tela de Atividade mostra "Preço de plano reajustado".
+- Fica para depois: reajuste por grupo (data da matrícula, filial, horário), vigência agendada e aviso ao aluno antes de a cobrança subir.
