@@ -2,6 +2,7 @@
 
 use App\Enums\ContratoStatus;
 use App\Enums\FormaDeAceite;
+use App\Mail\ContratoPorEmail;
 use App\Models\Academia;
 use App\Models\AuditoriaEvento;
 use App\Models\Contrato;
@@ -16,6 +17,7 @@ use App\Support\Tenancy\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
 
@@ -183,4 +185,53 @@ it('shows the contract section on the matricula screen', function () {
     salvarModeloPadrao($academia, $dono);
     $this->post(route('academia.matriculas.contrato', [$academia, $matricula]));
     $this->get(route('academia.matriculas.show', [$academia, $matricula]))->assertOk()->assertSee('Aguardando assinatura')->assertSee('Abrir e imprimir');
+});
+
+it('sends the contract by e-mail with the code, and records who sent it', function () {
+    Mail::fake();
+    [$academia, $dono, $matricula] = cenarioDeContrato();
+    salvarModeloPadrao($academia, $dono);
+    $contrato = comTenant($academia, fn () => app(GerirContrato::class)->gerar(null, $matricula));
+    app(Tenant::class)->executarSemEscopo(fn () => $matricula->update(['email' => 'bia@exemplo.com']));
+
+    $this->actingAs($dono)->post(route('academia.contratos.enviar', [$academia, $contrato]))
+        ->assertRedirect(route('academia.contratos.show', [$academia, $contrato]))->assertSessionHas('status');
+
+    Mail::assertSent(ContratoPorEmail::class, fn (ContratoPorEmail $m) => $m->hasTo('bia@exemplo.com')
+        && str_contains($m->render(), $contrato->codigo()) && str_contains($m->render(), 'aguarda a sua assinatura'));
+    expect($contrato->fresh()->enviado_em)->not->toBeNull()
+        ->and(app(Tenant::class)->executarSemEscopo(fn () => AuditoriaEvento::query()->where('acao', 'contrato.enviado')->count()))->toBe(1);
+});
+
+it('refuses to send a contract when the matricula has no e-mail', function () {
+    Mail::fake();
+    [$academia, $dono, $matricula] = cenarioDeContrato();
+    salvarModeloPadrao($academia, $dono);
+    $contrato = comTenant($academia, fn () => app(GerirContrato::class)->gerar(null, $matricula));
+
+    $this->actingAs($dono)->post(route('academia.contratos.enviar', [$academia, $contrato]))->assertSessionHasErrors('contrato');
+
+    Mail::assertNothingSent();
+    expect($contrato->fresh()->enviado_em)->toBeNull();
+});
+
+it('does not send the contract of another academia', function () {
+    Mail::fake();
+    [$academia, $dono, $matricula] = cenarioDeContrato();
+    [, , $outraMatricula] = cenarioDeContrato();
+    $outra = app(Tenant::class)->executarSemEscopo(fn () => $outraMatricula->academia);
+    salvarModeloPadrao($outra, User::factory()->create());
+    $alheio = comTenant($outra, fn () => app(GerirContrato::class)->gerar(null, $outraMatricula));
+
+    $this->actingAs($dono)->post(route('academia.contratos.enviar', [$academia, $alheio]))->assertNotFound();
+    Mail::assertNothingSent();
+});
+
+it('saves the student e-mail with the contact and validates it', function () {
+    [$academia, $dono, $matricula] = cenarioDeContrato();
+
+    $this->actingAs($dono)->put(route('academia.matriculas.contato', [$academia, $matricula]), ['telefone' => '', 'email' => 'Bia@Exemplo.com'])->assertRedirect();
+    expect(app(Tenant::class)->executarSemEscopo(fn () => $matricula->fresh()->email))->toBe('bia@exemplo.com');
+
+    $this->put(route('academia.matriculas.contato', [$academia, $matricula]), ['email' => 'nao-e-email'])->assertSessionHasErrors('email');
 });

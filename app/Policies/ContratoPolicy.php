@@ -23,6 +23,12 @@ class ContratoPolicy
         return $this->opera($user);
     }
 
+    /** Mandar o contrato por e-mail é atendimento: qualquer membro da equipe. */
+    public function enviar(User $user, Contrato $contrato): bool
+    {
+        return $this->opera($user, $contrato->academia_id);
+    }
+
     public function aceitar(User $user, Contrato $contrato): bool
     {
         return $this->opera($user, $contrato->academia_id);

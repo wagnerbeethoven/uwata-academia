@@ -80,9 +80,15 @@ class MatriculaController extends Controller
     public function contato(Request $request, Academia $academia, Matricula $matricula): RedirectResponse
     {
         Gate::authorize('contato', $matricula);
-        $dados = $request->validate(['telefone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+()\s-]{8,20}$/']]);
+        $dados = $request->validate([
+            'telefone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9+()\s-]{8,20}$/'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
+        ]);
 
         $matricula->update(['telefone' => Whatsapp::normalizar($dados['telefone'] ?? null)]);
+        if ($request->has('email')) {
+            $matricula->update(['email' => filled($dados['email'] ?? null) ? mb_strtolower($dados['email']) : null]);
+        }
         Auditoria::registrar($request->user(), 'matricula.contato_atualizado', $matricula);
 
         return to_route('academia.matriculas.show', [$academia, $matricula])->with('status', 'Contato atualizado.');

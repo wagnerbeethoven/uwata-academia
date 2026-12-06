@@ -54,6 +54,7 @@ final class GerirMatricula
                     'uwata_user_id' => $aluno->id,
                     'aluno_nome' => $aluno->name,
                     'telefone' => Whatsapp::normalizar($dados['telefone'] ?? null),
+                    'email' => $aluno->email,
                     'status' => MatriculaStatus::Ativa,
                     'inicio' => $inicio->toDateString(),
                     'fim' => $inicio->copy()->addMonthsNoOverflow($plano->ciclo->meses())->toDateString(),

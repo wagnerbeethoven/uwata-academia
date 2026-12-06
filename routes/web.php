@@ -143,6 +143,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::get('matriculas/{matricula}', [MatriculaController::class, 'show'])->whereNumber('matricula')->name('matriculas.show');
     Route::post('matriculas/{matricula}/contrato', [ContratoController::class, 'gerar'])->whereNumber('matricula')->name('matriculas.contrato');
     Route::get('contratos/{contrato}', [ContratoController::class, 'show'])->whereNumber('contrato')->name('contratos.show');
+    Route::post('contratos/{contrato}/enviar', [ContratoController::class, 'enviar'])->middleware('throttle:10,1')->whereNumber('contrato')->name('contratos.enviar');
     Route::post('contratos/{contrato}/assinar', [ContratoController::class, 'assinar'])->whereNumber('contrato')->name('contratos.assinar');
     Route::put('matriculas/{matricula}/contato', [MatriculaController::class, 'contato'])->whereNumber('matricula')->name('matriculas.contato');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');

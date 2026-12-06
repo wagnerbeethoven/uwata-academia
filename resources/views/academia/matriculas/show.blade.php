@@ -22,12 +22,17 @@
                     <x-ui.detail label="Início">{{ $matricula->inicio->format('d/m/Y') }}</x-ui.detail>
                     <x-ui.detail label="Fim">{{ $matricula->fim?->format('d/m/Y') ?? 'Sem data final' }}</x-ui.detail>
                     <x-ui.detail label="WhatsApp">{{ \App\Support\Whatsapp::formatar($matricula->telefone) ?? 'Não informado' }}</x-ui.detail>
+                    <x-ui.detail label="E-mail do aluno">{{ $matricula->email ?? 'Não informado' }}</x-ui.detail>
                 </x-ui.detail-list>
                 <form method="post" action="{{ route('academia.matriculas.contato', [$academia, $matricula]) }}" class="uwata-stack-form">
                     @csrf @method('PUT')
                     <label for="telefone">Atualizar o WhatsApp do aluno
                         <input id="telefone" name="telefone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="(11) 91234-5678" value="{{ old('telefone') }}" @error('telefone') aria-invalid="true" @enderror>
                         @error('telefone')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                    </label>
+                    <label for="email">Atualizar o e-mail do aluno
+                        <input id="email" name="email" type="email" maxlength="255" autocomplete="off" placeholder="aluno@exemplo.com" value="{{ old('email', $matricula->email) }}" @error('email') aria-invalid="true" @enderror>
+                        @error('email')<p class="uwata-field-error">{{ $message }}</p>@enderror
                     </label>
                     <x-layout.actions align="start"><x-ui.button type="submit" variant="secondary" action="save">Salvar contato</x-ui.button></x-layout.actions>
                 </form>

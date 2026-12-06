@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Enums\ContratoStatus;
 use App\Enums\FormaDeAceite;
+use App\Mail\ContratoPorEmail;
 use App\Models\Contrato;
 use App\Models\Matricula;
 use App\Models\ModeloDeContrato;
@@ -13,6 +14,7 @@ use App\Models\User;
 use App\Support\ContratoPadrao;
 use App\Support\Dinheiro;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -96,6 +98,22 @@ final class GerirContrato
         Auditoria::registrar($ator, 'contrato.assinado', $contrato, ['forma' => $forma->value]);
 
         return $contrato;
+    }
+
+    /** Manda o contrato ao e-mail guardado na matrícula. Sem e-mail, avisa em vez de falhar calado. */
+    public function enviarPorEmail(User $ator, Contrato $contrato): void
+    {
+        $matricula = $contrato->matricula()->firstOrFail();
+        if (! filled($matricula->email)) {
+            throw ValidationException::withMessages(['contrato' => 'Esta matrícula não tem e-mail do aluno. Informe o e-mail na matrícula e envie de novo.']);
+        }
+        if (! $contrato->integro()) {
+            throw ValidationException::withMessages(['contrato' => 'O texto deste contrato não confere com o código gravado. Chame o suporte antes de enviar.']);
+        }
+
+        Mail::to((string) $matricula->email)->send(new ContratoPorEmail($contrato->loadMissing('academia')));
+        $contrato->update(['enviado_em' => now()]);
+        Auditoria::registrar($ator, 'contrato.enviado', $contrato);
     }
 
     /** Troca {{variavel}} pelos dados da matrícula. O que não é variável conhecida fica como está. */

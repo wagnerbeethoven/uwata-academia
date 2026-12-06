@@ -27,7 +27,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $inicio
  * @property Carbon|null $fim
  */
-#[Fillable(['academia_id', 'filial_id', 'plano_id', 'uwata_user_id', 'aluno_nome', 'telefone', 'status', 'inicio', 'fim', 'suspensa_em', 'preco_centavos', 'cpf_cnpj', 'gateway_cliente_id'])]
+#[Fillable(['academia_id', 'filial_id', 'plano_id', 'uwata_user_id', 'aluno_nome', 'telefone', 'email', 'status', 'inicio', 'fim', 'suspensa_em', 'preco_centavos', 'cpf_cnpj', 'gateway_cliente_id'])]
 class Matricula extends Model
 {
     /** @use HasFactory<MatriculaFactory> */
@@ -46,6 +46,7 @@ class Matricula extends Model
             'uwata_user_id' => 'integer',
             'cpf_cnpj' => 'encrypted',
             'telefone' => 'encrypted',
+            'email' => 'encrypted',
         ];
     }
 

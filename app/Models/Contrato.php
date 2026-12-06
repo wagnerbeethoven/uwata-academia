@@ -21,16 +21,17 @@ use Illuminate\Support\Carbon;
  * @property string $hash
  * @property ContratoStatus $status
  * @property Carbon|null $assinado_em
+ * @property Carbon|null $enviado_em
  * @property FormaDeAceite|null $forma_aceite
  */
-#[Fillable(['academia_id', 'matricula_id', 'modelo_id', 'versao_modelo', 'titulo', 'corpo', 'hash', 'status', 'assinado_em', 'forma_aceite', 'registrado_por'])]
+#[Fillable(['academia_id', 'matricula_id', 'modelo_id', 'versao_modelo', 'titulo', 'corpo', 'hash', 'status', 'assinado_em', 'forma_aceite', 'registrado_por', 'enviado_em'])]
 class Contrato extends Model
 {
     use PertenceAAcademia;
 
     protected function casts(): array
     {
-        return ['status' => ContratoStatus::class, 'forma_aceite' => FormaDeAceite::class, 'assinado_em' => 'datetime', 'versao_modelo' => 'integer'];
+        return ['status' => ContratoStatus::class, 'forma_aceite' => FormaDeAceite::class, 'assinado_em' => 'datetime', 'enviado_em' => 'datetime', 'versao_modelo' => 'integer'];
     }
 
     /** O que entra no hash: título e texto, nessa ordem. Mudar isto invalida todo contrato já gravado. */

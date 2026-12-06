@@ -38,6 +38,15 @@ class ContratoController extends Controller
         return to_route('academia.contratos.show', [$academia, $contrato]);
     }
 
+    public function enviar(Request $request, Academia $academia, Contrato $contrato, GerirContrato $gerir): RedirectResponse
+    {
+        Gate::authorize('enviar', $contrato);
+
+        $gerir->enviarPorEmail($request->user(), $contrato);
+
+        return to_route('academia.contratos.show', [$academia, $contrato])->with('status', 'Contrato enviado por e-mail ao aluno.');
+    }
+
     public function assinar(Request $request, Academia $academia, Contrato $contrato, GerirContrato $gerir): RedirectResponse
     {
         Gate::authorize('aceitar', $contrato);
