@@ -139,3 +139,12 @@ it('keeps the cash screen inside the academy', function () {
     $this->actingAs($donoA)->get(route('academia.caixa.index', $a))->assertOk()->assertDontSee('Aluno B')->assertDontSee('R$ 999,00');
     $this->actingAs($donoA)->get(route('academia.caixa.index', $b))->assertNotFound();
 });
+
+it('shows a month calendar on the cash page with the days that had payments', function () {
+    [$academia, $dono] = [Academia::factory()->create(), User::factory()->create()];
+    $academia->usuarios()->attach($dono->id, ['papel' => 'dono']);
+
+    $tela = $this->actingAs($dono)->get(route('academia.caixa.index', [$academia, 'data' => '2026-11-10']))->assertOk();
+    $tela->assertSee('Novembro de 2026')->assertSee('Ir para a data')->assertSee('data=2026-10-01', false)->assertSee('data=2026-12-01', false);
+    $this->get(route('academia.caixa.index', $academia))->assertOk()->assertSee([1 => 'Janeiro', 2 => 'Fevereiro', 3 => 'Março', 4 => 'Abril', 5 => 'Maio', 6 => 'Junho', 7 => 'Julho', 8 => 'Agosto', 9 => 'Setembro', 10 => 'Outubro', 11 => 'Novembro', 12 => 'Dezembro'][now()->month].' de '.now()->year);
+});

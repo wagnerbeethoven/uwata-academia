@@ -17,6 +17,8 @@ use Illuminate\View\View;
 /** Fechamento do caixa: o que entrou em um dia, por forma de pagamento e por quem registrou. */
 class CaixaController extends Controller
 {
+    private const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
     public function index(Request $request, Academia $academia): View
     {
         Gate::authorize('caixa', Cobranca::class);
@@ -44,8 +46,51 @@ class CaixaController extends Controller
             'total' => (int) $pagamentos->sum('valor_centavos'),
             'porForma' => $porForma,
             'operadores' => User::query()->whereIn('id', $ids)->pluck('name', 'id'),
+            'calendario' => $this->calendario($dia),
             'noMes' => (int) Cobranca::query()->where('status', CobrancaStatus::Paga)->whereBetween('pago_em', [$dia->copy()->startOfMonth(), $dia->copy()->endOfDay()])->sum('valor_centavos'),
         ]);
+    }
+
+    /**
+     * Grade do mês do dia escolhido: cada célula diz se tem movimento (quantidade e total pagos),
+     * se é futura e se é o dia aberto. Semana começa no domingo.
+     *
+     * @return array{titulo: string, mesAnterior: string, mesSeguinte: ?string, semanas: list<list<array<string, mixed>|null>>}
+     */
+    private function calendario(Carbon $dia): array
+    {
+        $inicio = $dia->copy()->startOfMonth();
+        $fim = $dia->copy()->endOfMonth();
+        $hoje = now()->startOfDay();
+
+        $porDia = [];
+        foreach (Cobranca::query()->where('status', CobrancaStatus::Paga)->whereBetween('pago_em', [$inicio, $fim])->get(['pago_em', 'valor_centavos']) as $c) {
+            $chave = $c->pago_em?->format('Y-m-d');
+            if ($chave !== null) {
+                $porDia[$chave] = ['quantidade' => ($porDia[$chave]['quantidade'] ?? 0) + 1, 'valor' => ($porDia[$chave]['valor'] ?? 0) + $c->valor_centavos];
+            }
+        }
+
+        $celulas = array_fill(0, $inicio->dayOfWeek, null);
+        for ($d = $inicio->copy(); $d->lte($fim); $d->addDay()) {
+            $chave = $d->format('Y-m-d');
+            $celulas[] = [
+                'dia' => $d->day, 'data' => $chave, 'futuro' => $d->gt($hoje), 'hoje' => $d->isSameDay($hoje),
+                'aberto' => $d->isSameDay($dia), 'quantidade' => $porDia[$chave]['quantidade'] ?? 0, 'valor' => $porDia[$chave]['valor'] ?? 0,
+            ];
+        }
+        while (count($celulas) % 7 !== 0) {
+            $celulas[] = null;
+        }
+
+        $seguinte = $inicio->copy()->addMonth();
+
+        return [
+            'titulo' => self::MESES[$inicio->month - 1].' de '.$inicio->year,
+            'mesAnterior' => $inicio->copy()->subMonth()->toDateString(),
+            'mesSeguinte' => $seguinte->gt($hoje) ? null : $seguinte->toDateString(),
+            'semanas' => array_chunk($celulas, 7),
+        ];
     }
 
     /** Data da query string; vazia, inválida ou futura vira hoje. */

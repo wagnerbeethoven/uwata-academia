@@ -79,3 +79,7 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Vale a partir das próximas cobranças: cobrança já emitida e contrato já gerado nunca mudam. A caixa "Aplicar também ao preço do plano" (marcada por padrão) ajusta o preço para matrículas novas.
 - Tudo roda em uma transação e grava `plano.reajustado` na auditoria, com percentual, quantidade de matrículas e se o plano foi atualizado. A tela de Atividade mostra "Preço de plano reajustado".
 - Fica para depois: reajuste por grupo (data da matrícula, filial, horário), vigência agendada e aviso ao aluno antes de a cobrança subir.
+
+## Caixa com calendário
+
+- A tela Caixa mostra a grade do mês do dia aberto: dias com pagamento ganham o total, o dia aberto fica destacado, dias futuros não são clicáveis. Setas trocam de mês (não passa do mês atual) e o campo "Ir para a data" abre qualquer dia passado. Tudo por link e formulário GET, sem JavaScript.

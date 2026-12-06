@@ -162,7 +162,7 @@ it('lists students and shows one student across matriculas', function () {
     $m = matriculaTela($academia, ['aluno_nome' => 'Carla Dias']);
     semEscopoTela(fn () => Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $m->id, 'competencia' => now()->toDateString(), 'valor_centavos' => 12000, 'vencimento' => now()->toDateString(), 'status' => CobrancaStatus::Paga, 'pago_em' => now()]));
 
-    $this->actingAs($user)->get(route('academia.alunos.index', $academia))->assertOk()->assertSee('Carla Dias')->assertSee('1 matrícula, 1 ativa');
+    $this->actingAs($user)->get(route('academia.alunos.index', $academia))->assertOk()->assertSee('Carla Dias')->assertSee('1 matrícula no total (1 ativa agora)');
     $this->actingAs($user)->get(route('academia.alunos.index', [$academia, 'q' => 'zzz']))->assertSee('Nenhum aluno');
     $this->actingAs($user)->get(route('academia.alunos.show', [$academia, $m->uwata_user_id]))->assertOk()->assertSee('Carla Dias')->assertSee('R$ 120,00');
 });

@@ -17,7 +17,7 @@
                     @foreach($alunos as $aluno)
                         <tr>
                             <td data-label="Aluno"><x-ui.pessoa size="sm" :nome="$aluno->nome ?? 'Aluno #'.$aluno->uwata_user_id" :href="route('academia.alunos.show', [$academia, $aluno->uwata_user_id])" /></td>
-                            <td data-label="Matrículas">{{ $aluno->total }} {{ (int) $aluno->total === 1 ? 'matrícula' : 'matrículas' }}, {{ (int) $aluno->ativas }} {{ (int) $aluno->ativas === 1 ? 'ativa' : 'ativas' }}</td>
+                            <td data-label="Matrículas">{{ $aluno->total }} {{ (int) $aluno->total === 1 ? 'matrícula' : 'matrículas' }} no total ({{ (int) $aluno->ativas }} {{ (int) $aluno->ativas === 1 ? 'ativa' : 'ativas' }} agora)</td>
                             <td data-label="Ações" class="ac-actions-cell"><a class="ac-link" href="{{ route('academia.alunos.show', [$academia, $aluno->uwata_user_id]) }}">Ver aluno</a></td>
                         </tr>
                     @endforeach
