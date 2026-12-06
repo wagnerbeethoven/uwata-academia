@@ -50,7 +50,7 @@ it('shows the dashboard numbers', function () {
     semEscopoTela(fn () => Cobranca::query()->create(['academia_id' => $academia->id, 'matricula_id' => $matricula->id, 'competencia' => now()->subMonth()->toDateString(), 'valor_centavos' => 10000, 'vencimento' => now()->subDays(2)->toDateString(), 'status' => CobrancaStatus::Pendente]));
 
     $this->actingAs($user)->get(route('academia.painel.index', $academia))->assertOk()
-        ->assertSee('Matrículas ativas')->assertSee('1 cobrança em atraso')->assertSee('R$ 100,00')->assertSee('Bia Aluna');
+        ->assertSee('Alunos ativos')->assertSee('1 cobrança em atraso')->assertSee('R$ 100,00')->assertSee('Bia Aluna');
 });
 
 it('lands on the dashboard of an empty academy', function () {

@@ -32,10 +32,14 @@
                 @if(session('catraca_chave'))
                     <x-ui.notice variant="success" live>Chave gerada. Copie agora: ela não aparece de novo. <strong class="ac-chave">{{ session('catraca_chave') }}</strong></x-ui.notice>
                 @endif
-                <p class="ac-sub">
-                    @if($academia->catraca_token_gerado_em)Chave ativa, gerada em {{ $academia->catraca_token_gerado_em->format('d/m/Y \à\s H:i') }}.@else Nenhuma chave ativa.@endif
-                    Envie <code>POST {{ url('/catraca/entrada') }}</code> com o cabeçalho <code>Authorization: Bearer &lt;chave&gt;</code> e o corpo <code>{"codigo": "...", "filial_id": 1}</code>. Mensalidade em atraso não barra a entrada: a resposta traz <code>"atraso": true</code> para a catraca avisar.
-                </p>
+                <p class="ac-sub">@if($academia->catraca_token_gerado_em)Chave ativa, gerada em {{ $academia->catraca_token_gerado_em->format('d/m/Y \à\s H:i') }}.@else Nenhuma chave ativa.@endif Mensalidade em atraso não barra a entrada: a resposta traz <code>"atraso": true</code> para a catraca avisar.</p>
+                <details class="ac-recolhe">
+                    <summary>Como configurar a catraca</summary>
+                    <p class="ac-sub">Envie uma chamada <code>POST</code> com o cabeçalho <code>Authorization: Bearer &lt;chave&gt;</code>. Com QR use <code>codigo</code>; com leitor facial use <code>id_externo</code> (o número informado na matrícula).</p>
+                    <pre class="ac-codigo">POST {{ url('/catraca/entrada') }}
+{"codigo": "UA1...", "filial_id": 1}
+{"id_externo": "8841", "filial_id": 1}</pre>
+                </details>
                 <x-layout.actions align="start">
                     <form method="post" action="{{ route('academia.configuracoes.catraca.gerar', $academia) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">{{ $academia->catraca_token_hash ? 'Gerar chave nova (invalida a atual)' : 'Gerar chave' }}</x-ui.button></form>
                     @if($academia->catraca_token_hash)

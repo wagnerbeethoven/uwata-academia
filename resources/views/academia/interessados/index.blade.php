@@ -16,12 +16,12 @@
                 <div class="ac-kpi"><span class="ac-kpi__label">Conversão</span><strong class="ac-kpi__value">{{ $conversao !== null ? number_format($conversao, 1, ',', '.').'%' : '—' }}</strong><span class="ac-kpi__note">{{ $matriculados }} {{ $matriculados === 1 ? 'virou aluno' : 'viraram alunos' }}</span></div>
             </section>
 
-            <nav class="ac-tabs" aria-label="Filtrar por situação">
-                <a class="ac-link" href="{{ route('academia.interessados.index', $academia) }}" @if(! $situacao) aria-current="page" @endif>Todos</a>
+            <x-ui.tabs label="Filtrar por situação">
+                <x-ui.tab :href="route('academia.interessados.index', $academia)" :active="! $situacao">Todos</x-ui.tab>
                 @foreach(InteressadoStatus::cases() as $caso)
-                    <a class="ac-link" href="{{ route('academia.interessados.index', [$academia, 'situacao' => $caso->value]) }}" @if($situacao === $caso) aria-current="page" @endif>{{ $caso->rotulo() }} ({{ $porSituacao[$caso->value] ?? 0 }})</a>
+                    <x-ui.tab :href="route('academia.interessados.index', [$academia, 'situacao' => $caso->value])" :active="$situacao === $caso" :count="$porSituacao[$caso->value] ?? 0">{{ $caso->rotulo() }}</x-ui.tab>
                 @endforeach
-            </nav>
+            </x-ui.tabs>
 
             @if($interessados->isNotEmpty())
                 <div class="uwata-table-wrap ac-card">

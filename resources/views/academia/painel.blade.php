@@ -58,12 +58,6 @@
                     <strong class="ac-kpi__value">{{ Dinheiro::formatar($receitaRecorrente) }}</strong>
                     <span class="ac-kpi__note">{{ $ativas }} {{ $ativas === 1 ? 'matrícula ativa' : 'matrículas ativas' }}</span>
                 </div>
-                <div class="ac-kpi @if($uso >= 100) ac-kpi--alert @endif">
-                    <span class="ac-kpi__label">Alunos ativos</span>
-                    <strong class="ac-kpi__value">{{ $alunosAtivos }} de {{ $limiteAlunos }}</strong>
-                    <div class="ac-aging__track" role="progressbar" aria-label="Uso do limite de alunos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $uso }}"><span class="ac-aging__fill" style="width: {{ $uso }}%"></span></div>
-                    <span class="ac-kpi__note">100 por professor ativo</span>
-                </div>
             </section>
 
             <div class="ac-split">
@@ -86,11 +80,13 @@
             </div>
 
             <x-ui.stats variant="boxed">
-                <x-ui.stat label="Matrículas ativas" :value="$ativas" />
+                <x-ui.stat label="Alunos ativos" :value="$alunosAtivos.' de '.$limiteAlunos" :alert="$uso >= 100" />
                 <x-ui.stat label="Vencem em 30 dias" :value="$vencendo" />
                 <x-ui.stat label="Entradas hoje" :value="$entradasHoje" />
                 <x-ui.stat label="Alunos em risco" :value="$emRisco" :alert="$emRisco > 0" />
             </x-ui.stats>
+            <p class="ac-sub">Uso do limite de alunos: {{ $uso }}% ({{ $alunosAtivos }} de {{ $limiteAlunos }}, 100 por professor ativo)</p>
+            <div class="ac-aging__track" role="progressbar" aria-label="Uso do limite de alunos: 100 por professor ativo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $uso }}"><span class="ac-aging__fill {{ $uso >= 90 ? '' : 'ac-aging__fill--ok' }}" style="width: {{ $uso }}%"></span></div>
 
 
             <div class="ac-two">
