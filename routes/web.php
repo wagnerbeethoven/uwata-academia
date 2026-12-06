@@ -19,6 +19,7 @@ use App\Http\Controllers\Academia\ReajusteDePlanoController;
 use App\Http\Controllers\Academia\RelatorioController;
 use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
+use App\Http\Controllers\Academia\TurmaController;
 use App\Http\Controllers\Admin\AcademiaController;
 use App\Http\Controllers\Auth\ConviteController;
 use App\Http\Controllers\Auth\LoginController;
@@ -114,6 +115,16 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::get('planos/{plano}/reajuste', [ReajusteDePlanoController::class, 'edit'])->whereNumber('plano')->name('planos.reajuste.edit');
     Route::put('planos/{plano}/reajuste', [ReajusteDePlanoController::class, 'update'])->whereNumber('plano')->name('planos.reajuste.update');
     Route::post('planos/{plano}/alternar', [PlanoController::class, 'alternar'])->whereNumber('plano')->name('planos.alternar');
+
+    Route::get('turmas', [TurmaController::class, 'index'])->name('turmas.index');
+    Route::get('turmas/nova', [TurmaController::class, 'create'])->name('turmas.create');
+    Route::post('turmas', [TurmaController::class, 'store'])->name('turmas.store');
+    Route::get('turmas/{turma}', [TurmaController::class, 'show'])->whereNumber('turma')->name('turmas.show');
+    Route::get('turmas/{turma}/editar', [TurmaController::class, 'edit'])->whereNumber('turma')->name('turmas.edit');
+    Route::put('turmas/{turma}', [TurmaController::class, 'update'])->whereNumber('turma')->name('turmas.update');
+    Route::post('turmas/{turma}/alternar', [TurmaController::class, 'alternar'])->whereNumber('turma')->name('turmas.alternar');
+    Route::post('turmas/{turma}/inscricoes', [TurmaController::class, 'inscrever'])->whereNumber('turma')->name('turmas.inscrever');
+    Route::delete('turmas/{turma}/inscricoes/{inscricao}', [TurmaController::class, 'sair'])->whereNumber(['turma', 'inscricao'])->name('turmas.sair');
 
     Route::get('servicos', [ServicoController::class, 'index'])->name('servicos.index');
     Route::get('servicos/novo', [ServicoController::class, 'create'])->name('servicos.create');

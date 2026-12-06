@@ -3,7 +3,7 @@
     $academia = request()->route('academia');
     $academia = $academia instanceof \App\Models\Academia ? $academia : null;
     $grupos = [
-        'Dia a dia' => ['painel' => 'Painel', 'alunos' => 'Alunos', 'interessados' => 'Interessados', 'matriculas' => 'Matrículas', 'presencas' => 'Frequência'],
+        'Dia a dia' => ['painel' => 'Painel', 'alunos' => 'Alunos', 'interessados' => 'Interessados', 'matriculas' => 'Matrículas', 'turmas' => 'Turmas', 'presencas' => 'Frequência'],
         'Financeiro' => ['cobrancas' => 'Cobranças', 'caixa' => 'Caixa', 'planos' => 'Planos', 'relatorios' => 'Relatórios', 'retencao' => 'Retenção'],
         'Gestão' => ['professores' => 'Professores', 'servicos' => 'Serviços', 'filiais' => 'Filiais', 'equipe' => 'Equipe', 'atividade' => 'Atividade'],
     ];
@@ -11,7 +11,7 @@
     $podeConfigurar = $academia && auth()->user()?->can('configurar', $academia);
     // A recepção só opera o dia a dia: sem painel financeiro, planos, equipe nem relatórios.
     if ($academia && ! auth()->user()?->can('gerir', $academia)) {
-        $grupos = ['Recepção' => ['presencas' => 'Frequência', 'matriculas' => 'Matrículas', 'interessados' => 'Interessados', 'alunos' => 'Alunos', 'cobrancas' => 'Cobranças']];
+        $grupos = ['Recepção' => ['presencas' => 'Frequência', 'matriculas' => 'Matrículas', 'interessados' => 'Interessados', 'turmas' => 'Turmas', 'alunos' => 'Alunos', 'cobrancas' => 'Cobranças']];
     }
 @endphp
 <!DOCTYPE html>
@@ -28,7 +28,7 @@
         <a href="#main-content" class="uwata-skip-link">Ir para o conteúdo</a>
         @if($academia)
             @php
-                $icones = ['painel' => 'home', 'alunos' => 'users', 'interessados' => 'interessados', 'matriculas' => 'matriculas', 'presencas' => 'presencas', 'cobrancas' => 'cobrancas', 'caixa' => 'caixa', 'planos' => 'planos', 'relatorios' => 'relatorios', 'retencao' => 'retencao', 'professores' => 'professores', 'servicos' => 'servicos', 'filiais' => 'filiais', 'equipe' => 'equipe', 'atividade' => 'atividade'];
+                $icones = ['painel' => 'home', 'alunos' => 'users', 'interessados' => 'interessados', 'turmas' => 'turmas', 'matriculas' => 'matriculas', 'presencas' => 'presencas', 'cobrancas' => 'cobrancas', 'caixa' => 'caixa', 'planos' => 'planos', 'relatorios' => 'relatorios', 'retencao' => 'retencao', 'professores' => 'professores', 'servicos' => 'servicos', 'filiais' => 'filiais', 'equipe' => 'equipe', 'atividade' => 'atividade'];
                 $usuario = auth()->user();
                 $iniciais = collect(explode(' ', (string) $usuario?->name))->filter()->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
             @endphp
