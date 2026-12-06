@@ -3,6 +3,7 @@
 use App\Http\Controllers\Academia\AlunoController;
 use App\Http\Controllers\Academia\AtividadeController;
 use App\Http\Controllers\Academia\CaixaController;
+use App\Http\Controllers\Academia\CarteirinhaController;
 use App\Http\Controllers\Academia\CobrancaController;
 use App\Http\Controllers\Academia\ConfiguracaoController;
 use App\Http\Controllers\Academia\ContratoController;
@@ -148,6 +149,9 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
 
     Route::get('frequencia', [PresencaController::class, 'index'])->name('presencas.index');
     Route::post('frequencia', [PresencaController::class, 'store'])->name('presencas.store');
+    Route::get('frequencia/leitor', [CarteirinhaController::class, 'leitor'])->name('carteirinha.leitor');
+    Route::post('frequencia/leitor', [CarteirinhaController::class, 'ler'])->middleware('throttle:60,1')->name('carteirinha.ler');
+    Route::get('matriculas/{matricula}/carteirinha', [CarteirinhaController::class, 'show'])->whereNumber('matricula')->name('matriculas.carteirinha');
 
     Route::get('interessados', [InteressadoController::class, 'index'])->name('interessados.index');
     Route::get('interessados/novo', [InteressadoController::class, 'create'])->name('interessados.create');

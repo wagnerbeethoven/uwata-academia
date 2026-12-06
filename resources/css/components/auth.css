@@ -138,3 +138,30 @@
     width: 12rem;
     height: 12rem;
 }
+
+.ac-carteirinha {
+    max-width: 22rem;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid #cfd8d3;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.ac-carteirinha__academia {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ac-carteirinha .ac-qr svg {
+    width: 15rem;
+    height: 15rem;
+}
+
+.ac-leitor__video {
+    width: 100%;
+    max-height: 18rem;
+    border-radius: 0.5rem;
+}

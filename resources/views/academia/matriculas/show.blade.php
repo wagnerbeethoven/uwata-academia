@@ -8,6 +8,7 @@
                     @if($matricula->status === MatriculaStatus::Ativa && $matricula->fim && auth()->user()->can('update', $matricula))
                         <form method="post" action="{{ route('academia.matriculas.renovar', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">Renovar</x-ui.button></form>
                     @endif
+                    <x-ui.button variant="secondary" :icon="false" :href="route('academia.matriculas.carteirinha', [$academia, $matricula])">Carteirinha</x-ui.button>
                     <x-ui.button variant="text" :icon="false" :href="route('academia.alunos.show', [$academia, $matricula->uwata_user_id])">Ver aluno</x-ui.button>
                     <x-ui.button variant="text" :icon="false" :href="route('academia.matriculas.index', $academia)">Voltar às matrículas</x-ui.button>
                 </x-layout.actions>

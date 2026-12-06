@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Frequência'">
     <x-layout.page width="medium">
         <x-layout.stack>
-            <header class="ac-head" data-page-heading><div><h1>Frequência</h1><p class="ac-head__sub">Registre a entrada dos alunos e veja quem treinou no dia.</p></div></header>
+            <header class="ac-head" data-page-heading><div><h1>Frequência</h1><p class="ac-head__sub">Registre a entrada dos alunos e veja quem treinou no dia.</p></div><x-layout.actions align="start"><x-ui.button variant="secondary" :icon="false" :href="route('academia.carteirinha.leitor', $academia)">Ler carteirinha</x-ui.button></x-layout.actions></header>
             <x-ui.form-errors :errors="$errors" />
 
             <section class="ac-card ac-pad"><h2>Registrar entrada</h2>
