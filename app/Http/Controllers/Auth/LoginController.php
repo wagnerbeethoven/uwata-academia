@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Integrations\Uwata\UwataOAuth;
 use App\Models\User;
 use App\Services\SegundoFator;
+use App\Support\Totp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -71,7 +72,15 @@ class LoginController extends Controller
 
     public function codigo(Request $request): View|RedirectResponse
     {
-        return $this->pendente($request) === null ? to_route('login') : view('auth.login-codigo');
+        $usuario = $this->pendente($request);
+        if ($usuario === null) {
+            return to_route('login');
+        }
+
+        // Só em desenvolvimento local: mostra o código do momento para não depender de aplicativo no celular.
+        $codigoLocal = app()->isLocal() && config('app.debug') && $usuario->two_factor_secret !== null ? Totp::codigo($usuario->two_factor_secret) : null;
+
+        return view('auth.login-codigo', ['codigoLocal' => $codigoLocal]);
     }
 
     public function verificarCodigo(Request $request): RedirectResponse

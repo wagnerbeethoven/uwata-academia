@@ -18,7 +18,9 @@
         @else
             <ol class="ac-auth__nota">
                 <li>Abra um aplicativo autenticador no celular (Google Authenticator, Microsoft Authenticator, Authy ou 1Password).</li>
-                <li>Adicione uma conta com esta chave: <strong>{{ $segredo }}</strong>. No celular, <a class="ac-link" href="{{ $uri }}">toque aqui</a> para adicionar direto.</li>
+                <li>Escaneie o QR code com o aplicativo:
+                    <div class="ac-qr" role="img" aria-label="QR code para ativar o autenticador">{!! $qr !!}</div>
+                    Sem câmera? Adicione uma conta com esta chave: <strong>{{ $segredo }}</strong>. No celular, <a class="ac-link" href="{{ $uri }}">toque aqui</a> para adicionar direto.</li>
                 <li>Digite abaixo o código de 6 números que o aplicativo mostrar.</li>
             </ol>
             <form method="post" action="{{ route('conta.seguranca.store') }}" class="uwata-stack-form">

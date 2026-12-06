@@ -128,3 +128,22 @@ it('rejects a short password in the command', function () {
 it('keeps regular users out of the team login result', function () {
     $this->get(route('admin.academias.index'))->assertRedirect(route('login'));
 });
+
+it('shows the current code on the code screen only in local debug', function () {
+    entrarComoEquipe($this);
+    app()->detectEnvironment(fn () => 'local');
+    config(['app.debug' => true]);
+    $this->get(route('login.codigo'))->assertOk()->assertSee('Ambiente local')->assertSee(Totp::codigo($this->segredo));
+    config(['app.debug' => false]);
+    $this->get(route('login.codigo'))->assertOk()->assertDontSee('Ambiente local');
+
+    app()->detectEnvironment(fn () => 'production');
+    config(['app.debug' => true]);
+    $this->get(route('login.codigo'))->assertOk()->assertDontSee('Ambiente local');
+});
+
+it('shows a QR code to activate the authenticator', function () {
+    $dono = User::factory()->semSegundoFator()->create();
+
+    $this->actingAs($dono)->get(route('conta.seguranca'))->assertOk()->assertSee('<svg', false)->assertSee('Escaneie o QR code');
+});

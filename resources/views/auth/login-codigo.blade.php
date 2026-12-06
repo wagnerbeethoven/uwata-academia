@@ -6,6 +6,7 @@
         </header>
         @if(session('error'))<x-ui.notice variant="error" live>{{ session('error') }}</x-ui.notice>@endif
         <x-ui.form-errors :errors="$errors" />
+        @if($codigoLocal)<x-ui.notice variant="info">Ambiente local: o código agora é <strong>{{ $codigoLocal }}</strong>. Isso não aparece em produção.</x-ui.notice>@endif
         <form method="post" action="{{ route('login.codigo.store') }}" class="uwata-stack-form">
             @csrf
             <label for="codigo">Código

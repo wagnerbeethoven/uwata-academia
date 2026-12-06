@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Conta;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\SegundoFator;
+use App\Support\QrCode;
 use App\Support\Totp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,7 +28,7 @@ class SegurancaController extends Controller
         $usuario = $request->user();
 
         if ($usuario->two_factor_secret !== null) {
-            return view('conta.seguranca', ['ativo' => true, 'obrigatorio' => false, 'segredo' => null, 'uri' => null, 'volta' => $usuario->paginaInicial()]);
+            return view('conta.seguranca', ['ativo' => true, 'obrigatorio' => false, 'segredo' => null, 'uri' => null, 'qr' => null, 'volta' => $usuario->paginaInicial()]);
         }
 
         $segredo = $request->session()->get(self::SESSAO);
@@ -40,7 +41,8 @@ class SegurancaController extends Controller
             'ativo' => false,
             'obrigatorio' => $usuario->precisaDeSegundoFator(),
             'segredo' => trim(chunk_split($segredo, 4, ' ')),
-            'uri' => Totp::uri($segredo, $usuario->email, (string) config('app.name')),
+            'uri' => $uri = Totp::uri($segredo, $usuario->email, (string) config('app.name')),
+            'qr' => QrCode::svg($uri, 192),
             'volta' => $usuario->paginaInicial(),
         ]);
     }
