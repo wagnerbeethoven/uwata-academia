@@ -74,6 +74,9 @@
                                 @if($atraso && $cobranca->matricula && ($zap = \App\Support\Whatsapp::link($cobranca->matricula->telefone, \App\Support\MensagemDeContato::atraso($cobranca->matricula, $cobranca, $academia->nome))))
                                     <a class="ac-link" href="{{ $zap }}" target="_blank" rel="noopener noreferrer">Cobrar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
                                 @endif
+                                @if(! $atraso && $cobranca->status === CobrancaStatus::Pendente && $cobranca->matricula && $cobranca->vencimento->lte(now()->startOfDay()->addDays(3)) && ($lembrar = \App\Support\Whatsapp::link($cobranca->matricula->telefone, \App\Support\MensagemDeContato::lembrete($cobranca->matricula, $cobranca, $academia->nome))))
+                                    <a class="ac-link" href="{{ $lembrar }}" target="_blank" rel="noopener noreferrer">Lembrar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+                                @endif
                                 @if($cobranca->status === CobrancaStatus::Pendente && auth()->user()->can('update', $cobranca))
                                     <details class="ac-more">
                                         <summary aria-label="Ações da cobrança de {{ $cobranca->matricula?->aluno_nome ?? 'aluno' }}">Ações</summary>

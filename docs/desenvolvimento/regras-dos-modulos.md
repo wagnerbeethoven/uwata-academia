@@ -60,3 +60,13 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Assinatura: o aluno assina no papel impresso ou confirma na recepção, e a equipe registra qual dos dois, quem registrou e quando. Qualquer membro da equipe registra (policy `ContratoPolicy`); só o dono edita o modelo. Isto é registro de aceite pela academia, não assinatura eletrônica com validade jurídica própria: ver D24 para o que fica para depois.
 - A tela do contrato (`contratos.show`) é uma folha própria, com botão de imprimir ou salvar em PDF pelo navegador (`data-imprimir`, sem JavaScript inline por causa da política de segurança de conteúdo). No papel saem só o texto, as linhas de assinatura e o código.
 - Auditoria: `contrato.modelo_salvo`, `contrato.gerado` e `contrato.assinado`.
+
+## Atividade da academia
+
+- Tela "Atividade" no menu Gestão, só para dono, gestor e equipe do Uwata (policy `AcademiaPolicy::gerir`); a recepção não vê. Mostra, em frases comuns, quem fez o quê e quando, filtrável por área (matrículas, cobranças, equipe, contrato e assim por diante).
+- Cada evento de auditoria agora grava `academia_id`. Uma migração preenche os eventos antigos a partir do objeto auditado. O texto de cada frase vive em `App\Support\AtividadeLegivel`; evento novo sem frase aparece com o nome técnico, nunca some.
+- A tela nunca mostra telefone, CPF nem o conteúdo de contrato: a auditoria já não guarda esses dados.
+
+## Lembrete antes do vencimento (#19)
+
+- Em Cobranças, mensalidade pendente que vence em até 3 dias ganha "Lembrar no WhatsApp", com texto amigável (`MensagemDeContato::lembrete`). Cobrança em atraso continua com "Cobrar no WhatsApp"; cobrança distante não mostra link. Só aparece com telefone válido.

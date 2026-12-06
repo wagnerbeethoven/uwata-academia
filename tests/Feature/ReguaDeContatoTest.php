@@ -104,3 +104,13 @@ it('saves the WhatsApp typed in the new matricula form', function () {
     $nova = $semEscopo(fn () => Matricula::query()->where('uwata_user_id', 700)->firstOrFail());
     expect($nova->telefone)->toBe('5531988887777');
 });
+
+it('offers a friendly reminder only for a charge about to fall due, never for a far one', function () {
+    [$academia, $pessoa, $matricula, $semEscopo] = academiaComMatricula('dono');
+    $semEscopo(fn () => Cobranca::factory()->create(['academia_id' => $academia->id, 'matricula_id' => $matricula->id, 'status' => CobrancaStatus::Pendente, 'vencimento' => now()->addDays(2)->toDateString(), 'competencia' => now()->addDays(2)->toDateString()]));
+
+    $this->actingAs($pessoa)->get(route('academia.cobrancas.index', $academia))->assertOk()->assertSee('Lembrar no WhatsApp')->assertDontSee('Cobrar no WhatsApp');
+    Cobranca::query()->update(['vencimento' => now()->addDays(20)->toDateString()]);
+    $this->get(route('academia.cobrancas.index', $academia))->assertOk()->assertDontSee('Lembrar no WhatsApp');
+    expect(MensagemDeContato::lembrete($matricula, Cobranca::query()->firstOrFail(), 'Forma Viva'))->toContain('Oi, Bia!')->toContain('vence em');
+});
