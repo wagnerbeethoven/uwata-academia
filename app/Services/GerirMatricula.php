@@ -61,6 +61,7 @@ final class GerirMatricula
                 ]);
                 Auditoria::registrar($ator, 'matricula.criada', $matricula, ['plano_id' => $plano->id, 'uwata_user_id' => $aluno->id]);
                 app(GerirCobranca::class)->gerarPrimeira($ator, $matricula);
+                app(GerirContrato::class)->gerar($ator, $matricula);
 
                 return $matricula;
             });

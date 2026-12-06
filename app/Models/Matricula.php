@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -81,6 +82,12 @@ class Matricula extends Model
     public function emAtraso(): bool
     {
         return $this->cobrancas()->emAtraso()->exists();
+    }
+
+    /** @return HasOne<Contrato, $this> */
+    public function contrato(): HasOne
+    {
+        return $this->hasOne(Contrato::class);
     }
 
     /** @return HasMany<Presenca, $this> */

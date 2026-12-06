@@ -4,9 +4,11 @@ use App\Http\Controllers\Academia\AlunoController;
 use App\Http\Controllers\Academia\CaixaController;
 use App\Http\Controllers\Academia\CobrancaController;
 use App\Http\Controllers\Academia\ConfiguracaoController;
+use App\Http\Controllers\Academia\ContratoController;
 use App\Http\Controllers\Academia\EquipeController;
 use App\Http\Controllers\Academia\FilialController;
 use App\Http\Controllers\Academia\MatriculaController;
+use App\Http\Controllers\Academia\ModeloDeContratoController;
 use App\Http\Controllers\Academia\PainelController;
 use App\Http\Controllers\Academia\PlanoController;
 use App\Http\Controllers\Academia\PresencaController;
@@ -24,6 +26,7 @@ use App\Http\Controllers\Conta\SegurancaController;
 use App\Http\Controllers\Webhooks\PagamentoWebhookController;
 use App\Models\User;
 use App\Support\Tenancy\Tenant;
+use App\Support\Totp;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -91,6 +94,8 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
     Route::delete('equipe/convites/{convite}', [EquipeController::class, 'cancelarConvite'])->whereNumber('convite')->name('equipe.convites.destroy');
     Route::delete('equipe/{usuario}', [EquipeController::class, 'destroy'])->whereNumber('usuario')->name('equipe.destroy');
+    Route::get('configuracoes/contrato', [ModeloDeContratoController::class, 'edit'])->name('contrato-modelo.edit');
+    Route::put('configuracoes/contrato', [ModeloDeContratoController::class, 'update'])->name('contrato-modelo.update');
     Route::get('configuracoes', [ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
     Route::put('configuracoes', [ConfiguracaoController::class, 'update'])->name('configuracoes.update');
 
@@ -135,6 +140,9 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
     Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
     Route::get('matriculas/{matricula}', [MatriculaController::class, 'show'])->whereNumber('matricula')->name('matriculas.show');
+    Route::post('matriculas/{matricula}/contrato', [ContratoController::class, 'gerar'])->whereNumber('matricula')->name('matriculas.contrato');
+    Route::get('contratos/{contrato}', [ContratoController::class, 'show'])->whereNumber('contrato')->name('contratos.show');
+    Route::post('contratos/{contrato}/assinar', [ContratoController::class, 'assinar'])->whereNumber('contrato')->name('contratos.assinar');
     Route::put('matriculas/{matricula}/contato', [MatriculaController::class, 'contato'])->whereNumber('matricula')->name('matriculas.contato');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
     Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
@@ -149,6 +157,10 @@ if (app()->environment('local') && config('app.debug')) {
         abort_unless(in_array($request->getHost(), ['127.0.0.1', 'localhost'], true), 404);
         $dono = app(Tenant::class)->executarSemEscopo(fn () => User::query()->whereHas('academias', fn ($q) => $q->where('academia_usuarios.papel', 'dono'))->orderBy('id')->first());
         abort_if($dono === null, 404, 'Nenhum dono de academia no banco local.');
+        // Dono sem autenticador cai na ativação obrigatória (D23); no banco local, a entrada de desenvolvimento já o leva pronto.
+        if ($dono->two_factor_secret === null) {
+            $dono->forceFill(['two_factor_secret' => Totp::novoSegredo()])->save();
+        }
         Auth::login($dono);
         $academia = $dono->academias()->firstOrFail();
 

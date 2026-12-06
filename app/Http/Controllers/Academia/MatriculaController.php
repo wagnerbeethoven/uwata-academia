@@ -53,7 +53,7 @@ class MatriculaController extends Controller
 
         return view('academia.matriculas.show', [
             'academia' => $academia,
-            'matricula' => $matricula->load(['plano', 'filial']),
+            'matricula' => $matricula->load(['plano', 'filial', 'contrato']),
             'cobrancas' => $matricula->cobrancas()->orderByDesc('competencia')->get(),
             'presencas' => Presenca::query()->where('matricula_id', $matricula->id)->with('filial')->latest('entrada_em')->limit(20)->get(),
         ]);

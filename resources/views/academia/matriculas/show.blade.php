@@ -33,6 +33,18 @@
                 </form>
             </section>
 
+            <section class="ac-card ac-pad">
+                <h2>Contrato</h2>
+                @if($matricula->contrato)
+                    <p><x-ui.badge :tone="$matricula->contrato->status === \App\Enums\ContratoStatus::Assinado ? 'success' : 'warning'">{{ $matricula->contrato->status->rotulo() }}</x-ui.badge>
+                        @if($matricula->contrato->assinado_em)<span class="ac-sub"> · {{ $matricula->contrato->assinado_em->format('d/m/Y') }}, {{ $matricula->contrato->forma_aceite?->rotulo() }}</span>@endif</p>
+                    <x-layout.actions align="start"><x-ui.button variant="secondary" :icon="false" :href="route('academia.contratos.show', [$academia, $matricula->contrato])">Abrir e imprimir</x-ui.button></x-layout.actions>
+                @else
+                    <p>Esta matrícula ainda não tem contrato.</p>
+                    <form method="post" action="{{ route('academia.matriculas.contrato', [$academia, $matricula]) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">Gerar contrato</x-ui.button></form>
+                @endif
+            </section>
+
             <h2>Cobranças</h2>
             @if($cobrancas->isNotEmpty())
             <div class="uwata-table-wrap ac-card">

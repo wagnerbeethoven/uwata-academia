@@ -49,3 +49,14 @@ Regras de negócio já implementadas, para quem for mexer no código. Decisões 
 - Os textos são curtos e sem culpa: a cobrança cita a competência, o valor e o vencimento e oferece nova data; o aluno sumido pergunta o que houve. A recepção atualiza o telefone na tela da matrícula (`matriculas.contato`, policy `contato`: qualquer membro).
 - O telefone nunca vai para a auditoria nem para a URL da página; só o link `wa.me`, gerado no servidor, o contém.
 - Fica para depois: envio automático por provedor (exige consentimento e modelo aprovado pelo WhatsApp), mensagem editável pela academia e registro de quem foi contatado.
+
+## Contrato de matrícula (D24)
+
+- Cada academia tem um modelo de contrato, editado pelo dono em Configurações, Contrato de matrícula. Sem modelo salvo, a tela mostra um texto de partida (`App\Support\ContratoPadrao`), comum em academias, com aviso para revisar com o advogado. O sistema não dá aconselhamento jurídico.
+- O modelo é versionado: cada salvamento cria uma versão nova e aposenta a anterior (`modelos_contrato`). Contratos já gerados nunca mudam.
+- O texto aceita variáveis entre chaves duplas: `aluno`, `academia`, `cnpj`, `filial`, `plano`, `ciclo`, `valor`, `inicio` e `fim`. Variável fora da lista é recusada ao salvar, para erro de digitação não virar contrato com buraco. CPF fica de fora de propósito: o contrato é texto gravado em claro, e o CPF é criptografado na matrícula.
+- Ao criar a matrícula, se existe modelo ativo, o contrato nasce junto (`GerirContrato::gerar`). Matrícula antiga ou sem modelo na época ganha o contrato pelo botão "Gerar contrato" na tela da matrícula. Cada matrícula tem no máximo um contrato.
+- O contrato guarda o texto já preenchido e um hash SHA-256 de título e texto. O código de conferência, impresso no documento, são os 12 primeiros caracteres do hash. Antes de registrar a assinatura o sistema recalcula o hash; se não bater (alguém mexeu direto no banco), recusa.
+- Assinatura: o aluno assina no papel impresso ou confirma na recepção, e a equipe registra qual dos dois, quem registrou e quando. Qualquer membro da equipe registra (policy `ContratoPolicy`); só o dono edita o modelo. Isto é registro de aceite pela academia, não assinatura eletrônica com validade jurídica própria: ver D24 para o que fica para depois.
+- A tela do contrato (`contratos.show`) é uma folha própria, com botão de imprimir ou salvar em PDF pelo navegador (`data-imprimir`, sem JavaScript inline por causa da política de segurança de conteúdo). No papel saem só o texto, as linhas de assinatura e o código.
+- Auditoria: `contrato.modelo_salvo`, `contrato.gerado` e `contrato.assinado`.

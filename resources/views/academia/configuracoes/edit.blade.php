@@ -21,6 +21,11 @@
                 <x-layout.actions><x-ui.button type="submit" action="save">Salvar</x-ui.button></x-layout.actions>
             </form>
 </section>
+            <section class="ac-card ac-pad">
+                <h2>Contrato de matrícula</h2>
+                <p>O texto que o aluno assina ao se matricular, com as suas regras de pagamento e cancelamento.</p>
+                <x-layout.actions align="start"><x-ui.button variant="secondary" :icon="false" :href="route('academia.contrato-modelo.edit', $academia)">Editar o modelo</x-ui.button></x-layout.actions>
+            </section>
         </x-layout.stack>
     </x-layout.page>
 </x-layouts.app>

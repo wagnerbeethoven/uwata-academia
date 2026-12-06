@@ -96,11 +96,13 @@
 
             <flux:main role="main" class="uwata-system-main ac-main" id="main-content" tabindex="-1">
                 @if(session('status'))<x-ui.notice variant="success" live>{{ session('status') }}</x-ui.notice>@endif
+                @if(session('error'))<x-ui.notice variant="error" live>{{ session('error') }}</x-ui.notice>@endif
                 {{ $slot }}
             </flux:main>
         @else
             <main id="main-content" tabindex="-1">
                 @if(session('status'))<x-ui.notice variant="success" live class="uwata-l-page uwata-l-page--narrow">{{ session('status') }}</x-ui.notice>@endif
+                @if(session('error'))<x-ui.notice variant="error" live class="uwata-l-page uwata-l-page--narrow">{{ session('error') }}</x-ui.notice>@endif
                 {{ $slot }}
             </main>
         @endif

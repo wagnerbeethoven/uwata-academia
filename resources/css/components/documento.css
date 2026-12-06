@@ -1,0 +1,84 @@
+/* Documento para ler e imprimir (contrato de matrícula). Na tela é uma folha centralizada; no papel, só o texto. */
+.ac-documento-pagina {
+    background: var(--lp-paper, #f4f6f5);
+}
+
+.ac-documento-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 16px 20px;
+}
+
+.ac-documento {
+    max-width: 48rem;
+    margin: 0 auto 48px;
+    padding: clamp(24px, 6vw, 56px);
+    background: #fff;
+    color: #141613;
+    border: 1px solid rgba(20, 22, 19, 0.12);
+    border-radius: 12px;
+}
+
+.ac-documento h1 {
+    margin: 0 0 24px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.ac-documento__texto {
+    white-space: pre-wrap;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.ac-documento__assinaturas {
+    display: grid;
+    gap: 32px;
+    margin-top: 56px;
+}
+
+.ac-documento__linha {
+    padding-top: 8px;
+    border-top: 1px solid #141613;
+    font-size: 0.875rem;
+}
+
+.ac-documento__selo {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(20, 22, 19, 0.3);
+    color: #4a554f;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+    .ac-documento__assinaturas {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media print {
+    .ac-documento-barra,
+    .uwata-skip-link {
+        display: none;
+    }
+
+    .ac-documento-pagina {
+        background: #fff;
+    }
+
+    .ac-documento {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+}
