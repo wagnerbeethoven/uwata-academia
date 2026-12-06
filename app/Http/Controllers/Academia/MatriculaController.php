@@ -21,6 +21,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
+use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class MatriculaController extends Controller
 {
@@ -45,6 +47,36 @@ class MatriculaController extends Controller
                 ->when($soAtraso, fn ($q) => $q->whereHas('cobrancas', fn ($c) => $c->emAtraso()))
                 ->latest('id')->paginate(25)->withQueryString(),
         ]);
+    }
+
+    public function exportar(Request $request, Academia $academia): StreamedResponse
+    {
+        Gate::authorize('exportar', Matricula::class);
+
+        $situacao = MatriculaStatus::tryFrom((string) $request->query('situacao'));
+        $consulta = Matricula::query()->with(['plano', 'filial'])->when($situacao, fn ($q) => $q->where('status', $situacao))->orderBy('id');
+        // Texto que começa com = + - @ vira fórmula na planilha: o apóstrofo desarma.
+        $seguro = fn (string $v): string => preg_match('/^[=+\-@\t\r]/', $v) === 1 ? "'".$v : $v;
+
+        return response()->streamDownload(function () use ($consulta, $seguro): void {
+            $saida = fopen('php://output', 'w') ?: throw new RuntimeException('Não foi possível abrir a saída do CSV.');
+            fwrite($saida, "\xEF\xBB\xBF");
+            fputcsv($saida, ['Aluno', 'E-mail', 'WhatsApp', 'Plano', 'Filial', 'Situação', 'Início', 'Fim', 'Preço'], ';');
+            foreach ($consulta->lazyById(500) as $m) {
+                fputcsv($saida, [
+                    $seguro((string) ($m->aluno_nome ?? 'Aluno #'.$m->uwata_user_id)),
+                    $seguro((string) ($m->email ?? '')),
+                    Whatsapp::formatar($m->telefone) ?? '',
+                    $seguro((string) ($m->plano->nome)),
+                    $seguro((string) ($m->filial->nome)),
+                    $m->status->rotulo(),
+                    $m->inicio->format('d/m/Y'),
+                    $m->fim?->format('d/m/Y') ?? '',
+                    number_format($m->preco_centavos / 100, 2, ',', ''),
+                ], ';');
+            }
+            fclose($saida);
+        }, 'matriculas-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
 
     public function show(Academia $academia, Matricula $matricula): View

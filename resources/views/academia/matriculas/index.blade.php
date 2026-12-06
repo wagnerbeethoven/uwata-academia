@@ -4,7 +4,10 @@
         <x-layout.stack>
             <header class="ac-head" data-page-heading>
                 <div><h1>Matrículas</h1><p class="ac-head__sub">Quem treina, em qual plano e até quando.</p></div>
-                <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
+                <x-layout.actions>
+                    @can('exportar', \App\Models\Matricula::class)<x-ui.button variant="secondary" :icon="false" :href="route('academia.matriculas.exportar', array_filter(['situacao' => $situacao?->value, 'academia' => $academia]))">Baixar CSV</x-ui.button>@endcan
+                    <x-ui.button :href="route('academia.matriculas.create', $academia)" action="create">Nova matrícula</x-ui.button>
+                </x-layout.actions>
             </header>
 
             <x-ui.filter-bar :action="route('academia.matriculas.index', $academia)" :clear-url="$filtrado ? route('academia.matriculas.index', $academia) : null" :count="$matriculas->total()" count-singular="matrícula" count-plural="matrículas" :active="$filtrado">

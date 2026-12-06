@@ -14,13 +14,14 @@ use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\Presenca;
 use App\Services\Financeiro;
+use App\Services\Indicadores;
 use App\Services\Retencao;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class RelatorioController extends Controller
 {
-    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro): View
+    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro, Indicadores $indicadores): View
     {
         Gate::authorize('gerir', $academia);
 
@@ -39,6 +40,7 @@ class RelatorioController extends Controller
             'academia' => $academia,
             'receita' => $receita,
             'resumo' => $financeiro->resumo(),
+            'base' => $indicadores->da(),
             'fluxo' => $financeiro->fluxoMensal(),
             'porForma' => $financeiro->recebidoPorForma(),
             'previsao' => $retencao->previsaoDeCaixa(),

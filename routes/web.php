@@ -138,6 +138,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::post('frequencia', [PresencaController::class, 'store'])->name('presencas.store');
 
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
+    Route::get('matriculas/exportar', [MatriculaController::class, 'exportar'])->name('matriculas.exportar');
     Route::get('matriculas/nova', [MatriculaController::class, 'create'])->name('matriculas.create');
     Route::post('matriculas', [MatriculaController::class, 'store'])->name('matriculas.store');
     Route::get('matriculas/{matricula}', [MatriculaController::class, 'show'])->whereNumber('matricula')->name('matriculas.show');

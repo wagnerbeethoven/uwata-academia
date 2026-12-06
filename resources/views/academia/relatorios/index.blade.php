@@ -26,6 +26,24 @@
                 </div>
             </section>
 
+            <section class="ac-kpis" aria-label="Indicadores da base de alunos">
+                <div class="ac-kpi">
+                    <span class="ac-kpi__label">Receita recorrente mensal</span>
+                    <strong class="ac-kpi__value">{{ Dinheiro::formatar($base['mrr']) }}</strong>
+                    <span class="ac-kpi__note">{{ $base['ativas'] }} matrículas ativas · {{ Dinheiro::formatar($base['receita_anual']) }} por ano no ritmo atual</span>
+                </div>
+                <div class="ac-kpi">
+                    <span class="ac-kpi__label">Ticket médio</span>
+                    <strong class="ac-kpi__value">{{ Dinheiro::formatar($base['ticket_medio']) }}</strong>
+                    <span class="ac-kpi__note">Por aluno ativo, ao mês</span>
+                </div>
+                <div class="ac-kpi @if(($base['cancelamento_pct'] ?? 0) >= 5) ac-kpi--alert @endif">
+                    <span class="ac-kpi__label">Entraram e saíram no mês</span>
+                    <strong class="ac-kpi__value">+{{ $base['novas_mes'] }} / −{{ $base['cancelamentos_mes'] }}</strong>
+                    <span class="ac-kpi__note">{{ $base['cancelamento_pct'] !== null ? number_format($base['cancelamento_pct'], 1, ',', '.').'% de cancelamento sobre a base do começo do mês' : 'Sem base no começo do mês para calcular o cancelamento' }}</span>
+                </div>
+            </section>
+
             <div class="ac-split">
                 <section class="ac-card ac-pad">
                     <h2>Recebido por mês</h2>

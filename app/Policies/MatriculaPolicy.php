@@ -27,6 +27,12 @@ class MatriculaPolicy
         return $this->opera($user);
     }
 
+    /** A lista exportada leva telefone e e-mail de todos os alunos: só quem administra. */
+    public function exportar(User $user): bool
+    {
+        return $this->administra($user);
+    }
+
     /** Telefone de contato: a recepção atualiza no atendimento. */
     public function contato(User $user, Matricula $matricula): bool
     {
