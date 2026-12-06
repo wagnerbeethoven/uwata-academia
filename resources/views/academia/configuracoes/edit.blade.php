@@ -18,6 +18,11 @@
                     <input id="cor_primaria" name="cor_primaria" type="text" maxlength="7" value="{{ old('cor_primaria', $academia->cor_primaria) }}" @error('cor_primaria') aria-invalid="true" @enderror>
                     @error('cor_primaria')<p class="uwata-field-error">{{ $message }}</p>@enderror
                 </label>
+                <label for="avisos_por_email" class="ac-check">
+                    <input id="avisos_por_email" name="avisos_por_email" type="checkbox" value="1" @checked(old('avisos_por_email', $academia->avisos_por_email))>
+                    Avisar o aluno por e-mail: lembrete 3 dias antes do vencimento e aviso 1 e 7 dias depois
+                </label>
+                <p class="ac-sub">Só sai para matrícula ativa com e-mail cadastrado, e uma vez por cobrança. O servidor precisa estar com o e-mail e o agendador configurados.</p>
                 <x-layout.actions><x-ui.button type="submit" action="save">Salvar</x-ui.button></x-layout.actions>
             </form>
 </section>

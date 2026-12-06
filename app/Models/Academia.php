@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property AcademiaStatus $status
  */
-#[Fillable(['nome', 'slug', 'documento', 'status', 'logo', 'cor_primaria', 'gateway_carteira_id'])]
+#[Fillable(['nome', 'slug', 'documento', 'status', 'logo', 'cor_primaria', 'gateway_carteira_id', 'avisos_por_email'])]
 class Academia extends Model
 {
     /** @use HasFactory<AcademiaFactory> */
@@ -26,7 +26,7 @@ class Academia extends Model
 
     protected function casts(): array
     {
-        return ['status' => AcademiaStatus::class];
+        return ['status' => AcademiaStatus::class, 'avisos_por_email' => 'boolean'];
     }
 
     public function estaAtiva(): bool

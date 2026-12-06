@@ -19,7 +19,8 @@ class RedefinirSenha extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.redefinir-senha', with: [
+        return new Content(markdown: 'emails.redefinir-senha', with: [
+            'reason' => 'Você recebe este e-mail porque alguém pediu para redefinir a senha deste endereço. Se não foi você, ignore esta mensagem.',
             'link' => route('senha.redefinir', ['token' => $this->token, 'email' => $this->email]),
             'minutos' => (int) config('auth.passwords.users.expire'),
         ]);

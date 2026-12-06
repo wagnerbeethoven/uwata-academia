@@ -162,7 +162,7 @@ Depois de qualquer mudança no `.env`, rode `php artisan config:cache` de novo.
 
 - **Webhook do Asaas.** No painel do Asaas (Integrações, Webhooks): URL `https://<domínio>/webhooks/pagamento/asaas`, o mesmo token de `PAGAMENTO_WEBHOOK_SEGREDO` e os eventos `PAYMENT_RECEIVED`, `PAYMENT_CONFIRMED` e `PAYMENT_DELETED`. Não precisa de túnel em produção. Passo a passo e testes em [pagamento-asaas.md](pagamento-asaas.md).
 - **Fila.** Hoje nenhum trabalho usa fila: o webhook baixa a cobrança na própria requisição. Por isso não é preciso manter `queue:work` rodando. Se um dia houver trabalho em fila, ligue o worker (no VPS com o Supervisor; na compartilhada por cron a cada minuto com `php artisan queue:work --stop-when-empty`).
-- **Agendador.** Não há tarefas agendadas no código hoje. Quando houver, um cron de um minuto com `php artisan schedule:run` resolve, e funciona nos dois tipos de plano (no hPanel, em Avançado, Cron Jobs).
+- **Agendador.** Há uma tarefa agendada: `avisos:enviar`, todo dia às 9h, que manda por e-mail os avisos de mensalidade das academias que ligaram a opção em Configurações. Para ela rodar, crie um cron de um minuto com `php artisan schedule:run` (no hPanel, em Avançado, Cron Jobs). Funciona nos dois tipos de plano. Sem o cron e sem `MAIL_*` configurado, nenhum aviso sai.
 
 ## 10. Atualizar o sistema (a cada versão)
 

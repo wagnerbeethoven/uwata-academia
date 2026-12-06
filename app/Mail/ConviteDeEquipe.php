@@ -20,7 +20,8 @@ class ConviteDeEquipe extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.convite-equipe', with: [
+        return new Content(markdown: 'emails.convite-equipe', with: [
+            'reason' => 'Você recebe este e-mail porque alguém da academia informou este endereço para convidar você para a equipe.',
             'academia' => $this->convite->academia->nome,
             'papel' => $this->convite->papel->rotulo(),
             'link' => route('convite.mostrar', $this->token),

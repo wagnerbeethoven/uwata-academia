@@ -21,7 +21,8 @@ class ContratoPorEmail extends Mailable
 
     public function content(): Content
     {
-        return new Content(view: 'emails.contrato', with: [
+        return new Content(markdown: 'emails.contrato', with: [
+            'reason' => 'Você recebe este e-mail porque a academia registrou este endereço na sua matrícula e enviou a cópia do contrato.',
             'academia' => $this->contrato->academia->nome,
             'titulo' => $this->contrato->titulo,
             'corpo' => $this->contrato->corpo,
