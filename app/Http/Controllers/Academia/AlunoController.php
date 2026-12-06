@@ -11,6 +11,7 @@ use App\Models\Academia;
 use App\Models\Cobranca;
 use App\Models\Matricula;
 use App\Models\Presenca;
+use App\Services\Conquistas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
@@ -33,7 +34,7 @@ class AlunoController extends Controller
         return view('academia.alunos.index', ['academia' => $academia, 'alunos' => $alunos, 'busca' => $busca]);
     }
 
-    public function show(Academia $academia, int $aluno): View
+    public function show(Academia $academia, int $aluno, Conquistas $conquistas): View
     {
         Gate::authorize('viewAny', Matricula::class);
 
@@ -49,6 +50,7 @@ class AlunoController extends Controller
             'emAtraso' => (int) Cobranca::query()->whereIn('matricula_id', $ids)->emAtraso()->sum('valor_centavos'),
             'entradas' => Presenca::query()->whereIn('matricula_id', $ids)->count(),
             'ultimaEntrada' => Presenca::query()->whereIn('matricula_id', $ids)->max('entrada_em'),
+            'conquistas' => $conquistas->de(Presenca::query()->whereIn('matricula_id', $ids)->pluck('entrada_em')),
         ]);
     }
 }

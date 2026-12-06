@@ -1,4 +1,4 @@
-@php use App\Support\Dinheiro; @endphp
+@php use App\Support\Dinheiro; use App\Support\Plural; @endphp
 <x-layouts.app :title="$nome">
     <x-layout.page width="medium">
         <x-layout.stack>
@@ -12,6 +12,26 @@
                 <x-ui.stat label="Entradas" :value="$entradas" />
                 <x-ui.stat label="Última entrada" :value="$ultimaEntrada ? \Illuminate\Support\Carbon::parse($ultimaEntrada)->format('d/m/Y') : '—'" />
             </x-ui.stats>
+            <section class="ac-card ac-pad" aria-labelledby="titulo-conquistas">
+                <h2 id="titulo-conquistas">Metas e conquistas</h2>
+                <p>
+                    <strong>{{ $conquistas['semana_atual'] }} de {{ $conquistas['meta'] }}</strong> entradas nesta semana
+                    @if($conquistas['semana_atual'] >= $conquistas['meta'])<x-ui.badge tone="success">Meta da semana cumprida</x-ui.badge>@endif
+                </p>
+                <p class="ac-sub">
+                    {{ $conquistas['sequencia'] === 0 ? 'Sem sequência no momento' : Plural::of($conquistas['sequencia'], 'semana seguida', 'semanas seguidas').' cumprindo a meta' }}
+                    · melhor sequência: {{ Plural::of($conquistas['melhor_sequencia'], 'semana', 'semanas') }}
+                </p>
+                @if($conquistas['marcos_entradas'] !== [] || $conquistas['marcos_semanas'] !== [])
+                    <p>
+                        @foreach($conquistas['marcos_entradas'] as $marco)<x-ui.badge tone="success">{{ $marco }} entradas</x-ui.badge> @endforeach
+                        @foreach($conquistas['marcos_semanas'] as $marco)<x-ui.badge tone="info">{{ $marco }} semanas seguidas</x-ui.badge> @endforeach
+                    </p>
+                @endif
+                @if($conquistas['proximo_marco_entradas'] !== null)
+                    <p class="ac-sub">Próximo marco: {{ $conquistas['proximo_marco_entradas'] }} entradas, faltam {{ $conquistas['proximo_marco_entradas'] - $conquistas['total'] }}.</p>
+                @endif
+            </section>
             <h2>Matrículas</h2>
             <div class="uwata-table-wrap ac-card">
                 <table class="uwata-table uwata-table--stack ac-finance">
