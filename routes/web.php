@@ -8,6 +8,7 @@ use App\Http\Controllers\Academia\ConfiguracaoController;
 use App\Http\Controllers\Academia\ContratoController;
 use App\Http\Controllers\Academia\EquipeController;
 use App\Http\Controllers\Academia\FilialController;
+use App\Http\Controllers\Academia\InteressadoController;
 use App\Http\Controllers\Academia\MatriculaController;
 use App\Http\Controllers\Academia\ModeloDeContratoController;
 use App\Http\Controllers\Academia\PainelController;
@@ -136,6 +137,13 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
 
     Route::get('frequencia', [PresencaController::class, 'index'])->name('presencas.index');
     Route::post('frequencia', [PresencaController::class, 'store'])->name('presencas.store');
+
+    Route::get('interessados', [InteressadoController::class, 'index'])->name('interessados.index');
+    Route::get('interessados/novo', [InteressadoController::class, 'create'])->name('interessados.create');
+    Route::post('interessados', [InteressadoController::class, 'store'])->name('interessados.store');
+    Route::get('interessados/{interessado}', [InteressadoController::class, 'edit'])->whereNumber('interessado')->name('interessados.edit');
+    Route::put('interessados/{interessado}', [InteressadoController::class, 'update'])->whereNumber('interessado')->name('interessados.update');
+    Route::post('interessados/{interessado}/situacao', [InteressadoController::class, 'situacao'])->whereNumber('interessado')->name('interessados.situacao');
 
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
     Route::get('matriculas/exportar', [MatriculaController::class, 'exportar'])->name('matriculas.exportar');

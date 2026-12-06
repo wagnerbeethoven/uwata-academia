@@ -11,7 +11,7 @@
 <form method="post" action="{{ route('academia.matriculas.store', $academia) }}" class="uwata-stack-form">
                     @csrf
                     <label for="email_aluno">E-mail do aluno no Uwata
-                        <input id="email_aluno" name="email_aluno" type="email" maxlength="255" required value="{{ old('email_aluno') }}" @error('email_aluno') aria-invalid="true" @enderror>
+                        <input id="email_aluno" name="email_aluno" type="email" maxlength="255" required value="{{ old('email_aluno', request('email_aluno')) }}" @error('email_aluno') aria-invalid="true" @enderror>
                         @error('email_aluno')<p class="uwata-field-error">{{ $message }}</p>@enderror
                     </label>
                     <label for="telefone">WhatsApp do aluno (opcional)
