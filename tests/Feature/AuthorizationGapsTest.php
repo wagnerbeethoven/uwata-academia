@@ -26,6 +26,7 @@ const PUBLIC_ROUTES = [
     'convite.aceitar' => 'aceite do convite: define a senha, token de uso único, limite de taxa',
     'admin.entrar' => 'endereço antigo da entrada da equipe: só redireciona para a tela única (D25)',
     'webhooks.pagamento' => 'aviso do gateway de pagamento (credencial do driver, 404 sem driver configurado)',
+    'catraca.entrada' => 'validação de entrada da catraca (chave da academia em Bearer, guardada só como hash; 401 sem chave válida)',
 ];
 
 /** Rotas de pacote e do framework (assets do Flux e do Livewire, storage local, health check): fora do guarda. */

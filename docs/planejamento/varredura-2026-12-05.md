@@ -12,6 +12,7 @@ Varredura feita com autonomia para melhorar o produto. Este documento registra o
 | Contrato de matrícula | Modelo versionado e editável, texto congelado com código de conferência, aceite registrado pela equipe, impressão em PDF (D24) | idem |
 | Atividade | Tela com quem fez o quê, em linguagem comum, filtrável por área, para dono e gestor | idem |
 | Reajuste de preço | Percentual por plano com prévia de impacto, vale só para as próximas cobranças (#25) | idem |
+| Frequência | Carteirinha com QR, leitor na recepção e endpoint de catraca (#33, #28, D26); QR no autenticador (#35) | [frequencia-catraca.md](../desenvolvimento/frequencia-catraca.md) |
 | Landing e marca | Espaçamento do hero, navegação móvel e nome do produto sempre em minúsculo | [landing-de-vendas.md](landing-de-vendas.md) |
 | Hospedagem | Roteiro para a Hostinger, com criação do super-admin por comando | [hospedagem-hostinger.md](../desenvolvimento/hospedagem-hostinger.md) |
 
@@ -29,7 +30,7 @@ O gate (`composer ci:check`: Pint, PHPStan nível 7 e Pest) passou em cada entre
 - Envio real de e-mail (convite e redefinição de senha): falta o dono do projeto autorizar um teste com endereço de destino. As credenciais ficam só no `.env`, que não foi lido.
 - Ajustar `APP_NAME="uwata academia"` no `.env` do servidor. O código já força minúsculo, mas o valor do arquivo deve bater.
 - `AGENDA_URL` real para o link de agenda.
-- Check-in por QR code (#33), cobrança automática com Asaas (#30), termos de uso (#31), LGPD (#9) e as issues #34 e #35.
+- Cobrança automática com Asaas (#30), termos de uso (#31), LGPD (#9) e as issues #34 e #35.
 - Reajuste por grupo (data da matrícula, filial, horário) e vigência agendada, na #25.
 - Contrato: assinatura pelo próprio aluno, selo criptográfico e política de retenção dependem de decisão jurídica (ver D24).
 

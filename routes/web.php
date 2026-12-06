@@ -22,6 +22,7 @@ use App\Http\Controllers\Academia\RetencaoController;
 use App\Http\Controllers\Academia\ServicoController;
 use App\Http\Controllers\Academia\TurmaController;
 use App\Http\Controllers\Admin\AcademiaController;
+use App\Http\Controllers\Api\CatracaController;
 use App\Http\Controllers\Auth\ConviteController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RedefinirSenhaController;
@@ -56,6 +57,7 @@ Route::post('/sair', [UwataLoginController::class, 'logout'])->middleware('auth'
 
 // Aviso de pagamento do gateway: sem sessão, autenticado pela credencial do driver, com limite de taxa.
 Route::post('webhooks/pagamento/{gateway}', PagamentoWebhookController::class)->middleware('throttle:120,1')->name('webhooks.pagamento');
+Route::post('catraca/entrada', [CatracaController::class, 'entrada'])->middleware('throttle:240,1')->name('catraca.entrada');
 
 // Convite de equipe (D23): o token do e-mail é o segredo; sem token válido, 404.
 Route::middleware('throttle:30,1')->group(function () {
@@ -100,6 +102,8 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::put('configuracoes/contrato', [ModeloDeContratoController::class, 'update'])->name('contrato-modelo.update');
     Route::get('configuracoes', [ConfiguracaoController::class, 'edit'])->name('configuracoes.edit');
     Route::put('configuracoes', [ConfiguracaoController::class, 'update'])->name('configuracoes.update');
+    Route::post('configuracoes/catraca', [ConfiguracaoController::class, 'gerarCatraca'])->name('configuracoes.catraca.gerar');
+    Route::delete('configuracoes/catraca', [ConfiguracaoController::class, 'revogarCatraca'])->name('configuracoes.catraca.revogar');
 
     Route::get('filiais', [FilialController::class, 'index'])->name('filiais.index');
     Route::get('filiais/nova', [FilialController::class, 'create'])->name('filiais.create');

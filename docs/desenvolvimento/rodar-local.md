@@ -44,6 +44,8 @@ O seeder se recusa a rodar fora de `APP_ENV=local`. Pode rodar de novo: não dup
 
 Todas as contas têm o autenticador ligado com o segredo `JBSWY3DPEHPK3PXP` (cadastre no Google Authenticator, 1Password ou Authy para gerar o código de 6 números). A recepção também pede o código porque a conta foi criada com o autenticador.
 
+Sem aplicativo no celular: com `APP_ENV=local` e `APP_DEBUG=true`, depois da senha a tela do código mostra o código do momento num aviso. Em produção isso nunca aparece.
+
 Atalho sem senha nem código: abra `http://127.0.0.1:8000/dev/entrar`. Ele entra como dono da primeira academia do banco. Só funciona com `APP_ENV=local`, `APP_DEBUG=true` e pelo endereço `127.0.0.1` ou `localhost`.
 
 A conta `test@example.com` (senha `password`) criada pelo `DatabaseSeeder` padrão não tem academia nem é da equipe, então não entra em nenhuma área.

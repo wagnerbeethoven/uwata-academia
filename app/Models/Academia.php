@@ -26,7 +26,7 @@ class Academia extends Model
 
     protected function casts(): array
     {
-        return ['status' => AcademiaStatus::class, 'avisos_por_email' => 'boolean'];
+        return ['status' => AcademiaStatus::class, 'avisos_por_email' => 'boolean', 'catraca_token_gerado_em' => 'datetime'];
     }
 
     public function estaAtiva(): bool

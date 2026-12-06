@@ -17,7 +17,8 @@ final class GerirPresenca
     /** Janela em que um segundo registro do mesmo aluno na mesma filial é tratado como toque duplo. */
     public const JANELA_DUPLICIDADE_MINUTOS = 5;
 
-    public function registrar(User $ator, int $matriculaId, int $filialId): Presenca
+    /** Catraca não tem usuário: `$ator` é null e a entrada fica registrada sem "registrada_por". */
+    public function registrar(?User $ator, int $matriculaId, int $filialId): Presenca
     {
         $matricula = Matricula::query()->findOrFail($matriculaId);
         $filial = Filial::query()->findOrFail($filialId);
@@ -32,11 +33,7 @@ final class GerirPresenca
             throw ValidationException::withMessages(['filial_id' => 'Essa filial está desativada.']);
         }
 
-        $recente = Presenca::query()
-            ->where('matricula_id', $matricula->id)
-            ->where('filial_id', $filial->id)
-            ->where('entrada_em', '>', now()->subMinutes(self::JANELA_DUPLICIDADE_MINUTOS))
-            ->exists();
+        $recente = $this->repetida($matricula->id, $filial->id);
         if ($recente) {
             throw ValidationException::withMessages(['matricula_id' => 'A entrada desse aluno já foi registrada nesta filial há menos de '.self::JANELA_DUPLICIDADE_MINUTOS.' minutos.']);
         }
@@ -45,11 +42,21 @@ final class GerirPresenca
             'filial_id' => $filial->id,
             'matricula_id' => $matricula->id,
             'uwata_user_id' => $matricula->uwata_user_id,
-            'registrada_por' => $ator->id,
+            'registrada_por' => $ator?->id,
             'entrada_em' => now(),
         ]);
         Auditoria::registrar($ator, 'presenca.registrada', $presenca, ['matricula_id' => $matricula->id, 'filial_id' => $filial->id]);
 
         return $presenca;
+    }
+
+    /** Toque duplo: a mesma matrícula já entrou nesta filial dentro da janela. */
+    public function repetida(int $matriculaId, int $filialId): bool
+    {
+        return Presenca::query()
+            ->where('matricula_id', $matriculaId)
+            ->where('filial_id', $filialId)
+            ->where('entrada_em', '>', now()->subMinutes(self::JANELA_DUPLICIDADE_MINUTOS))
+            ->exists();
     }
 }

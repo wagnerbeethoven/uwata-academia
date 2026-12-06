@@ -26,6 +26,23 @@
                 <x-layout.actions><x-ui.button type="submit" action="save">Salvar</x-ui.button></x-layout.actions>
             </form>
 </section>
+            <section class="ac-card ac-pad" aria-labelledby="titulo-catraca">
+                <h2 id="titulo-catraca">Catraca</h2>
+                <p>Qualquer catraca (ou o software dela) pode validar a entrada pela carteirinha do aluno. Ela envia o código lido e a chave abaixo; a resposta diz se libera.</p>
+                @if(session('catraca_chave'))
+                    <x-ui.notice variant="success" live>Chave gerada. Copie agora: ela não aparece de novo. <strong class="ac-chave">{{ session('catraca_chave') }}</strong></x-ui.notice>
+                @endif
+                <p class="ac-sub">
+                    @if($academia->catraca_token_gerado_em)Chave ativa, gerada em {{ $academia->catraca_token_gerado_em->format('d/m/Y \à\s H:i') }}.@else Nenhuma chave ativa.@endif
+                    Envie <code>POST {{ url('/catraca/entrada') }}</code> com o cabeçalho <code>Authorization: Bearer &lt;chave&gt;</code> e o corpo <code>{"codigo": "...", "filial_id": 1}</code>. Mensalidade em atraso não barra a entrada: a resposta traz <code>"atraso": true</code> para a catraca avisar.
+                </p>
+                <x-layout.actions align="start">
+                    <form method="post" action="{{ route('academia.configuracoes.catraca.gerar', $academia) }}">@csrf<x-ui.button type="submit" variant="secondary" :icon="false">{{ $academia->catraca_token_hash ? 'Gerar chave nova (invalida a atual)' : 'Gerar chave' }}</x-ui.button></form>
+                    @if($academia->catraca_token_hash)
+                        <form method="post" action="{{ route('academia.configuracoes.catraca.revogar', $academia) }}">@csrf @method('DELETE')<x-ui.button type="submit" variant="text" :icon="false">Revogar chave</x-ui.button></form>
+                    @endif
+                </x-layout.actions>
+            </section>
             <section class="ac-card ac-pad">
                 <h2>Contrato de matrícula</h2>
                 <p>O texto que o aluno assina ao se matricular, com as suas regras de pagamento e cancelamento.</p>
