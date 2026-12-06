@@ -30,7 +30,7 @@
                     <a class="lp-btn" href="{{ $agenda }}">Agendar reunião</a>
                     <a class="lp-link" href="#jornada">Ver como funciona</a>
                 </p>
-                <p class="lp-hero__preco"><strong>R$ 180</strong> por mês, alunos ilimitados. <span>Larga o sistema atual? O primeiro ano é grátis.</span></p>
+                <p class="lp-hero__preco"><strong>R$ 180</strong> por mês, até 100 alunos por professor. <span>Larga o sistema atual? O primeiro ano é grátis.</span></p>
             </div>
         </section>
 
@@ -118,7 +118,7 @@
         </section>
 
         <section class="lp-preco" id="preco" aria-labelledby="titulo-preco">
-            <h2 id="titulo-preco">R$ 180 por mês. Cresça sem pagar mais por aluno.</h2>
+            <h2 id="titulo-preco">R$ 180 por mês, com até 100 alunos por professor.</h2>
             <div class="lp-preco__painel">
                 <p class="lp-preco__valor"><strong>R$ 180</strong><span>por mês, por academia</span></p>
                 <div class="lp-preco__detalhe">

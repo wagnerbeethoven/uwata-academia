@@ -9,7 +9,9 @@ it('renders the sales landing with the price and the booking action', function (
         ->assertSee('uwata-system', false)
         ->assertSee('Agendar reunião')
         ->assertSee('R$ 180', false)
-        ->assertSee('R$ 390', false);
+        ->assertSee('R$ 390', false)
+        ->assertSee('até 100 alunos por professor')
+        ->assertDontSee('ilimitados');
 });
 
 it('draws a persona whose photo, name and pronoun agree', function () {

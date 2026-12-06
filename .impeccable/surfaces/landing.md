@@ -18,7 +18,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Fatos e limites de conteúdo
 
-- Preço: R$ 180,00 por mês por academia, mais R$ 390,00 de setup. Promoção de migração: primeiro ano de mensalidade grátis, paga só o setup (D12). Depois do primeiro ano: "R$ 180,00 por mês, combinado na reunião" (P6 em aberto).
+- Preço: R$ 180,00 por mês por academia, mais R$ 390,00 de setup, com no máximo 100 alunos por professor (nunca "alunos ilimitados"). Promoção de migração: primeiro ano de mensalidade grátis, paga só o setup (D12). Depois do primeiro ano: "R$ 180,00 por mês, combinado na reunião" (P6 em aberto).
 - Fora da página até haver confirmação: a taxa de 4% do aluno (falta a tarifa real do Asaas, #30) e o módulo de nota fiscal e cobrança integradas (decisão pendente).
 - Sem depoimento, sem cliente citado, sem número de resultado. Capturas vêm da academia de demonstração e são rotuladas "dados de demonstração".
 - Ação: link de agenda externo, configurável por `AGENDA_URL`. Sem formulário.

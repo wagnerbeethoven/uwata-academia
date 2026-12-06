@@ -25,7 +25,7 @@ O dono da academia (ou o gestor), que hoje controla matrícula e mensalidade em 
 
 ## Preço na página
 
-- R$ 180,00 por mês por academia, mais R$ 390,00 de setup. Anualidade de R$ 2.160,00.
+- R$ 180,00 por mês por academia, mais R$ 390,00 de setup. Anualidade de R$ 2.160,00. Limite do plano: no máximo 100 alunos por professor. A página não promete alunos ilimitados.
 - Promoção de migração: quem troca de outro sistema ganha o primeiro ano de mensalidade e paga só o setup. O setup cobre cadastro, reunião, importação de dados, instruções de uso e o suporte previsto.
 - Cobrança do aluno: a taxa é paga pelo aluno, 4% da mensalidade com teto de R$ 4,00. A academia recebe a mensalidade cheia.
 - Nota fiscal e cobrança integradas: setup em dobro e R$ 0,82 por operação por aluno (D17).
