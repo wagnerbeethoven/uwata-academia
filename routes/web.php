@@ -154,6 +154,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::post('interessados', [InteressadoController::class, 'store'])->name('interessados.store');
     Route::get('interessados/{interessado}', [InteressadoController::class, 'edit'])->whereNumber('interessado')->name('interessados.edit');
     Route::put('interessados/{interessado}', [InteressadoController::class, 'update'])->whereNumber('interessado')->name('interessados.update');
+    Route::post('interessados/{interessado}/beneficio', [InteressadoController::class, 'beneficio'])->whereNumber('interessado')->name('interessados.beneficio');
     Route::post('interessados/{interessado}/situacao', [InteressadoController::class, 'situacao'])->whereNumber('interessado')->name('interessados.situacao');
 
     Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');

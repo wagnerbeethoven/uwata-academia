@@ -32,6 +32,14 @@
                             @endforeach
                         </select>
                     </label>
+                    <label for="indicado_por_matricula_id">Indicado por um aluno (opcional)
+                        <select id="indicado_por_matricula_id" name="indicado_por_matricula_id">
+                            <option value="">Ninguém</option>
+                            @foreach($indicadores as $indicador)
+                                <option value="{{ $indicador->id }}" @selected((int) old('indicado_por_matricula_id', $interessado?->indicado_por_matricula_id) === $indicador->id)>{{ $indicador->aluno_nome ?? 'Aluno #'.$indicador->uwata_user_id }}</option>
+                            @endforeach
+                        </select>
+                    </label>
                     <label for="observacao">Observações
                         <textarea id="observacao" name="observacao" rows="3" maxlength="1000">{{ old('observacao', $interessado?->observacao) }}</textarea>
                     </label>

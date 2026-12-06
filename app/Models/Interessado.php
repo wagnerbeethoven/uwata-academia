@@ -24,8 +24,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $aula_em
  * @property string|null $observacao
  * @property string|null $motivo_perda
+ * @property int|null $indicado_por_matricula_id
+ * @property Carbon|null $beneficio_em
  */
-#[Fillable(['academia_id', 'filial_id', 'nome', 'telefone', 'email', 'origem', 'status', 'aula_em', 'observacao', 'motivo_perda', 'matricula_id'])]
+#[Fillable(['academia_id', 'filial_id', 'nome', 'telefone', 'email', 'origem', 'status', 'aula_em', 'observacao', 'motivo_perda', 'matricula_id', 'indicado_por_matricula_id', 'beneficio_em'])]
 class Interessado extends Model
 {
     /** @use HasFactory<InteressadoFactory> */
@@ -39,9 +41,16 @@ class Interessado extends Model
             'origem' => OrigemDoInteressado::class,
             'status' => InteressadoStatus::class,
             'aula_em' => 'datetime',
+            'beneficio_em' => 'datetime',
             'telefone' => 'encrypted',
             'email' => 'encrypted',
         ];
+    }
+
+    /** @return BelongsTo<Matricula, $this> */
+    public function indicador(): BelongsTo
+    {
+        return $this->belongsTo(Matricula::class, 'indicado_por_matricula_id');
     }
 
     /** @return BelongsTo<Filial, $this> */

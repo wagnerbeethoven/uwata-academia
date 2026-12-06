@@ -4,6 +4,7 @@ use App\Enums\InteressadoStatus;
 use App\Models\Academia;
 use App\Models\Filial;
 use App\Models\Interessado;
+use App\Models\Matricula;
 use App\Models\Plano;
 use App\Models\User;
 use App\Support\Tenancy\Tenant;
@@ -121,4 +122,50 @@ it('prefills the enrollment form from the funnel', function () {
     });
 
     $this->actingAs($recepcao)->get(route('academia.matriculas.create', [$academia, 'email_aluno' => 'carla@exemplo.com']))->assertOk()->assertSee('value="carla@exemplo.com"', false);
+});
+
+function alunoIndicador(Academia $academia, int $uwataId = 555): Matricula
+{
+    return app(Tenant::class)->executarSemEscopo(fn () => Matricula::factory()->create([
+        'academia_id' => $academia->id, 'aluno_nome' => 'Rita Indicadora', 'uwata_user_id' => $uwataId,
+        'plano_id' => Plano::factory()->create(['academia_id' => $academia->id]), 'filial_id' => Filial::factory()->create(['academia_id' => $academia->id]),
+    ]));
+}
+
+it('records who referred the person, forces the origin to referral and lists it on the student page', function () {
+    [$academia, $dono] = academiaComFunil('dono');
+    $rita = alunoIndicador($academia);
+
+    $this->actingAs($dono)->post(route('academia.interessados.store', $academia), [
+        'nome' => 'Amigo da Rita', 'telefone' => '11912345678', 'origem' => 'google', 'indicado_por_matricula_id' => $rita->id,
+    ])->assertRedirect();
+
+    $i = app(Tenant::class)->executarSemEscopo(fn () => Interessado::query()->firstOrFail());
+    expect($i->origem->value)->toBe('indicacao')->and($i->indicado_por_matricula_id)->toBe($rita->id);
+    $this->get(route('academia.alunos.show', [$academia, 555]))->assertOk()->assertSee('Indicações')->assertSee('1 pessoa indicada, 0 viraram alunos')->assertSee('Amigo da Rita');
+});
+
+it('lets the academia mark the referral benefit only after the person became a student', function () {
+    [$academia, $dono] = academiaComFunil('dono');
+    $rita = alunoIndicador($academia);
+    $i = interessadoDe($academia, ['indicado_por_matricula_id' => $rita->id]);
+
+    $this->actingAs($dono)->post(route('academia.interessados.beneficio', [$academia, $i]))->assertStatus(422);
+
+    app(Tenant::class)->executarSemEscopo(fn () => $i->update(['status' => InteressadoStatus::Matriculado]));
+    $this->post(route('academia.interessados.beneficio', [$academia, $i]))->assertRedirect(route('academia.alunos.show', [$academia, 555]));
+    expect(app(Tenant::class)->executarSemEscopo(fn () => $i->fresh()->beneficio_em))->not->toBeNull();
+    $this->get(route('academia.alunos.show', [$academia, 555]))->assertSee('Benefício dado em')->assertSee('1 pessoa indicada, 1 virou aluno');
+
+    $this->post(route('academia.interessados.beneficio', [$academia, $i]))->assertRedirect();
+    expect(app(Tenant::class)->executarSemEscopo(fn () => $i->fresh()->beneficio_em))->toBeNull();
+});
+
+it('refuses a referrer from another academia', function () {
+    [$academia, $dono] = academiaComFunil('dono');
+    [$outra] = academiaComFunil('dono');
+    $alheia = alunoIndicador($outra, 777);
+
+    $this->actingAs($dono)->post(route('academia.interessados.store', $academia), ['nome' => 'X', 'telefone' => '11912345678', 'origem' => 'outro', 'indicado_por_matricula_id' => $alheia->id])
+        ->assertSessionHasErrors('indicado_por_matricula_id');
 });

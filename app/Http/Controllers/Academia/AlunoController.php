@@ -9,6 +9,7 @@ use App\Enums\MatriculaStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Academia;
 use App\Models\Cobranca;
+use App\Models\Interessado;
 use App\Models\Matricula;
 use App\Models\Presenca;
 use App\Services\Conquistas;
@@ -50,6 +51,7 @@ class AlunoController extends Controller
             'emAtraso' => (int) Cobranca::query()->whereIn('matricula_id', $ids)->emAtraso()->sum('valor_centavos'),
             'entradas' => Presenca::query()->whereIn('matricula_id', $ids)->count(),
             'ultimaEntrada' => Presenca::query()->whereIn('matricula_id', $ids)->max('entrada_em'),
+            'indicacoes' => Interessado::query()->whereIn('indicado_por_matricula_id', $ids)->orderByDesc('id')->get(),
             'conquistas' => $conquistas->de(Presenca::query()->whereIn('matricula_id', $ids)->pluck('entrada_em')),
         ]);
     }

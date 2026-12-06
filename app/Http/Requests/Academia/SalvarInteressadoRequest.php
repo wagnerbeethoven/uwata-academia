@@ -7,6 +7,7 @@ namespace App\Http\Requests\Academia;
 use App\Enums\OrigemDoInteressado;
 use App\Models\Filial;
 use App\Models\Interessado;
+use App\Models\Matricula;
 use App\Support\Tenancy\Tenant;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -32,6 +33,7 @@ class SalvarInteressadoRequest extends FormRequest
             'origem' => ['required', Rule::enum(OrigemDoInteressado::class)],
             'filial_id' => ['nullable', 'integer', Rule::exists(Filial::class, 'id')->where('academia_id', app(Tenant::class)->id())],
             'observacao' => ['nullable', 'string', 'max:1000'],
+            'indicado_por_matricula_id' => ['nullable', 'integer', Rule::exists(Matricula::class, 'id')->where('academia_id', app(Tenant::class)->id())],
         ];
     }
 

@@ -32,6 +32,22 @@
                     <p class="ac-sub">Próximo marco: {{ $conquistas['proximo_marco_entradas'] }} entradas, faltam {{ $conquistas['proximo_marco_entradas'] - $conquistas['total'] }}.</p>
                 @endif
             </section>
+            @if($indicacoes->isNotEmpty())
+                <section class="ac-card ac-pad" aria-labelledby="titulo-indicacoes">
+                    <h2 id="titulo-indicacoes">Indicações</h2>
+                    <p class="ac-sub">{{ Plural::of($indicacoes->count(), 'pessoa indicada', 'pessoas indicadas') }}, {{ $indicacoes->where('status', \App\Enums\InteressadoStatus::Matriculado)->count() }} {{ $indicacoes->where('status', \App\Enums\InteressadoStatus::Matriculado)->count() === 1 ? 'virou aluno' : 'viraram alunos' }}.</p>
+                    <ul class="ac-aging">
+                        @foreach($indicacoes as $i)
+                            <li class="ac-aging__row">
+                                <span>{{ $i->nome }} <x-ui.badge :tone="$i->status->tom()">{{ $i->status->rotulo() }}</x-ui.badge>@if($i->beneficio_em) <x-ui.badge tone="success">Benefício dado em {{ $i->beneficio_em->format('d/m/Y') }}</x-ui.badge>@endif</span>
+                                @if($i->status === \App\Enums\InteressadoStatus::Matriculado)
+                                    <form method="post" action="{{ route('academia.interessados.beneficio', [$academia, $i]) }}">@csrf<button type="submit" class="ac-link">{{ $i->beneficio_em ? 'Desmarcar benefício' : 'Marcar benefício dado' }}</button></form>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
             <h2>Matrículas</h2>
             <div class="uwata-table-wrap ac-card">
                 <table class="uwata-table uwata-table--stack ac-finance">
