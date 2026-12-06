@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(3.018954,0,0,4.18125,-13.379072,-16.1)">
+        <rect x="4.448" y="3.851" width="10.583" height="7.653" style="fill:white;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,-0.382661,2.457213)">
+        <g transform="matrix(0.927184,0.374607,-0.374607,0.927184,7.345196,-2.345654)">
+            <path d="M12,5L12,22C12,23.656 10.656,25 9,25C7.344,25 6,23.656 6,22L6,5C6,3.344 7.344,2 9,2C10.656,2 12,3.344 12,5Z" style="fill:rgb(23,63,52);"/>
+        </g>
+        <g transform="matrix(0.927184,0.374607,-0.374607,0.927184,9.681008,-5.726446)">
+            <path d="M23.5,9L23.5,21C23.5,22.656 22.156,24 20.5,24C18.844,24 17.5,22.656 17.5,21L17.5,9C17.5,7.344 18.844,6 20.5,6C22.156,6 23.5,7.344 23.5,9Z" style="fill:rgb(230,106,55);"/>
+        </g>
+    </g>
+</svg>
