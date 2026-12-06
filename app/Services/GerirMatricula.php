@@ -44,6 +44,8 @@ final class GerirMatricula
             throw ValidationException::withMessages(['email_aluno' => 'Esse e-mail não é de um aluno com conta ativa no Uwata.']);
         }
 
+        app(LimiteDeAlunos::class)->verificar($aluno->id, 'email_aluno');
+
         $inicio = Carbon::parse((string) $dados['inicio'])->startOfDay();
 
         try {
@@ -75,6 +77,10 @@ final class GerirMatricula
     {
         if (! $matricula->status->podeIrPara($destino)) {
             throw ValidationException::withMessages(['status' => "Uma matrícula {$matricula->status->rotulo()} não pode ficar {$destino->rotulo()}."]);
+        }
+
+        if ($destino === MatriculaStatus::Ativa) {
+            app(LimiteDeAlunos::class)->verificar($matricula->uwata_user_id, 'status');
         }
 
         $anterior = $matricula->status;

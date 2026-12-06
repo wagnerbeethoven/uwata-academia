@@ -94,3 +94,28 @@ it('shows the key once to the owner and hides the card from the reception', func
     $this->actingAs($dono)->delete(route('academia.configuracoes.catraca.revogar', $academia))->assertRedirect();
     expect($academia->fresh()->catraca_token_hash)->toBeNull();
 });
+
+it('opens for a face reader that sends the number registered on the device', function () {
+    [$academia, $matricula, $filial, $chave] = cenarioCatraca();
+    app(Tenant::class)->executarSemEscopo(fn () => $matricula->update(['id_externo' => '8841']));
+
+    $this->withToken($chave)->postJson('/catraca/entrada', ['id_externo' => '8841', 'filial_id' => $filial->id])->assertOk()->assertJson(['liberado' => true, 'aluno' => 'Caio Reis']);
+    $this->withToken($chave)->postJson('/catraca/entrada', ['id_externo' => '0000', 'filial_id' => $filial->id])->assertForbidden()->assertJson(['motivo' => 'pessoa não cadastrada']);
+    [, $outra, $filialOutra, $chaveOutra] = cenarioCatraca();
+    $this->withToken($chaveOutra)->postJson('/catraca/entrada', ['id_externo' => '8841', 'filial_id' => $filialOutra->id])->assertForbidden();
+});
+
+it('lets the staff register the device number, unique inside the academia', function () {
+    [$academia, $matricula] = cenarioCatraca();
+    $recepcao = User::factory()->create(['password' => null]);
+    $academia->usuarios()->attach($recepcao->id, ['papel' => 'recepcao']);
+    $outra = app(Tenant::class)->executarSemEscopo(fn () => Matricula::factory()->create([
+        'academia_id' => $academia->id, 'filial_id' => $matricula->filial_id, 'plano_id' => $matricula->plano_id, 'id_externo' => '77',
+    ]));
+
+    $this->actingAs($recepcao)->put(route('academia.matriculas.leitor', [$academia, $matricula]), ['id_externo' => '8841'])->assertRedirect();
+    expect(app(Tenant::class)->executarSemEscopo(fn () => $matricula->fresh()->id_externo))->toBe('8841');
+    $this->put(route('academia.matriculas.leitor', [$academia, $matricula]), ['id_externo' => '77'])->assertSessionHasErrors('id_externo');
+    $this->put(route('academia.matriculas.leitor', [$academia, $matricula]), ['id_externo' => ''])->assertRedirect();
+    expect(app(Tenant::class)->executarSemEscopo(fn () => $matricula->fresh()->id_externo))->toBeNull();
+});

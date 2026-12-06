@@ -39,6 +39,21 @@
                 </form>
             </section>
 
+            @can('contato', $matricula)
+            <section class="ac-card ac-pad" aria-labelledby="titulo-leitor">
+                <h2 id="titulo-leitor">Leitor facial e catraca</h2>
+                <p class="ac-sub">O número com que o aluno foi cadastrado no equipamento. A catraca manda esse número e o sistema libera a entrada. A foto e o modelo do rosto ficam só no equipamento, nunca aqui.</p>
+                <form method="post" action="{{ route('academia.matriculas.leitor', [$academia, $matricula]) }}" class="uwata-stack-form">
+                    @csrf @method('PUT')
+                    <label for="id_externo">Número no equipamento
+                        <input id="id_externo" name="id_externo" type="text" maxlength="40" autocomplete="off" value="{{ old('id_externo', $matricula->id_externo) }}" @error('id_externo') aria-invalid="true" @enderror>
+                        @error('id_externo')<p class="uwata-field-error">{{ $message }}</p>@enderror
+                    </label>
+                    <x-layout.actions align="start"><x-ui.button type="submit" variant="secondary" action="save">Salvar</x-ui.button></x-layout.actions>
+                </form>
+            </section>
+            @endcan
+
             <section class="ac-card ac-pad">
                 <h2>Contrato</h2>
                 @if($matricula->contrato)

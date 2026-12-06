@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Enums\MatriculaStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Filial;
+use App\Models\Matricula;
 use App\Services\Carteirinha;
 use App\Services\Catraca;
 use App\Services\GerirPresenca;
@@ -20,6 +21,7 @@ use Illuminate\Validation\ValidationException;
  * carteirinha com a chave da academia; a resposta diz se libera. Sem sessão e sem CSRF: a credencial é a chave.
  *
  * POST /catraca/entrada  Authorization: Bearer cat_...   {"codigo": "UA1....", "filial_id": 3}
+ * Leitor facial: no lugar de "codigo", {"id_externo": "123", "filial_id": 3}, o número do aluno cadastrado no equipamento.
  */
 class CatracaController extends Controller
 {
@@ -33,9 +35,10 @@ class CatracaController extends Controller
         $tenant->definir($academia->id);
 
         $codigo = $request->input('codigo');
+        $idExterno = $request->input('id_externo');
         $filialId = $request->input('filial_id');
-        if (! is_string($codigo) || ! is_numeric($filialId)) {
-            return response()->json(['liberado' => false, 'motivo' => 'informe codigo e filial_id'], 422);
+        if ((! is_string($codigo) && ! (is_string($idExterno) || is_int($idExterno))) || ! is_numeric($filialId)) {
+            return response()->json(['liberado' => false, 'motivo' => 'informe codigo (QR) ou id_externo (leitor facial) e filial_id'], 422);
         }
 
         $filial = Filial::query()->whereKey((int) $filialId)->first();
@@ -43,9 +46,12 @@ class CatracaController extends Controller
             return response()->json(['liberado' => false, 'motivo' => 'filial desconhecida ou desativada'], 422);
         }
 
-        $matricula = $carteirinha->resolver($codigo);
+        // QR da carteirinha ou número cadastrado no leitor facial: os dois chegam à mesma matrícula e à mesma regra.
+        $matricula = is_string($codigo)
+            ? $carteirinha->resolver($codigo)
+            : Matricula::query()->with('filial')->where('id_externo', (string) $idExterno)->first();
         if ($matricula === null) {
-            return response()->json(['liberado' => false, 'motivo' => 'carteirinha não reconhecida'], 403);
+            return response()->json(['liberado' => false, 'motivo' => is_string($codigo) ? 'carteirinha não reconhecida' : 'pessoa não cadastrada'], 403);
         }
 
         $nome = $matricula->aluno_nome ?? 'Aluno #'.$matricula->uwata_user_id;

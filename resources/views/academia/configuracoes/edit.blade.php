@@ -28,7 +28,7 @@
 </section>
             <section class="ac-card ac-pad" aria-labelledby="titulo-catraca">
                 <h2 id="titulo-catraca">Catraca</h2>
-                <p>Qualquer catraca (ou o software dela) pode validar a entrada pela carteirinha do aluno. Ela envia o código lido e a chave abaixo; a resposta diz se libera.</p>
+                <p>Qualquer catraca (ou o software dela) pode validar a entrada pela carteirinha do aluno. Ela envia o código lido (ou, no leitor facial, o número cadastrado na matrícula) e a chave abaixo; a resposta diz se libera.</p>
                 @if(session('catraca_chave'))
                     <x-ui.notice variant="success" live>Chave gerada. Copie agora: ela não aparece de novo. <strong class="ac-chave">{{ session('catraca_chave') }}</strong></x-ui.notice>
                 @endif

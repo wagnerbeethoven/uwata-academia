@@ -175,6 +175,7 @@ Route::middleware(['auth', 'academia', '2fa'])->prefix('academia/{academia:slug}
     Route::post('contratos/{contrato}/enviar', [ContratoController::class, 'enviar'])->middleware('throttle:10,1')->whereNumber('contrato')->name('contratos.enviar');
     Route::post('contratos/{contrato}/assinar', [ContratoController::class, 'assinar'])->whereNumber('contrato')->name('contratos.assinar');
     Route::put('matriculas/{matricula}/contato', [MatriculaController::class, 'contato'])->whereNumber('matricula')->name('matriculas.contato');
+    Route::put('matriculas/{matricula}/leitor', [MatriculaController::class, 'idExterno'])->whereNumber('matricula')->name('matriculas.leitor');
     Route::post('matriculas/{matricula}/suspender', [MatriculaController::class, 'suspender'])->whereNumber('matricula')->name('matriculas.suspender');
     Route::post('matriculas/{matricula}/reativar', [MatriculaController::class, 'reativar'])->whereNumber('matricula')->name('matriculas.reativar');
     Route::post('matriculas/{matricula}/renovar', [MatriculaController::class, 'renovar'])->whereNumber('matricula')->name('matriculas.renovar');

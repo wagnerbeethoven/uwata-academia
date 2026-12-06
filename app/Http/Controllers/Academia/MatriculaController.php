@@ -20,6 +20,7 @@ use App\Support\Whatsapp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -124,6 +125,18 @@ class MatriculaController extends Controller
         Auditoria::registrar($request->user(), 'matricula.contato_atualizado', $matricula);
 
         return to_route('academia.matriculas.show', [$academia, $matricula])->with('status', 'Contato atualizado.');
+    }
+
+    /** Número da matrícula no leitor facial ou na catraca: é por ele que o equipamento diz quem entrou. */
+    public function idExterno(Request $request, Academia $academia, Matricula $matricula): RedirectResponse
+    {
+        Gate::authorize('contato', $matricula);
+        $dados = $request->validate(['id_externo' => ['nullable', 'string', 'max:40', 'regex:/^[A-Za-z0-9._-]+$/', Rule::unique('matriculas', 'id_externo')->where('academia_id', $academia->id)->ignore($matricula->id)]]);
+
+        $matricula->update(['id_externo' => filled($dados['id_externo'] ?? null) ? $dados['id_externo'] : null]);
+        Auditoria::registrar($request->user(), 'matricula.id_externo_atualizado', $matricula);
+
+        return to_route('academia.matriculas.show', [$academia, $matricula])->with('status', 'Número no leitor atualizado.');
     }
 
     public function suspender(Request $request, Academia $academia, Matricula $matricula, GerirMatricula $gerir): RedirectResponse

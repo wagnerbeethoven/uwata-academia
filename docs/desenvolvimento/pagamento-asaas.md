@@ -26,6 +26,16 @@ ASAAS_API_KEY=<chave do sandbox>
 - O CPF ou CNPJ fica na matrícula, criptografado. É dado pessoal: precisa de linha própria nos Termos de Uso (`uwata-academia#31`). Erros do Asaas não vão para o log com corpo, só o status.
 - Driver `falso` (`PAGAMENTO_DRIVER=falso`) emite com ids de mentira e não vale em produção.
 
+## Decisões que faltam para ligar em produção
+
+O código está pronto para o sandbox. Para cobrar de verdade faltam estas decisões e confirmações, nesta ordem:
+
+1. **Conta e modelo no Asaas.** A Uwata precisa de uma conta de produção e de resposta do Asaas sobre o modelo de operação (ver abaixo). Recomendação: a academia abre a própria conta por link de indicação e informa o `walletId`; é o caminho sem análise cadastral de subconta de terceiros.
+2. **Tarifa real de produção** do Asaas, por Pix e por boleto. Define se a taxa de 4% com teto de R$ 4,00 (D17) dá margem. Se a tarifa passar de R$ 4,00, a Uwata paga para cobrar.
+3. **Quem emite a nota fiscal** e se isso entra como serviço opcional (dobro de setup mais R$ 0,82 por operação, D17).
+4. **Cobrança automática ou assistida:** hoje a equipe emite a cobrança no gateway por ação manual. Decidir se o sistema emite sozinho (no dia da geração da mensalidade) e se o aluno recebe o link por e-mail.
+5. **Texto jurídico** (termos de uso, #31) e base legal da LGPD (P4, #9), porque o CPF do pagador passa para o gateway.
+
 ## Antes de produção
 
 - Confirmar a tabela real de tarifas do Asaas e se os 4% cobrem a tarifa do gateway (premissa da D17: cobrem).
