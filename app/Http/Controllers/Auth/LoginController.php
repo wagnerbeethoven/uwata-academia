@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Integrations\Uwata\UwataOAuth;
 use App\Models\User;
 use App\Services\SegundoFator;
 use Illuminate\Http\RedirectResponse;
@@ -28,7 +29,7 @@ class LoginController extends Controller
 
     public function create(): View
     {
-        return view('auth.login');
+        return view('auth.login', ['uwataConfigurado' => UwataOAuth::configurado()]);
     }
 
     public function store(Request $request): RedirectResponse

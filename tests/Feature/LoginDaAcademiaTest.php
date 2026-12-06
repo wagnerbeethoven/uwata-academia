@@ -33,8 +33,11 @@ function entrarComSenha($teste, string $senha = 'senha-bem-longa-1')
     return $teste->post(route('login.store'), ['email' => 'pessoa@exemplo.com', 'password' => $senha]);
 }
 
-it('shows the login form with the Uwata button and the password form', function () {
-    $this->get(route('login'))->assertOk()->assertSee('Esqueci a senha')->assertSee('Entrar com Uwata');
+it('shows the Uwata button only when the OAuth client is configured, and always the password form', function () {
+    $this->get(route('login'))->assertOk()->assertSee('Esqueci a senha')->assertDontSee('Entrar com Uwata');
+
+    config(['services.uwata.url' => 'https://uwata.test', 'services.uwata.oauth.client_id' => 'c', 'services.uwata.oauth.client_secret' => 's']);
+    $this->get(route('login'))->assertOk()->assertSee('Entrar com Uwata')->assertSee('Esqueci a senha');
 });
 
 it('logs a receptionist in with the local password and lands on the attendance screen', function () {

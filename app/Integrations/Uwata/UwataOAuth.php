@@ -20,6 +20,18 @@ final class UwataOAuth
         private readonly int $timeoutSeconds = 5,
     ) {}
 
+    /** O botão de entrar com o Uwata só aparece com URL, client_id e secret preenchidos (D25). */
+    public static function configurado(): bool
+    {
+        foreach (['services.uwata.url', 'services.uwata.oauth.client_id', 'services.uwata.oauth.client_secret'] as $chave) {
+            if (! is_string(config($chave)) || config($chave) === '') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static function fromConfig(): self
     {
         $url = config('services.uwata.url');

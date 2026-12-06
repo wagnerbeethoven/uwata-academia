@@ -31,6 +31,7 @@ function entrarComoEquipe($test, array $troca = []): TestResponse
 }
 
 it('shows one login screen with the Uwata button and no separate team link', function () {
+    config(['services.uwata.url' => 'https://uwata.test', 'services.uwata.oauth.client_id' => 'c', 'services.uwata.oauth.client_secret' => 's']);
     $this->get(route('login'))->assertOk()->assertSee(route('login.uwata'), false)->assertDontSee('Sou da equipe do Uwata');
 });
 

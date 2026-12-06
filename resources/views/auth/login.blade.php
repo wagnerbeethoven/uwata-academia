@@ -7,8 +7,10 @@
         @if(session('status'))<x-ui.notice variant="success" live>{{ session('status') }}</x-ui.notice>@endif
         @if(session('error'))<x-ui.notice variant="error" live>{{ session('error') }}</x-ui.notice>@endif
         <x-ui.form-errors :errors="$errors" />
-        <x-ui.button variant="secondary" size="lg" :href="route('login.uwata')" class="ac-auth__entrar">Entrar com Uwata</x-ui.button>
-        <p class="ac-auth__nota">Google, Apple, e-mail ou chave de acesso, pela sua conta do Uwata. Ou use e-mail e senha:</p>
+        @if($uwataConfigurado)
+            <x-ui.button variant="secondary" size="lg" :href="route('login.uwata')" class="ac-auth__entrar">Entrar com Uwata</x-ui.button>
+            <p class="ac-auth__nota">Google, Apple, e-mail ou chave de acesso, pela sua conta do Uwata. Ou use e-mail e senha:</p>
+        @endif
         <form method="post" action="{{ route('login.store') }}" class="uwata-stack-form">
             @csrf
             <label for="email">E-mail
