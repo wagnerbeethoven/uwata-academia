@@ -15,6 +15,7 @@ use App\Models\Plano;
 use App\Models\Presenca;
 use App\Services\Financeiro;
 use App\Services\GerirCobranca;
+use App\Services\LimiteDeAlunos;
 use App\Services\Retencao;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
@@ -22,7 +23,7 @@ use Illuminate\View\View;
 
 class PainelController extends Controller
 {
-    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro): View|RedirectResponse
+    public function index(Academia $academia, Retencao $retencao, Financeiro $financeiro, LimiteDeAlunos $limite): View|RedirectResponse
     {
         Gate::authorize('view', $academia);
 
@@ -41,6 +42,8 @@ class PainelController extends Controller
             'cobrancasEmAtraso' => (clone $atraso)->count(),
             'valorEmAtraso' => (int) (clone $atraso)->sum('valor_centavos'),
             'recebidoNoMes' => (int) Cobranca::query()->where('status', CobrancaStatus::Paga)->whereBetween('pago_em', [now()->startOfMonth(), now()->endOfMonth()])->sum('valor_centavos'),
+            'alunosAtivos' => $limite->alunosAtivos(),
+            'limiteAlunos' => $limite->limite(),
             'resumo' => $financeiro->resumo(),
             'fluxo' => $financeiro->fluxoMensal(),
             'idadeDoAtraso' => $financeiro->idadeDoAtraso(),

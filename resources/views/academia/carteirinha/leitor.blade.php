@@ -5,8 +5,20 @@
                 <div><h1>Leitor de carteirinha</h1><p class="ac-head__sub">Aponte o leitor de QR para a carteirinha do aluno. A entrada é registrada na hora.</p></div>
                 <x-layout.actions align="start"><x-ui.button variant="text" :icon="false" :href="route('academia.presencas.index', $academia)">Voltar à frequência</x-ui.button></x-layout.actions>
             </header>
-            @if(session('status'))<x-ui.notice :variant="session('atraso') ? 'warning' : 'success'" live>{{ session('status') }}</x-ui.notice>@endif
-            <x-ui.form-errors :errors="$errors" />
+            @if(session('status'))
+                <div class="ac-leitor__resultado {{ session('atraso') ? 'is-atraso' : 'is-ok' }}" role="status">
+                    <span class="ac-leitor__icone" aria-hidden="true">{{ session('atraso') ? '!' : '✓' }}</span>
+                    <strong>{{ session('atraso') ? 'Entrada liberada, mas há mensalidade em atraso' : 'Entrada liberada' }}</strong>
+                    <span>{{ session('status') }}</span>
+                </div>
+            @endif
+            @if($errors->any())
+                <div class="ac-leitor__resultado is-erro" role="alert">
+                    <span class="ac-leitor__icone" aria-hidden="true">✕</span>
+                    <strong>Entrada não registrada</strong>
+                    <span>{{ $errors->first() }}</span>
+                </div>
+            @endif
             <section class="ac-card ac-pad">
                 <form method="post" action="{{ route('academia.carteirinha.ler', $academia) }}" class="uwata-stack-form" data-leitor>
                     @csrf

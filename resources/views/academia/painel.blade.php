@@ -27,6 +27,12 @@
             @if($cobrancasEmAtraso > 0)
                 <x-ui.notice variant="warning">{{ $cobrancasEmAtraso }} {{ $cobrancasEmAtraso === 1 ? 'cobrança em atraso' : 'cobranças em atraso' }}, somando {{ Dinheiro::formatar($valorEmAtraso) }}. <a href="{{ route('academia.cobrancas.index', [$academia, 'situacao' => 'atraso']) }}">Ver cobranças</a></x-ui.notice>
             @endif
+            @php $uso = $limiteAlunos > 0 ? min(100, (int) round($alunosAtivos / $limiteAlunos * 100)) : 0; @endphp
+            @if($alunosAtivos >= $limiteAlunos)
+                <x-ui.notice variant="warning">A academia chegou ao limite de {{ $limiteAlunos }} alunos ativos (100 por professor ativo). Para matricular mais, cadastre outro professor. <a href="{{ route('academia.professores.index', $academia) }}">Ver professores</a></x-ui.notice>
+            @elseif($uso >= 90)
+                <x-ui.notice variant="info">{{ $alunosAtivos }} de {{ $limiteAlunos }} alunos: faltam {{ $limiteAlunos - $alunosAtivos }} vagas. Cada professor ativo abre mais 100.</x-ui.notice>
+            @endif
             <section class="ac-kpis" aria-label="Resumo financeiro">
                 <div class="ac-kpi">
                     <span class="ac-kpi__label">Recebido no mês</span>
@@ -51,6 +57,12 @@
                     <span class="ac-kpi__label">Receita mensal recorrente</span>
                     <strong class="ac-kpi__value">{{ Dinheiro::formatar($receitaRecorrente) }}</strong>
                     <span class="ac-kpi__note">{{ $ativas }} {{ $ativas === 1 ? 'matrícula ativa' : 'matrículas ativas' }}</span>
+                </div>
+                <div class="ac-kpi @if($uso >= 100) ac-kpi--alert @endif">
+                    <span class="ac-kpi__label">Alunos ativos</span>
+                    <strong class="ac-kpi__value">{{ $alunosAtivos }} de {{ $limiteAlunos }}</strong>
+                    <div class="ac-aging__track" role="progressbar" aria-label="Uso do limite de alunos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $uso }}"><span class="ac-aging__fill" style="width: {{ $uso }}%"></span></div>
+                    <span class="ac-kpi__note">100 por professor ativo</span>
                 </div>
             </section>
 

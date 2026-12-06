@@ -66,3 +66,12 @@ it('blocks reactivating a suspended enrollment of a student who would exceed the
     expect(fn () => app(GerirMatricula::class)->mudarPara($ator, $suspensa, MatriculaStatus::Ativa))->toThrow(ValidationException::class);
     expect($suspensa->fresh()->status)->toBe(MatriculaStatus::Suspensa);
 });
+
+it('shows the capacity on the panel and warns at the limit', function () {
+    $academia = academiaComAlunos(100, 1);
+    app(Tenant::class)->limpar();
+    $dono = User::factory()->create(['password' => null]);
+    $academia->usuarios()->attach($dono->id, ['papel' => 'dono']);
+
+    $this->actingAs($dono)->get(route('academia.painel.index', $academia))->assertOk()->assertSee('100 de 100')->assertSee('chegou ao limite de 100 alunos ativos');
+});

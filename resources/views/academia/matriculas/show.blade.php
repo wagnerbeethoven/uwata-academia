@@ -14,6 +14,7 @@
                 </x-layout.actions>
             </header>
 
+            <nav class="ac-ancoras" aria-label="Seções desta página"><a class="ac-link" href="#contrato">Contrato</a><a class="ac-link" href="#cobrancas">Cobranças</a><a class="ac-link" href="#entradas">Últimas entradas</a></nav>
             <section class="ac-card ac-pad">
                 <x-ui.detail-list>
                     <x-ui.detail label="Situação">{{ $matricula->status->rotulo() }}</x-ui.detail>
@@ -40,8 +41,8 @@
             </section>
 
             @can('contato', $matricula)
-            <section class="ac-card ac-pad" aria-labelledby="titulo-leitor">
-                <h2 id="titulo-leitor">Leitor facial e catraca</h2>
+            <details class="ac-card ac-pad ac-recolhe" @if($errors->has('id_externo') || $matricula->id_externo) open @endif>
+                <summary><h2 id="titulo-leitor">Leitor facial e catraca</h2></summary>
                 <p class="ac-sub">O número com que o aluno foi cadastrado no equipamento. A catraca manda esse número e o sistema libera a entrada. A foto e o modelo do rosto ficam só no equipamento, nunca aqui.</p>
                 <form method="post" action="{{ route('academia.matriculas.leitor', [$academia, $matricula]) }}" class="uwata-stack-form">
                     @csrf @method('PUT')
@@ -51,11 +52,11 @@
                     </label>
                     <x-layout.actions align="start"><x-ui.button type="submit" variant="secondary" action="save">Salvar</x-ui.button></x-layout.actions>
                 </form>
-            </section>
+            </details>
             @endcan
 
             <section class="ac-card ac-pad">
-                <h2>Contrato</h2>
+                <h2 id="contrato">Contrato</h2>
                 @if($matricula->contrato)
                     <p><x-ui.badge :tone="$matricula->contrato->status === \App\Enums\ContratoStatus::Assinado ? 'success' : 'warning'">{{ $matricula->contrato->status->rotulo() }}</x-ui.badge>
                         @if($matricula->contrato->assinado_em)<span class="ac-sub"> · {{ $matricula->contrato->assinado_em->format('d/m/Y') }}, {{ $matricula->contrato->forma_aceite?->rotulo() }}</span>@endif</p>
@@ -66,7 +67,7 @@
                 @endif
             </section>
 
-            <h2>Cobranças</h2>
+            <h2 id="cobrancas">Cobranças</h2>
             @if($cobrancas->isNotEmpty())
             <div class="uwata-table-wrap ac-card">
                 <table class="uwata-table uwata-table--stack ac-finance">
@@ -87,7 +88,7 @@
                 <x-ui.empty title="Sem cobranças" boxed>As cobranças nascem com a matrícula e a cada renovação.</x-ui.empty>
             @endif
 
-            <h2>Últimas entradas</h2>
+            <h2 id="entradas">Últimas entradas</h2>
             @if($presencas->isNotEmpty())
             <div class="uwata-table-wrap ac-card">
                 <table class="uwata-table uwata-table--stack ac-finance">

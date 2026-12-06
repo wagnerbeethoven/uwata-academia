@@ -67,3 +67,12 @@ it('keeps guests and other academias away from the reader', function () {
     $this->actingAs($outraRecepcao)->get(route('academia.carteirinha.leitor', $academia))->assertNotFound();
     $this->get(route('academia.matriculas.carteirinha', [$academia, $matricula]))->assertNotFound();
 });
+
+it('shows a big green result after a valid read and a red one after a refused read', function () {
+    [$academia, $recepcao, $matricula, $filial] = cenarioCarteirinha();
+
+    $this->actingAs($recepcao)->followingRedirects()->post(route('academia.carteirinha.ler', $academia), ['codigo' => app(Carteirinha::class)->codigo($matricula), 'filial_id' => $filial->id])
+        ->assertSee('Entrada liberada')->assertSee('is-ok', false);
+    $this->followingRedirects()->from(route('academia.carteirinha.leitor', $academia))->post(route('academia.carteirinha.ler', $academia), ['codigo' => 'lixo', 'filial_id' => $filial->id])
+        ->assertSee('Entrada não registrada')->assertSee('is-erro', false);
+});
