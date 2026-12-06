@@ -25,6 +25,31 @@ composer run dev
 
 Sobe servidor (`php artisan serve`, porta 8000), fila e Vite. Os logs ficam em `storage/logs/laravel.log`; o `php artisan pail` não roda no Windows (exige a extensão `pcntl`), por isso saiu do `composer run dev`. Para só ver telas, `php artisan serve` mais `npm run dev` bastam. A home e `/entrar` abrem sem o Uwata.
 
+## Contas de demonstração (só no ambiente local)
+
+Depois de `php artisan migrate`, crie a academia de demonstração com a equipe, planos, três alunos, uma turma e dois interessados:
+
+```bash
+php artisan db:seed --class=DemoLocalSeeder
+```
+
+O seeder se recusa a rodar fora de `APP_ENV=local`. Pode rodar de novo: não duplica. As senhas abaixo são públicas de propósito e só valem na sua máquina.
+
+| Quem | E-mail | Senha | Entra em |
+| --- | --- | --- | --- |
+| Equipe do Uwata (super-admin) | `equipe@academia.test` | `senha-local-12345` | `/admin/academias` |
+| Dono | `dono@academia.test` | `senha-local-12345` | `/academia/academia-demo` |
+| Gestor | `gestor@academia.test` | `senha-local-12345` | `/academia/academia-demo` |
+| Recepção | `recepcao@academia.test` | `senha-local-12345` | Frequência |
+
+Todas as contas têm o autenticador ligado com o segredo `JBSWY3DPEHPK3PXP` (cadastre no Google Authenticator, 1Password ou Authy para gerar o código de 6 números). A recepção também pede o código porque a conta foi criada com o autenticador.
+
+Atalho sem senha nem código: abra `http://127.0.0.1:8000/dev/entrar`. Ele entra como dono da primeira academia do banco. Só funciona com `APP_ENV=local`, `APP_DEBUG=true` e pelo endereço `127.0.0.1` ou `localhost`.
+
+A conta `test@example.com` (senha `password`) criada pelo `DatabaseSeeder` padrão não tem academia nem é da equipe, então não entra em nenhuma área.
+
+Banco local: MySQL `uwata_academia` em `127.0.0.1:3306`, usuário `root` sem senha (valores do `.env.example`).
+
 ## Entrar na área da academia
 
 Dono, gestor e recepção entram com conta local (D23), sem Uwata. Em desenvolvimento, deixe `MAIL_MAILER=log`: os e-mails de convite e de recuperação de senha caem em `storage/logs/laravel.log`, e o link está lá. O passo a passo completo está em [login-uwata.md](login-uwata.md). Resumo:
